@@ -383,6 +383,215 @@ function ApolloV2:CreateWindow(properties)
 		if visible then self:Show() else self:Hide() end
 		return visible
 	end
+	window._apolloDialogs = {}
+	function window:AddDialog(id, info)
+		if type(id) == "table" and info == nil then
+			info = id
+			id = first(info, "Id", "Name", "Title")
+		end
+		if type(info) ~= "table" then info = {Title = tostring(info or "Dialog")} end
+		local dialogId = tostring(id or first(info, "Id", "Name", "Title") or "Dialog")
+		local previous = self._apolloDialogs[dialogId]
+		if previous then previous:Destroy() end
+
+		local camera = workspace.CurrentCamera
+		local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		local width = math.min(420, math.max(280, viewport.X - 32))
+		local accent = self.theme and self.theme.AccentColor or Color3.fromRGB(235, 64, 72)
+		local ink = Color3.fromRGB(14, 15, 18)
+		local surface = self:Create("Frame", {
+			Name = "ApolloDialog_" .. dialogId,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = Color3.new(0, 0, 0),
+			BackgroundTransparency = 0.42,
+			Visible = false,
+			ZIndex = 50,
+			Parent = self.screenGui,
+		})
+		local outside = self:Create("TextButton", {
+			Text = "", AutoButtonColor = false,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			ZIndex = 50,
+			Parent = surface,
+		})
+		local card = self:Create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(width, 196),
+			BackgroundColor3 = ink,
+			BorderSizePixel = 0,
+			ZIndex = 51,
+			Parent = surface,
+		})
+		self:Create("UICorner", {CornerRadius = UDim.new(0, 14), Parent = card})
+		self:Create("UIStroke", {Color = Color3.fromRGB(55, 58, 64), Transparency = 0.3, Thickness = 1, Parent = card})
+		local title = self:Create("TextLabel", {
+			Text = tostring(first(info, "Title", "Name") or dialogId),
+			TextSize = 17, Font = Enum.Font.BuilderSansBold,
+			TextColor3 = Color3.fromRGB(241, 242, 245),
+			Position = UDim2.fromOffset(18, 17),
+			Size = UDim2.new(1, -36, 0, 25),
+			BackgroundTransparency = 1,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			ZIndex = 52,
+			Parent = card,
+		})
+		local description = self:Create("TextLabel", {
+			Text = tostring(first(info, "Content", "Description", "Message") or ""),
+			TextSize = 13, Font = Enum.Font.BuilderSans,
+			TextColor3 = Color3.fromRGB(158, 161, 168),
+			Position = UDim2.fromOffset(18, 52),
+			Size = UDim2.new(1, -36, 0, 72),
+			BackgroundTransparency = 1,
+			TextWrapped = true,
+			TextYAlignment = Enum.TextYAlignment.Top,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			ZIndex = 52,
+			Parent = card,
+		})
+		local function makeButton(name, caption, x, fill)
+			local button = self:Create("TextButton", {
+				Name = name, Text = caption,
+				TextSize = 12, Font = Enum.Font.BuilderSansBold,
+				TextColor3 = Color3.fromRGB(245, 246, 248),
+				Position = UDim2.new(x, 0, 1, -54),
+				Size = UDim2.new(0.46, -6, 0, 38),
+				BackgroundColor3 = fill,
+				BorderSizePixel = 0,
+				AutoButtonColor = true,
+				ZIndex = 52,
+				Parent = card,
+			})
+			self:Create("UICorner", {CornerRadius = UDim.new(0, 9), Parent = button})
+			return button
+		end
+		local cancel = makeButton("Cancel", tostring(info.CancelText or "Close"), 0.04, Color3.fromRGB(31, 33, 37))
+		local confirm = makeButton("Confirm", tostring(info.ConfirmText or "Okay"), 0.52, accent)
+		local dialog = {Id = dialogId, Instance = surface, FooterButtons = {}, Connections = {}}
+		local selfOwner = self
+		local function connect(signal, callback)
+			table.insert(dialog.Connections, self:Connect(signal, callback))
+		end
+		local function runCallback(callback, reason)
+			if type(callback) ~= "function" then return end
+			local ok, callbackError = pcall(callback, dialog, reason)
+			if not ok then warn("Apollo V2 dialog callback failed: " .. tostring(callbackError)) end
+		end
+		local function reflowFooterButtons()
+			local ordered = {}
+			for footerId, buttonObject in pairs(dialog.FooterButtons) do
+				table.insert(ordered, {Id = footerId, Button = buttonObject})
+			end
+			table.sort(ordered, function(left, right) return left.Button.LayoutOrder < right.Button.LayoutOrder end)
+			local hasFooterButtons = #ordered > 0
+			card.Size = UDim2.fromOffset(width, hasFooterButtons and 250 or 196)
+			cancel.Position = UDim2.new(0.04, 0, 1, hasFooterButtons and -82 or -54)
+			confirm.Position = UDim2.new(0.52, 0, 1, hasFooterButtons and -82 or -54)
+			local offset = 18
+			for _, item in ipairs(ordered) do
+				local buttonObject = item.Button
+				buttonObject.AnchorPoint = Vector2.new(1, 1)
+				buttonObject.Position = UDim2.new(1, -offset, 1, -10)
+				offset += buttonObject.Size.X.Offset + 8
+			end
+		end
+		function dialog:Show()
+			if surface.Parent then surface.Visible = true end
+			return self
+		end
+		function dialog:Hide()
+			surface.Visible = false
+			return self
+		end
+		function dialog:Dismiss(reason)
+			self:Hide()
+			runCallback(info.OnDismiss, reason)
+			return self
+		end
+		function dialog:SetTitle(value)
+			title.Text = tostring(value or "")
+			return self
+		end
+		function dialog:SetDescription(value)
+			description.Text = tostring(value or "")
+			return self
+		end
+		function dialog:SetButtonDisabled(which, disabled)
+			local button = if which == "Cancel" then cancel elseif which == "Confirm" then confirm else self.FooterButtons[which]
+			if button then
+				button.Active = not disabled
+				button.AutoButtonColor = not disabled
+				button.TextTransparency = if disabled then 0.5 else 0
+			end
+			return self
+		end
+		function dialog:AddFooterButton(buttonId, buttonInfo)
+			buttonInfo = buttonInfo or {}
+			local footer = makeButton(tostring(buttonId), tostring(buttonInfo.Text or buttonId), 0.52, buttonInfo.Color or Color3.fromRGB(31, 33, 37))
+			footer.Size = UDim2.fromOffset(buttonInfo.Width or 100, 34)
+			local order = 0
+			for _ in pairs(self.FooterButtons) do order += 1 end
+			footer.LayoutOrder = buttonInfo.Order or (order + 1)
+			self.FooterButtons[buttonId] = footer
+			reflowFooterButtons()
+			connect(footer.Activated, function()
+				runCallback(buttonInfo.Func or buttonInfo.Callback, buttonId)
+				if buttonInfo.Dismiss ~= false then self:Dismiss(buttonId) end
+			end)
+			return footer
+		end
+		function dialog:RemoveFooterButton(buttonId)
+			local footer = self.FooterButtons[buttonId]
+			if footer then
+				self.FooterButtons[buttonId] = nil
+				selfOwner:DestroySubtree(footer)
+				reflowFooterButtons()
+			end
+			return self
+		end
+		function dialog:SetButtonOrder(buttonId, order)
+			local footer = self.FooterButtons[buttonId]
+			if footer then
+				footer.LayoutOrder = order
+				reflowFooterButtons()
+			end
+			return self
+		end
+		function dialog:Destroy()
+			for _, connection in self.Connections do
+				if connection.Connected then selfOwner:Disconnect(connection) end
+			end
+			table.clear(self.Connections)
+			selfOwner:DestroySubtree(surface)
+			if selfOwner._apolloDialogs[dialogId] == self then selfOwner._apolloDialogs[dialogId] = nil end
+		end
+		connect(outside.Activated, function()
+			if info.OutsideClickDismiss ~= false then dialog:Dismiss("Outside") end
+		end)
+		connect(cancel.Activated, function()
+			runCallback(info.OnCancel, "Cancel")
+			if info.AutoDismiss ~= false then dialog:Dismiss("Cancel") end
+		end)
+		connect(confirm.Activated, function()
+			runCallback(info.OnConfirm, "Confirm")
+			if info.AutoDismiss ~= false then dialog:Dismiss("Confirm") end
+		end)
+		local inputService = game:GetService("UserInputService")
+		connect(inputService.InputBegan, function(input, processed)
+			if surface.Visible and not processed and input.KeyCode == Enum.KeyCode.Escape and info.EscapeDismiss ~= false then
+				dialog:Dismiss("Escape")
+			end
+		end)
+		for _, footerInfo in ipairs(info.FooterButtons or {}) do
+			local footerId = footerInfo.Id or footerInfo.Name or footerInfo.Text or "Action"
+			dialog:AddFooterButton(footerId, footerInfo)
+		end
+		self._apolloDialogs[dialogId] = dialog
+		return dialog
+	end
+	window.CreateDialog = window.AddDialog
+	window.AddDialogue = window.AddDialog
 	window.Destroy = window.Unload
 	window.SetTheme = window.ChangeTheme
 	window._apolloV2 = true
