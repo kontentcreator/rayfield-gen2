@@ -13,6 +13,7 @@ local utility = script.Parent.Parent.utility
 local variables = require(utility.variables)
 local image = require(utility.image)
 local locale = require(utility.locale)
+local constants = require(utility.constants)
 local tabSelector = require(script.Parent.tabSelector)
 local search = require(script.Parent.search)
 
@@ -26,6 +27,39 @@ local avatarPlateTransparency = 0.95
 -- Settling the profile in or out from the settings switch. Quint Out, like every other
 -- settle in the window.
 local settleInfo = TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+local tabSearchHeight = 36
+local tabSearchBottomGap = 8
+
+-- Apollo V2 downstream addition: keep a Tahoe-style search field above the connected
+-- sidebar tabs. This filters navigation labels; Rayfield's title-bar search still searches
+-- controls across pages.
+function sidebar.filterTabs(window, query)
+    query = string.lower(query or "")
+    local matchCount = 0
+    for _, tab in window.tabs do
+        if tab.neglectSelector or not tab.topbarItem then
+            continue
+        end
+        local name = string.lower(tostring(tab.name or ""))
+        local matches = query == "" or string.find(name, query, 1, true) ~= nil
+        tab.topbarItem.Visible = matches and not window.hidden and not window.minimised
+        if matches then
+            matchCount += 1
+        end
+    end
+
+    -- Section headings group tabs in the rail. During a filtered view, hide headings so
+    -- unmatched groups don't leave floating labels above the matching tabs.
+    for _, section in window.tabSections do
+        if section.main then
+            section.main.Visible = query == "" and not window.hidden and not window.minimised
+        end
+    end
+
+    if window.tabSearchEmpty then
+        window.tabSearchEmpty.Visible = query ~= "" and matchCount == 0
+    end
+end
 
 -- Whether this window has a profile block to show at all: sidebar layout, a real player, and
 -- the user hasn't turned it off.
@@ -164,10 +198,93 @@ function sidebar.build(window, layout)
         Parent = window.main,
     })
 
+    window.tabSearch = window:Create("Frame", {
+        Name = "TabSearch",
+        Position = UDim2.new(0, layout.rowInset, 0, layout.railPadding),
+        Size = UDim2.new(1, -layout.rowInset * 2, 0, tabSearchHeight),
+        BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+        BackgroundTransparency = 0.94,
+        BorderSizePixel = 0,
+        ZIndex = 2,
+        Parent = window.sidebar,
+    })
+
+    window:Create("UICorner", {
+        CornerRadius = UDim.new(0, 11),
+        Parent = window.tabSearch,
+    })
+    window:Create("UIStroke", {
+        Color = Color3.fromRGB(255, 255, 255),
+        Transparency = 0.9,
+        Thickness = 1,
+        Parent = window.tabSearch,
+    })
+
+    window.tabSearchIcon = window:Create("ImageLabel", {
+        Name = "SearchIcon",
+        Image = "rbxassetid://" .. tostring(constants.icons.search),
+        Position = UDim2.fromOffset(11, 10),
+        Size = UDim2.fromOffset(16, 16),
+        BackgroundTransparency = 1,
+        ZIndex = 3,
+        Parent = window.tabSearch,
+    }, { ImageColor3 = "ContentColor" })
+
+    window.tabSearchInput = window:Create("TextBox", {
+        Name = "SearchInput",
+        Text = "",
+        PlaceholderText = locale.t("Search tabs"),
+        Position = UDim2.fromOffset(34, 0),
+        Size = UDim2.new(1, -66, 1, 0),
+        BackgroundTransparency = 1,
+        ClearTextOnFocus = false,
+        TextSize = 14,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 3,
+        Parent = window.tabSearch,
+    }, { TextColor3 = "ContentColor", FontFace = "Font", PlaceholderColor3 = "PlaceholderColor" })
+
+    window.tabSearchClear = window:Create("TextButton", {
+        Name = "ClearSearch",
+        Text = "×",
+        TextSize = 18,
+        TextTransparency = 0.2,
+        Position = UDim2.new(1, -30, 0, 0),
+        Size = UDim2.fromOffset(28, tabSearchHeight),
+        BackgroundTransparency = 1,
+        Visible = false,
+        ZIndex = 4,
+        Parent = window.tabSearch,
+    }, { TextColor3 = "ContentColor", FontFace = "Font" })
+
+    window.tabSearchEmpty = window:Create("TextLabel", {
+        Name = "NoMatchingTabs",
+        Text = locale.t("No matching tabs"),
+        Position = UDim2.new(0, layout.rowInset, 0, layout.railPadding + tabSearchHeight + 24),
+        Size = UDim2.new(1, -layout.rowInset * 2, 0, 22),
+        BackgroundTransparency = 1,
+        TextSize = 13,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        Visible = false,
+        ZIndex = 2,
+        Parent = window.sidebar,
+    }, { TextColor3 = "ContentColor", FontFace = "Font" })
+
+    window:Connect(window.tabSearchInput:GetPropertyChangedSignal("Text"), function()
+        local query = window.tabSearchInput.Text
+        window.tabSearchClear.Visible = query ~= ""
+        sidebar.filterTabs(window, query)
+    end)
+    window:Connect(window.tabSearchClear.MouseButton1Click, function()
+        window.tabSearchInput.Text = ""
+        window.tabSearchInput:CaptureFocus()
+    end)
+
     window.tabList = window:Create("ScrollingFrame", {
         Name = "Tabs",
         Active = true,
-        Size = UDim2.new(1, 0, 1, 0),
+        Position = UDim2.new(0, 0, 0, layout.railPadding + tabSearchHeight + tabSearchBottomGap),
+        Size = UDim2.new(1, 0, 1, -(layout.railPadding + tabSearchHeight + tabSearchBottomGap)),
         BackgroundTransparency = 1,
         BorderSizePixel = 0,
         AutomaticCanvasSize = Enum.AutomaticSize.Y,
@@ -183,7 +300,7 @@ function sidebar.build(window, layout)
     -- the scroller clips, and the selected row's stroke and glow reach past its own box, so
     -- the column is inset the way a tab page insets its elements
     window:Create("UIPadding", {
-        PaddingTop = UDim.new(0, layout.railPadding),
+        PaddingTop = UDim.new(0, 2),
         PaddingBottom = UDim.new(0, layout.railPadding),
 
         Parent = window.tabList,
@@ -212,7 +329,10 @@ function sidebar.reflowProfile(window)
     if window.profile then
         window.profile.Visible = shown
     end
-    window.tabList.Size = UDim2.new(1, 0, 1, if shown then -layout.footerHeight else 0)
+    local listTop = layout.railPadding + tabSearchHeight + tabSearchBottomGap
+    local footerOffset = if shown then layout.footerHeight else 0
+    window.tabList.Position = UDim2.new(0, 0, 0, listTop)
+    window.tabList.Size = UDim2.new(1, 0, 1, -listTop - footerOffset)
 end
 
 -- Take the rail's width, and size what it displaces with it. The card and its fade start where
@@ -226,6 +346,22 @@ function sidebar.applyWidth(window, width)
     search.railWidth(window, width)
 
     local collapsed = width < (layout.railWidth :: number)
+    if window.tabSearch then
+        if collapsed then
+            window.tabSearch.Position = UDim2.new(0, math.max(0, (width - 40) / 2), 0, layout.railPadding)
+            window.tabSearch.Size = UDim2.fromOffset(40, tabSearchHeight)
+            window.tabSearchInput.Visible = false
+            window.tabSearchClear.Visible = false
+            window.tabSearchIcon.Position = UDim2.new(0.5, -8, 0, 10)
+        else
+            window.tabSearch.Position = UDim2.new(0, layout.rowInset, 0, layout.railPadding)
+            window.tabSearch.Size = UDim2.new(1, -layout.rowInset * 2, 0, tabSearchHeight)
+            window.tabSearchInput.Visible = true
+            window.tabSearchClear.Visible = window.tabSearchInput.Text ~= ""
+            window.tabSearchIcon.Position = UDim2.fromOffset(11, 10)
+        end
+    end
+
     for _, tab in window.tabs do
         if not tab.neglectSelector then
             tabSelector.setRowCollapsed(tab, collapsed, layout)
