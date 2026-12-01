@@ -1,202 +1,440 @@
---!strict
+-- Apollo V2 adapter over the Rayfield Gen2 public API.
+-- Rayfield Gen2 remains a separate dependency in ../rayfield-gen2-main/src.
 
--- Copyright (c) 2026 Corridon Capital
--- This Source Code Form is subject to the terms of the Mozilla Public
--- License, v. 2.0. If a copy of the MPL was not distributed with this
--- file, You can obtain one at https://mozilla.org/MPL/2.0/.
+local ApolloV2 = {}
+ApolloV2.__index = ApolloV2
 
-local variables = require(script.utility.variables)
-local image = require(script.utility.image)
-local locale = require(script.utility.locale)
-local constants = require(script.utility.constants)
-local heartbeat = require(script.utility.heartbeat)
-local types = require(script.types)
-
--- re-export public types so consumers can annotate against Rayfield.Window etc
-export type Theme = types.Theme
-export type Translator = types.Translator
-export type Translations = types.Translations
-export type WindowConfiguration = types.WindowConfiguration
-
-export type WindowProps = types.WindowProps
-export type TabProps = types.TabProps
-export type TagProps = types.TagProps
-export type SectionProps = types.SectionProps
-export type GroupProps = types.GroupProps
-export type ButtonProps = types.ButtonProps
-export type ToggleProps = types.ToggleProps
-export type SliderProps = types.SliderProps
-export type DropdownProps = types.DropdownProps
-export type InputProps = types.InputProps
-export type KeybindProps = types.KeybindProps
-export type ColorPickerProps = types.ColorPickerProps
-export type StatProps = types.StatProps
-export type ProgressProps = types.ProgressProps
-export type ConsoleProps = types.ConsoleProps
-export type TextProps = types.TextProps
-export type DividerProps = types.DividerProps
-export type NotifyProps = types.NotifyProps
-export type ToastProps = types.ToastProps
-export type PopupBox = types.PopupBox
-export type PopupOption = types.PopupOption
-export type PopupProps = types.PopupProps
-
-export type Moveable = types.Moveable
-export type Lockable = types.Lockable
-export type Window = types.Window
-export type Tab = types.Tab
-export type Group = types.Group
-export type Button = types.Button
-export type Toggle = types.Toggle
-export type Slider = types.Slider
-export type Dropdown = types.Dropdown
-export type Input = types.Input
-export type Keybind = types.Keybind
-export type ColorPicker = types.ColorPicker
-export type Stat = types.Stat
-export type Progress = types.Progress
-export type Console = types.Console
-export type Section = types.Section
-export type TabSection = types.TabSection
-export type Text = types.Text
-export type Divider = types.Divider
-export type Tag = types.Tag
-export type Popup = types.Popup
-export type Rayfield = types.Rayfield
-
--- the components are untyped luau, so this is where the window module meets the public contract
-type WindowModule = { new: (types.WindowProps) -> types.Window }
-
-local rayfield = {} :: Rayfield
-
-local function createBanner()
-    local ui = Instance.new("ScreenGui")
-    ui.Name = variables.httpService:GenerateGUID(false)
-    ui.ClipToDeviceSafeArea = false
-    ui.DisplayOrder = constants.displayOrder.banner
-    ui.IgnoreGuiInset = true
-    ui.ResetOnSpawn = false
-    ui.Enabled = true
-    ui.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
-    ui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
-    ui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    ui.Parent = variables.guiContainer
-
-    local banner = Instance.new("ImageLabel")
-    banner.Name = "Banner"
-    banner.AnchorPoint = Vector2.new(0.5, 0.5)
-    banner.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-    banner.BackgroundTransparency = 1
-    banner.BorderColor3 = Color3.fromRGB(0, 0, 0)
-    banner.BorderSizePixel = 0
-    -- assign, not resolve: in secure mode an icon still downloading fills in once it lands
-    image.assign(banner, "Image", constants.icons.banner)
-    banner.Position = UDim2.fromScale(0.5, 0.5)
-    banner.Size = UDim2.fromOffset(262, 60)
-    banner.Parent = ui
-
-    return ui
+local function first(info, ...)
+	if type(info) ~= "table" then return nil end
+	for index = 1, select("#", ...) do
+		local value = info[select(index, ...)]
+		if value ~= nil then return value end
+	end
+	return nil
 end
 
-function rayfield:CreateWindow(properties: types.WindowProps): types.Window
-    local window: types.Window? -- forward declared so the settle callback below can reach it
-    -- preload can settle before the window is built; hold the notify until it is
-    local queuedNotify: (() -> ())?
-
-    if variables.secureMode then
-        -- cache icons locally so secureMode doesnt leak asset ids. non-blocking: whats already on
-        -- disk applies now, the rest download in the background and rebind once ready. if any never
-        -- cache, tell the dev once - on screen only, secure mode stays off the console
-        image.preload(function(failed)
-            if failed <= 0 then
-                return
-            end
-            local function notify()
-                if not window or window.unloaded then
-                    return
-                end
-                window:Notify({
-                    title = locale.resolve("Secure mode"),
-                    content = if failed == 1
-                        then locale.resolve("An asset couldn't be cached and won't appear.")
-                        else locale.resolve("Some assets couldn't be cached and won't appear."),
-                })
-            end
-            if window then
-                notify()
-            else
-                queuedNotify = notify
-            end
-        end)
-    end
-
-    -- after the preload, so secure mode can show the banner from the icon cache
-    local banner = createBanner()
-
-    -- the banner is only torn down once the window is up, so a throw in here (bad props) would
-    -- otherwise strand it in the gui container for the rest of the session
-    local made, result = pcall(function()
-        return (require(script.components.window) :: WindowModule).new(properties)
-    end)
-    if not made then
-        banner:Destroy()
-        error(result, 0)
-    end
-
-    local built = result :: types.Window
-    window = built
-
-    -- a Sentivel heartbeat pinged for as long as this window is up, so the monitor reads whether
-    -- anyone is running the script right now. the dev hands over a link; the loop is ours. like
-    -- every window prop, it takes either casing
-    local ping = if typeof(properties) == "table" then properties.heartbeat or (properties :: any).Heartbeat else nil
-    if ping ~= nil then
-        heartbeat.start(ping, function()
-            -- unloading ends it, and so does the gui being torn down from outside, which is what a
-            -- script that re-executes without unloading does to the old copy
-            local gui = (built :: any).screenGui
-            return not built.unloaded and (gui == nil or gui.Parent ~= nil)
-        end)
-    end
-
-    if queuedNotify then
-        task.spawn(queuedNotify)
-        queuedNotify = nil
-    end
-
-    if variables.secureMode then
-        -- secure mode renders the fallback up front (variables.brandFont), then downloads the real
-        -- brand faces off the main thread and swaps them in once ready, so startup never blocks
-        task.spawn(function()
-            local body = variables.fontManager:loadFont(constants.fontAsset, Enum.FontWeight.Medium)
-            local title = variables.fontManager:loadFont(constants.fontAsset, Enum.FontWeight.SemiBold)
-            -- the download can outlast the window; dont swap into one thats been unloaded
-            if
-                not built.unloaded
-                and body
-                and title
-                and body ~= variables.fallbackFont
-                and title ~= variables.fallbackFont
-            then
-                built:ChangeTheme({ Font = body, TitleFont = title })
-            end
-        end)
-    end
-
-    task.spawn(function()
-        task.wait(0.5)
-
-        banner:Destroy()
-
-        task.wait(0.5)
-        -- the window can be unloaded inside this delay; showing it then would fire
-        -- saved-config callbacks and build toasts on destroyed instances
-        if not built.unloaded then
-            built:Show()
-        end
-    end)
-
-    return built
+local function normalize(firstArg, secondArg)
+	if type(firstArg) == "table" then
+		return firstArg, first(firstArg, "Id", "Flag")
+	end
+	return secondArg or {}, first(firstArg and {Id = firstArg}, "Id")
 end
 
-return rayfield
+local function controlProps(info, id)
+	local props = {
+		name = first(info, "name", "Name", "Text") or tostring(id or "Option"),
+		description = first(info, "description", "Description", "Tooltip"),
+		icon = first(info, "icon", "Icon"),
+		forgetState = first(info, "forgetState", "ForgetState"),
+	}
+	local flag = first(info, "flag", "Flag", "Id") or id
+	if flag ~= nil then props.flag = tostring(flag) end
+	return props
+end
+
+local function decorateControl(control)
+	if type(control) ~= "table" then return control end
+	if type(control.Set) == "function" and type(control.SetValue) ~= "function" then
+		function control:SetValue(value, skipCallback)
+			return self:Set(value, skipCallback)
+		end
+	end
+	if type(control.Lock) == "function" and type(control.SetDisabled) ~= "function" then
+		function control:SetDisabled(disabled)
+			if disabled then self:Lock("Disabled") else self:Unlock() end
+			return self
+		end
+	end
+	return control
+end
+
+local function addNative(host, kind, properties)
+	local method = host["Create" .. kind]
+	local result
+	if type(method) == "function" then
+		result = method(host, properties)
+	elseif type(host._add) == "function" then
+		result = host:_add(string.lower(kind), properties)
+	else
+		error("Rayfield Gen2 does not expose Create" .. kind .. " on this container", 2)
+	end
+	return decorateControl(result)
+end
+
+local function makeControl(host, kind, firstArg, secondArg, transform)
+	local info, id = normalize(firstArg, secondArg)
+	local properties = controlProps(info, id)
+	for key, value in pairs(transform(info, id) or {}) do
+		properties[key] = value
+	end
+	return addNative(host, kind, properties)
+end
+
+local function decorateHost(host)
+	if host._apolloV2Decorated then return host end
+	host._apolloV2Decorated = true
+
+	function host:AddGroupbox(info)
+		local name = type(info) == "table" and first(info, "name", "Name", "Text") or info
+		self:CreateSection({name = tostring(name or "Options")})
+		return self
+	end
+	local function addColumnGroupbox(host, info)
+		local name = type(info) == "table" and first(info, "name", "Name", "Text") or info
+		local row = host._apolloGroupboxRow
+		if not row then
+			row = host:CreateGroup({direction = "row"})
+			host._apolloGroupboxRow = row
+		end
+		local column = decorateHost(row:CreateGroup({direction = "column"}))
+		column:CreateSection({name = tostring(name or "Options")})
+		return column
+	end
+	function host:AddLeftGroupbox(info) return addColumnGroupbox(self, info) end
+	function host:AddRightGroupbox(info) return addColumnGroupbox(self, info) end
+
+	function host:AddLabel(text, info)
+		local props = type(text) == "table" and table.clone(text) or table.clone(info or {})
+		if type(text) ~= "table" then props.text = tostring(text or "") end
+		props.text = props.text or props.Text or ""
+		props.name = props.name or props.Name
+		return addNative(self, "Text", props)
+	end
+	host.AddText = host.AddLabel
+
+	function host:AddDivider(info)
+		if type(info) == "string" then info = {text = info} end
+		info = info or {}
+		return addNative(self, "Divider", {text = first(info, "text", "Text"), spacing = info.Spacing, line = info.Line})
+	end
+
+	function host:AddButton(firstArg, secondArg)
+		return makeControl(self, "Button", firstArg, secondArg, function(info)
+			return {callback = first(info, "callback", "Callback", "Func")}
+		end)
+	end
+
+	function host:AddToggle(firstArg, secondArg)
+		return makeControl(self, "Toggle", firstArg, secondArg, function(info)
+			return {value = first(info, "value", "Value", "Default") == true, callback = first(info, "callback", "Callback", "Func")}
+		end)
+	end
+	host.AddCheckbox = host.AddToggle
+
+	function host:AddSlider(firstArg, secondArg)
+		return makeControl(self, "Slider", firstArg, secondArg, function(info)
+			return {
+				range = {first(info, "Min", "min") or 0, first(info, "Max", "max") or 100},
+				increment = first(info, "increment", "Increment", "Step") or 1,
+				value = first(info, "value", "Value", "Default") or first(info, "Min", "min") or 0,
+				suffix = first(info, "suffix", "Suffix"),
+				callback = first(info, "callback", "Callback", "Func"),
+			}
+		end)
+	end
+
+	local function dropdown(host, kind, firstArg, secondArg, multi)
+		local control = makeControl(host, kind, firstArg, secondArg, function(info)
+			local value = first(info, "value", "Value", "Default")
+			return {
+				options = first(info, "options", "Options", "Values") or {},
+				value = value,
+				multiSelect = multi or first(info, "multiSelect", "MultiSelect", "Multi") == true,
+				placeholder = first(info, "placeholder", "Placeholder", "Text"),
+				callback = first(info, "callback", "Callback", "Func"),
+			}
+		end)
+		return control
+	end
+	function host:AddDropdown(firstArg, secondArg) return dropdown(self, "Dropdown", firstArg, secondArg, false) end
+	function host:AddSearchDropdown(firstArg, secondArg) return dropdown(self, "Dropdown", firstArg, secondArg, false) end
+	function host:AddMultiDropdown(firstArg, secondArg) return dropdown(self, "Dropdown", firstArg, secondArg, true) end
+	function host:AddDisabledDropdown(firstArg, secondArg)
+		local control = dropdown(self, "Dropdown", firstArg, secondArg, false)
+		if control and control.Lock then control:Lock("Disabled") end
+		return control
+	end
+
+	function host:AddInput(firstArg, secondArg)
+		return makeControl(self, "Input", firstArg, secondArg, function(info)
+			return {
+				value = tostring(first(info, "value", "Value", "Default") or ""),
+				placeholder = first(info, "placeholder", "Placeholder"),
+				numeric = first(info, "numeric", "Numeric"),
+				clearOnFocus = first(info, "clearOnFocus", "ClearOnFocus"),
+				callback = first(info, "callback", "Callback", "Func"),
+			}
+		end)
+	end
+
+	function host:AddKeyPicker(firstArg, secondArg)
+		return makeControl(self, "Keybind", firstArg, secondArg, function(info)
+			return {value = first(info, "value", "Value", "Default"), hold = first(info, "hold", "Hold"), callback = first(info, "callback", "Callback", "OnKey")}
+		end)
+	end
+
+	function host:AddColorPicker(firstArg, secondArg)
+		return makeControl(self, "ColorPicker", firstArg, secondArg, function(info)
+			return {color = first(info, "color", "Color", "Default"), alpha = first(info, "alpha", "Alpha", "Transparency"), callback = first(info, "callback", "Callback", "Func")}
+		end)
+	end
+	host.AddColorPickerAlpha = host.AddColorPicker
+
+	function host:AddTabbox(info)
+		local layout = type(info) == "table" and first(info, "Side", "side") or nil
+		local row = self:CreateGroup({direction = "row"})
+		local box = {Tabs = {}, Row = row, Side = layout}
+		function box:AddTab(name)
+			local column = decorateHost(self.Row:CreateGroup({direction = "column"}))
+			column:CreateSection({name = tostring(name or "Options")})
+			table.insert(self.Tabs, column)
+			return column
+		end
+		return box
+	end
+
+	function host:AddSubTab(name, icon, description)
+		local window = self._apolloWindow
+		if not window then error("AddSubTab requires a tab created by an Apollo V2 window", 2) end
+		if not self._apolloSubtabHeader then
+			window:CreateSection({name = tostring(self.name or "Sections")})
+			self._apolloSubtabHeader = true
+		end
+		local child = window:AddTab({name = tostring(name or "Subtab"), icon = icon})
+		child._apolloSubTabParent = self.name
+		child._apolloDescription = description
+		return child
+	end
+
+	return host
+end
+
+-- The local Rayfield source has this field natively. The fallback keeps the same sidebar
+-- search when Apollo is paired with Rayfield's hosted Gen2 bundle, which does not include
+-- downstream Apollo edits. It filters navigation labels and leaves Rayfield's control search
+-- in the title bar untouched.
+local function ensureSidebarTabSearch(window)
+	if window.tabSearchInput or not window.sidebar or not window.tabList or type(window.Create) ~= "function" then
+		return false
+	end
+
+	local layout = window.layout or {}
+	local inset = layout.rowInset or 15
+	local top = layout.railPadding or 12
+	local barHeight = 36
+	local listTop = top + barHeight + 8
+	window.tabSearch = window:Create("Frame", {
+		Name = "ApolloTabSearch",
+		Position = UDim2.new(0, inset, 0, top),
+		Size = UDim2.new(1, -inset * 2, 0, barHeight),
+		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+		BackgroundTransparency = 0.94,
+		BorderSizePixel = 0,
+		ZIndex = 2,
+		Parent = window.sidebar,
+	})
+	window:Create("UICorner", {CornerRadius = UDim.new(0, 11), Parent = window.tabSearch})
+	window:Create("UIStroke", {
+		Color = Color3.fromRGB(255, 255, 255), Transparency = 0.9, Thickness = 1,
+		Parent = window.tabSearch,
+	})
+	window:Create("TextLabel", {
+		Name = "SearchGlyph", Text = "⌕", TextSize = 20,
+		Position = UDim2.fromOffset(8, 0), Size = UDim2.fromOffset(24, barHeight),
+		BackgroundTransparency = 1, ZIndex = 3, Parent = window.tabSearch,
+	}, {TextColor3 = "ContentColor", FontFace = "Font"})
+	window.tabSearchInput = window:Create("TextBox", {
+		Name = "SearchInput", Text = "", PlaceholderText = "Search tabs",
+		Position = UDim2.fromOffset(34, 0), Size = UDim2.new(1, -66, 1, 0),
+		BackgroundTransparency = 1, ClearTextOnFocus = false, TextSize = 14,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 3, Parent = window.tabSearch,
+	}, {TextColor3 = "ContentColor", FontFace = "Font", PlaceholderColor3 = "PlaceholderColor"})
+	window.tabSearchClear = window:Create("TextButton", {
+		Name = "ClearSearch", Text = "×", TextSize = 18,
+		Position = UDim2.new(1, -30, 0, 0), Size = UDim2.fromOffset(28, barHeight),
+		BackgroundTransparency = 1, Visible = false, ZIndex = 4, Parent = window.tabSearch,
+	}, {TextColor3 = "ContentColor", FontFace = "Font"})
+	local searchGlyph = window.tabSearch:FindFirstChild("SearchGlyph")
+	window.tabSearchEmpty = window:Create("TextLabel", {
+		Name = "NoMatchingTabs", Text = "No matching tabs",
+		Position = UDim2.new(0, inset, 0, listTop + 24),
+		Size = UDim2.new(1, -inset * 2, 0, 22),
+		BackgroundTransparency = 1, TextSize = 13,
+		TextXAlignment = Enum.TextXAlignment.Center, Visible = false, ZIndex = 2,
+		Parent = window.sidebar,
+	}, {TextColor3 = "ContentColor", FontFace = "Font"})
+
+	local tabPadding = window.tabList:FindFirstChildOfClass("UIPadding")
+	local originalPaddingTop = tabPadding and tabPadding.PaddingTop.Offset or 0
+	if tabPadding then tabPadding.PaddingTop = UDim.new(0, originalPaddingTop + listTop) end
+	window._apolloReflowTabSearch = function(width)
+		local railWidth = width or (window.size and window.size.X.Offset) or (layout.railWidth or 219)
+		local collapsed = railWidth < (layout.railCollapseBelow or 589)
+		if collapsed then
+			window.tabSearch.Position = UDim2.new(0, math.max(0, (railWidth - 40) / 2), 0, top)
+			window.tabSearch.Size = UDim2.fromOffset(40, barHeight)
+			window.tabSearchInput.Visible = false
+			window.tabSearchClear.Visible = false
+			searchGlyph.Position = UDim2.new(0.5, -12, 0, 0)
+		else
+			window.tabSearch.Position = UDim2.new(0, inset, 0, top)
+			window.tabSearch.Size = UDim2.new(1, -inset * 2, 0, barHeight)
+			window.tabSearchInput.Visible = true
+			window.tabSearchClear.Visible = window.tabSearchInput.Text ~= ""
+			searchGlyph.Position = UDim2.fromOffset(8, 0)
+		end
+	end
+	window._apolloReflowTabSearch()
+	window._apolloFilterTabNames = function(query)
+		query = string.lower(query or "")
+		local matches = 0
+		for _, tab in window.tabs do
+			if tab.neglectSelector or not tab.topbarItem then continue end
+			local name = string.lower(tostring(tab.name or ""))
+			local visible = query == "" or string.find(name, query, 1, true) ~= nil
+			tab.topbarItem.Visible = visible and not window.hidden and not window.minimised
+			if visible then matches += 1 end
+		end
+		for _, section in window.tabSections do
+			if section.main then section.main.Visible = query == "" and not window.hidden and not window.minimised end
+		end
+		window.tabSearchEmpty.Visible = query ~= "" and matches == 0
+	end
+	window:Connect(window.tabSearchInput:GetPropertyChangedSignal("Text"), function()
+		local query = window.tabSearchInput.Text
+		window.tabSearchClear.Visible = query ~= ""
+		window._apolloFilterTabNames(query)
+	end)
+	window:Connect(window.tabSearchClear.MouseButton1Click, function()
+		window.tabSearchInput.Text = ""
+		window.tabSearchInput:CaptureFocus()
+	end)
+	return true
+end
+
+local CRIMSON = {
+	WindowColor = ColorSequence.new(Color3.fromRGB(10, 10, 12), Color3.fromRGB(35, 12, 16)),
+	ElementGradient = ColorSequence.new(Color3.fromRGB(19, 20, 23), Color3.fromRGB(25, 26, 29)),
+	ElementStroke = Color3.fromRGB(45, 45, 50),
+	TabBackground = ColorSequence.new(Color3.fromRGB(42, 25, 28), Color3.fromRGB(25, 20, 22)),
+	TabStroke = ColorSequence.new(Color3.fromRGB(95, 48, 54), Color3.fromRGB(52, 38, 41)),
+	SliderProgress = ColorSequence.new(Color3.fromRGB(238, 62, 72), Color3.fromRGB(190, 42, 54)),
+	AccentColor = Color3.fromRGB(235, 64, 72),
+	AccentStroke = Color3.fromRGB(255, 106, 112),
+	DropdownHighlight = Color3.fromRGB(235, 64, 72),
+}
+
+ApolloV2.Themes = {Crimson = CRIMSON}
+
+function ApolloV2.new(rayfield)
+	if rayfield == nil and typeof(script) == "Instance" then
+		local ok, provider = pcall(function()
+			local libraryFolder = script.Parent.Parent.Parent
+			local rayfieldFolder = libraryFolder:FindFirstChild("rayfield-gen2-main")
+			local sourceFolder = rayfieldFolder and rayfieldFolder:FindFirstChild("src")
+			local entry = sourceFolder
+			if sourceFolder and sourceFolder:IsA("Folder") then entry = sourceFolder:FindFirstChild("init") end
+			return entry and require(entry) or nil
+		end)
+		if ok then rayfield = provider end
+	end
+	if type(rayfield) ~= "table" or type(rayfield.CreateWindow) ~= "function" then
+		error("ApolloV2.new expects the Rayfield Gen2 library table", 2)
+	end
+	return setmetatable({Rayfield = rayfield, Windows = {}}, ApolloV2)
+end
+
+function ApolloV2:CreateWindow(properties)
+	if type(properties) == "string" then properties = {Name = properties} end
+	properties = properties or {}
+	local theme = properties.theme or properties.Theme or "Crimson"
+	if type(theme) == "string" then theme = ApolloV2.Themes[theme] or theme end
+	local window = self.Rayfield:CreateWindow({
+		name = properties.name or properties.Name or "Oblivion",
+		subtitle = properties.subtitle or properties.Subtitle or "Apollo V2",
+		theme = theme,
+		icon = properties.icon or properties.Icon or "moon-star",
+		showName = properties.showName or properties.ShowName or "Oblivion",
+		showIcon = properties.showIcon or properties.ShowIcon or "moon-star",
+		profile = properties.profile or properties.Profile or "Apollo V2",
+		sidebarLayout = true,
+		configuration = properties.configuration or properties.Configuration,
+	})
+	local createTab = window.CreateTab
+	function window:CreateTab(tabProperties, icon)
+		if type(tabProperties) ~= "table" then tabProperties = {name = tostring(tabProperties), icon = icon} end
+		local nativeTab = createTab(self, tabProperties)
+		nativeTab._apolloWindow = self
+		if type(self._apolloFilterTabNames) == "function" and self.tabSearchInput.Text ~= "" then
+			self._apolloFilterTabNames(self.tabSearchInput.Text)
+		end
+		return decorateHost(nativeTab)
+	end
+	function window:AddTab(name, icon)
+		if type(name) == "table" then return self:CreateTab(name) end
+		return self:CreateTab({name = tostring(name or "Tab"), icon = icon})
+	end
+	function window:AddSection(name, icon)
+		local info = type(name) == "table" and name or {name = tostring(name or "Section"), icon = icon}
+		return self:CreateSection(info)
+	end
+	function window:Toggle(visible)
+		if visible == nil then visible = self.hidden end
+		if visible then self:Show() else self:Hide() end
+		return visible
+	end
+	window.Destroy = window.Unload
+	window.SetTheme = window.ChangeTheme
+	window._apolloV2 = true
+	local usingHostedSearchFallback = ensureSidebarTabSearch(window)
+	if usingHostedSearchFallback then
+		local applyRailWidth = window._applyRailWidth
+		if type(applyRailWidth) == "function" then
+			function window:_applyRailWidth(...)
+				local result = applyRailWidth(self, ...)
+				if self._apolloReflowTabSearch then self._apolloReflowTabSearch() end
+				return result
+			end
+		end
+		local show = window.Show
+		function window:Show(...)
+			local result = show(self, ...)
+			task.delay(0.25, function()
+				if not self.unloaded and self._apolloFilterTabNames then
+					self._apolloFilterTabNames(self.tabSearchInput.Text)
+				end
+			end)
+			return result
+		end
+	end
+
+	local requestedSize = typeof(properties.Size) == "UDim2" and properties.Size or nil
+	local width = tonumber(properties.Width) or (requestedSize and requestedSize.X.Offset) or 620
+	local height = tonumber(properties.Height) or (requestedSize and requestedSize.Y.Offset)
+	if typeof(window.size) == "UDim2" and typeof(window.main) == "Instance" then
+		local camera = workspace.CurrentCamera
+		local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		width = math.clamp(width, 560, math.max(560, viewport.X - 24))
+		height = height and math.clamp(height, 350, math.max(350, viewport.Y - 24)) or window.size.Y.Offset
+		window.size = UDim2.fromOffset(width, height)
+		-- Rayfield initializes the visible frame before returning. Keep the frame and the
+		-- sizing state in sync so the first reveal uses the requested compact dimensions.
+		window.main.Size = window.size
+		if type(window._applyRailWidth) == "function" then window:_applyRailWidth() end
+	end
+	function window:SetWidth(newWidth)
+		newWidth = tonumber(newWidth)
+		assert(newWidth, "SetWidth expects a number")
+		local camera = workspace.CurrentCamera
+		local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		local widthValue = math.clamp(newWidth, 560, math.max(560, viewport.X - 24))
+		self.size = UDim2.fromOffset(widthValue, self.size.Y.Offset)
+		self.main.Size = self.size
+		if type(self._applyRailWidth) == "function" then self:_applyRailWidth() end
+		return self
+	end
+	table.insert(self.Windows, window)
+	return window
+end
+
+return ApolloV2
