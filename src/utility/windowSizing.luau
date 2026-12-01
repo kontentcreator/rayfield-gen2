@@ -78,7 +78,8 @@ local profiles = {
         chromeHeight = layouts.top.chromeHeight,
     } :: Profile,
     sidebar = {
-        defaultSize = Vector2.new(685, 450),
+        -- Apollo V2 downstream sizing change: keep the desktop window compact.
+        defaultSize = Vector2.new(620, 450),
         -- the floor sits where a rail plus a usable card still fit, in the same band the other
         -- landscape libraries settle on rather than something we invented.
         minSize = Vector2.new(560, 350),
