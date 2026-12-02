@@ -55,7 +55,7 @@ local minPlausibleViewport = 200
 
 local profiles = {
     top = {
-        defaultSize = Vector2.new(475, 500),
+        defaultSize = Vector2.new(620, 540),
         minSize = Vector2.new(300, 285),
 
         -- Height is bounded by the topbar rather than by a fraction. A flat 70% was chosen so a
