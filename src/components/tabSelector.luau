@@ -43,10 +43,10 @@ tabSelector.states = {
     -- the rail row sits on the window rather than on a strip, so its selected fill is lighter
     -- and an unselected row is bare text. Ported from RF2-Sidebar.Window.Sidebar.Options.
     sidebar = {
-        selected = { background = 0.4, stroke = 0.5, content = 0, shadow = 0.8 },
-        hover = { background = 0.7, stroke = 0.8, content = 0.3, shadow = 1 },
-        unselected = { background = 1, stroke = 1, content = 0.5, shadow = 1 },
-        hidden = { background = 1, stroke = 1, content = 1, shadow = 1 },
+        selected = { background = 0.4, stroke = 0.5, content = 0, shadow = 0.8, accent = 0, accentIcon = true },
+        hover = { background = 0.7, stroke = 0.8, content = 0.3, shadow = 1, accent = 0.7 },
+        unselected = { background = 1, stroke = 1, content = 0.5, shadow = 1, accent = 1 },
+        hidden = { background = 1, stroke = 1, content = 1, shadow = 1, accent = 1 },
     },
 }
 
@@ -170,6 +170,18 @@ local function buildPill(tab)
         Parent = tab.topbarItem,
     })
 
+    tab.topbarItemAccent = tab.window:Create("Frame", {
+        Name = "ActiveAccent",
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 6, 0.5, 0),
+        Size = UDim2.fromOffset(3, math.min(20, layout.rowHeight - 12)),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        ZIndex = 2,
+        Parent = tab.topbarItem,
+    }, { BackgroundColor3 = "AccentColor" })
+    tab.window:Create("UICorner", { CornerRadius = UDim.new(1, 0), Parent = tab.topbarItemAccent })
+
     addGradients(tab, tab.topbarItem, tab.topbarItemStroke)
 
     tab.topbarItemContainer = tab.window:Create("Frame", {
@@ -234,6 +246,18 @@ local function buildRow(tab, layout)
 
         Parent = tab.topbarItem,
     })
+
+    tab.topbarItemAccent = tab.window:Create("Frame", {
+        Name = "ActiveAccent",
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 6, 0.5, 0),
+        Size = UDim2.fromOffset(3, math.min(20, layout.rowHeight - 12)),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        ZIndex = 2,
+        Parent = tab.topbarItem,
+    }, { BackgroundColor3 = "AccentColor" })
+    tab.window:Create("UICorner", { CornerRadius = UDim.new(1, 0), Parent = tab.topbarItemAccent })
 
     tab.topbarItemStroke = tab.window:Create("UIStroke", {
         ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
@@ -324,8 +348,15 @@ function tabSelector.applyVisual(tab, state, tweenInfo)
         [tab.topbarItemStroke] = { Transparency = state.stroke },
     }
 
+    if tab.topbarItemAccent and state.accent ~= nil then
+        targets[tab.topbarItemAccent] = { BackgroundTransparency = state.accent }
+    end
+
     if tab.topbarItemIcon then
         targets[tab.topbarItemIcon] = { ImageTransparency = state.content }
+        tab.topbarItemIcon.ImageColor3 = if state.accentIcon and tab.window.theme.AccentColor
+            then tab.window.theme.AccentColor
+            else tab.window.theme.TabColor
     end
     if tab.topbarItemTitle then
         targets[tab.topbarItemTitle] = { TextTransparency = state.content }
