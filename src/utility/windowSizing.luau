@@ -55,7 +55,7 @@ local minPlausibleViewport = 200
 
 local profiles = {
     top = {
-        defaultSize = Vector2.new(620, 540),
+        defaultSize = Vector2.new(475, 500),
         minSize = Vector2.new(300, 285),
 
         -- Height is bounded by the topbar rather than by a fraction. A flat 70% was chosen so a
@@ -165,8 +165,19 @@ local function fitHorizontal(profile: Profile, availableX: number, availableY: n
     return UDim2.fromOffset(width, height)
 end
 
-function windowSizing.fit(viewport: Vector2?, mode: layouts.Mode?): UDim2
-    local profile = windowSizing.profile(mode)
+function windowSizing.fit(viewport: Vector2?, mode: layouts.Mode?, preferredSize: Vector2?): UDim2
+	local profile = windowSizing.profile(mode)
+	if preferredSize and preferredSize.X > 0 and preferredSize.Y > 0 then
+		profile = table.clone(profile)
+		profile.defaultSize = preferredSize
+		profile.minSize = Vector2.new(
+			math.min(profile.minSize.X, preferredSize.X),
+			math.min(profile.minSize.Y, preferredSize.Y)
+		)
+		if profile.minAspectRatio then
+			profile.minAspectRatio = math.min(profile.minAspectRatio, preferredSize.X / preferredSize.Y)
+		end
+	end
 
     if not viewport or viewport.X < minPlausibleViewport or viewport.Y < minPlausibleViewport then
         return UDim2.fromOffset(profile.defaultSize.X, profile.defaultSize.Y)
