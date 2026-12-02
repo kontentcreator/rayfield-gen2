@@ -1,4 +1,4 @@
---!nonstrict
+\--!nonstrict
 
 -- Copyright (c) 2026 Corridon Capital
 -- This Source Code Form is subject to the terms of the Mozilla Public
@@ -36,23 +36,33 @@ local tabSearchBottomGap = 8
 function sidebar.filterTabs(window, query)
     query = string.lower(query or "")
     local matchCount = 0
+    local matchingGroups = {}
     for _, tab in window.tabs do
         if tab.neglectSelector or not tab.topbarItem then
             continue
         end
         local name = string.lower(tostring(tab.name or ""))
-        local matches = query == "" or string.find(name, query, 1, true) ~= nil
+        local parent = string.lower(tostring(tab._apolloSubTabParent or ""))
+        local description = string.lower(tostring(tab._apolloDescription or ""))
+        local parentMatches = parent ~= "" and string.find(parent, query, 1, true) ~= nil
+        local matches = query == ""
+            or parentMatches
+            or string.find(name, query, 1, true) ~= nil
+            or string.find(description, query, 1, true) ~= nil
         tab.topbarItem.Visible = matches and not window.hidden and not window.minimised
+        if matches and parent ~= "" then
+            matchingGroups[parent] = true
+        end
         if matches then
             matchCount += 1
         end
     end
 
-    -- Section headings group tabs in the rail. During a filtered view, hide headings so
-    -- unmatched groups don't leave floating labels above the matching tabs.
     for _, section in window.tabSections do
         if section.main then
-            section.main.Visible = query == "" and not window.hidden and not window.minimised
+            local groupName = string.lower(tostring(section._apolloParentTabName or section.name or ""))
+            local groupMatches = query == "" or string.find(groupName, query, 1, true) ~= nil or matchingGroups[groupName]
+            section.main.Visible = groupMatches and not window.hidden and not window.minimised
         end
     end
 
@@ -233,7 +243,7 @@ function sidebar.build(window, layout)
     window.tabSearchInput = window:Create("TextBox", {
         Name = "SearchInput",
         Text = "",
-        PlaceholderText = locale.t("Search tabs"),
+        PlaceholderText = locale.t("Search"),
         Position = UDim2.fromOffset(34, 0),
         Size = UDim2.new(1, -66, 1, 0),
         BackgroundTransparency = 1,
@@ -280,6 +290,10 @@ function sidebar.build(window, layout)
         window.tabSearchInput:CaptureFocus()
     end)
 
+    window._apolloFilterTabNames = function(query)
+        sidebar.filterTabs(window, query)
+    end
+
     window.tabList = window:Create("ScrollingFrame", {
         Name = "Tabs",
         Active = true,
@@ -315,6 +329,43 @@ function sidebar.build(window, layout)
 
         Parent = window.tabList,
     })
+
+    window.tabOverflowDown = window:Create("TextButton", {
+        Name = "MoreTabsDown",
+        Text = "⌄",
+        TextSize = 20,
+        AutoButtonColor = true,
+        AnchorPoint = Vector2.new(0.5, 1),
+        Position = UDim2.new(0.5, 0, 1, -(layout.footerHeight + 7)),
+        Size = UDim2.fromOffset(34, 23),
+        BackgroundColor3 = Color3.fromRGB(20, 22, 25),
+        BackgroundTransparency = 0.08,
+        BorderSizePixel = 0,
+        Visible = false,
+        ZIndex = 6,
+        Parent = window.sidebar,
+    }, {TextColor3 = "ContentColor", FontFace = "Font"})
+    window:Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = window.tabOverflowDown})
+    window:Create("UIStroke", {
+        Transparency = 0.55,
+        Thickness = 1,
+        Parent = window.tabOverflowDown,
+    }, {Color = "SurfaceStroke"})
+
+    local function refreshOverflowHint()
+        local canvasHeight = window.tabList.AbsoluteCanvasSize.Y
+        local viewHeight = window.tabList.AbsoluteWindowSize.Y
+        local remaining = canvasHeight - viewHeight - window.tabList.CanvasPosition.Y
+        window.tabOverflowDown.Visible = remaining > 4 and not window.hidden and not window.minimised
+    end
+    window:Connect(window.tabList:GetPropertyChangedSignal("AbsoluteCanvasSize"), refreshOverflowHint)
+    window:Connect(window.tabList:GetPropertyChangedSignal("AbsoluteWindowSize"), refreshOverflowHint)
+    window:Connect(window.tabList:GetPropertyChangedSignal("CanvasPosition"), refreshOverflowHint)
+    window:Connect(window.tabOverflowDown.Activated, function()
+        local maxY = math.max(0, window.tabList.AbsoluteCanvasSize.Y - window.tabList.AbsoluteWindowSize.Y)
+        window.tabList.CanvasPosition = Vector2.new(0, math.min(maxY, window.tabList.CanvasPosition.Y + math.max(80, window.tabList.AbsoluteWindowSize.Y * 0.6)))
+    end)
+    task.defer(refreshOverflowHint)
 
     buildProfile(window, layout)
     sidebar.reflowProfile(window)
