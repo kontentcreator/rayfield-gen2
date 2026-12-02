@@ -197,12 +197,16 @@ local function decorateHost(host)
 		local window = self._apolloWindow
 		if not window then error("AddSubTab requires a tab created by an Apollo V2 window", 2) end
 		if not self._apolloSubtabHeader then
-			window:CreateSection({name = tostring(self.name or "Sections")})
+			self._apolloSubtabSection = window:CreateSection({name = tostring(self.name or "Subtabs")})
+			self._apolloSubtabSection._apolloParentTabName = self.name
 			self._apolloSubtabHeader = true
 		end
 		local child = window:AddTab({name = tostring(name or "Subtab"), icon = icon})
 		child._apolloSubTabParent = self.name
 		child._apolloDescription = description
+		if type(window._apolloFilterTabNames) == "function" and window.tabSearchInput.Text ~= "" then
+			window._apolloFilterTabNames(window.tabSearchInput.Text)
+		end
 		return child
 	end
 
@@ -244,7 +248,7 @@ local function ensureSidebarTabSearch(window)
 		BackgroundTransparency = 1, ZIndex = 3, Parent = window.tabSearch,
 	}, {TextColor3 = "ContentColor", FontFace = "Font"})
 	window.tabSearchInput = window:Create("TextBox", {
-		Name = "SearchInput", Text = "", PlaceholderText = "Search tabs",
+		Name = "SearchInput", Text = "", PlaceholderText = "Search",
 		Position = UDim2.fromOffset(34, 0), Size = UDim2.new(1, -66, 1, 0),
 		BackgroundTransparency = 1, ClearTextOnFocus = false, TextSize = 14,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 3, Parent = window.tabSearch,
@@ -288,15 +292,26 @@ local function ensureSidebarTabSearch(window)
 	window._apolloFilterTabNames = function(query)
 		query = string.lower(query or "")
 		local matches = 0
+		local matchingGroups = {}
 		for _, tab in window.tabs do
 			if tab.neglectSelector or not tab.topbarItem then continue end
 			local name = string.lower(tostring(tab.name or ""))
-			local visible = query == "" or string.find(name, query, 1, true) ~= nil
+			local parent = string.lower(tostring(tab._apolloSubTabParent or ""))
+			local description = string.lower(tostring(tab._apolloDescription or ""))
+			local visible = query == ""
+				or (parent ~= "" and string.find(parent, query, 1, true) ~= nil)
+				or string.find(name, query, 1, true) ~= nil
+				or string.find(description, query, 1, true) ~= nil
 			tab.topbarItem.Visible = visible and not window.hidden and not window.minimised
+			if visible and parent ~= "" then matchingGroups[parent] = true end
 			if visible then matches += 1 end
 		end
 		for _, section in window.tabSections do
-			if section.main then section.main.Visible = query == "" and not window.hidden and not window.minimised end
+			if section.main then
+				local groupName = string.lower(tostring(section._apolloParentTabName or section.name or ""))
+				local visible = query == "" or string.find(groupName, query, 1, true) ~= nil or matchingGroups[groupName]
+				section.main.Visible = visible and not window.hidden and not window.minimised
+			end
 		end
 		window.tabSearchEmpty.Visible = query ~= "" and matches == 0
 	end
@@ -349,6 +364,10 @@ function ApolloV2:CreateWindow(properties)
 	properties = properties or {}
 	local theme = properties.theme or properties.Theme or "Crimson"
 	if type(theme) == "string" then theme = ApolloV2.Themes[theme] or theme end
+	local requestedSize = typeof(properties.Size) == "UDim2" and properties.Size or nil
+	requestedSize = requestedSize or (typeof(properties.size) == "UDim2" and properties.size or nil)
+	local requestedWidth = tonumber(properties.Width or properties.width) or (requestedSize and requestedSize.X.Offset) or 620
+	local requestedHeight = tonumber(properties.Height or properties.height) or (requestedSize and requestedSize.Y.Offset) or 450
 	local window = self.Rayfield:CreateWindow({
 		name = properties.name or properties.Name or "Oblivion",
 		subtitle = properties.subtitle or properties.Subtitle or "Apollo V2",
@@ -358,13 +377,18 @@ function ApolloV2:CreateWindow(properties)
 		showIcon = properties.showIcon or properties.ShowIcon or "moon-star",
 		profile = properties.profile or properties.Profile or "Apollo V2",
 		sidebarLayout = true,
+		size = UDim2.fromOffset(requestedWidth, requestedHeight),
 		configuration = properties.configuration or properties.Configuration,
 	})
+	if type(window.SetSize) == "function" then
+		window:SetSize(requestedWidth, requestedHeight)
+	end
 	local createTab = window.CreateTab
 	function window:CreateTab(tabProperties, icon)
 		if type(tabProperties) ~= "table" then tabProperties = {name = tostring(tabProperties), icon = icon} end
 		local nativeTab = createTab(self, tabProperties)
 		nativeTab._apolloWindow = self
+		nativeTab._apolloDescription = first(tabProperties, "description", "Description")
 		if type(self._apolloFilterTabNames) == "function" and self.tabSearchInput.Text ~= "" then
 			self._apolloFilterTabNames(self.tabSearchInput.Text)
 		end
@@ -592,6 +616,20 @@ function ApolloV2:CreateWindow(properties)
 	end
 	window.CreateDialog = window.AddDialog
 	window.AddDialogue = window.AddDialog
+	function window:SetChatResponder(callback)
+		assert(callback == nil or type(callback) == "function", "SetChatResponder expects a function")
+		self._apolloChatResponder = callback
+		return self
+	end
+	function window:SetChatConfigProvider(provider)
+		assert(provider == nil or type(provider) == "table", "SetChatConfigProvider expects a provider table")
+		self._apolloChatConfigProvider = provider
+		return self
+	end
+	local chatResponder = properties.ChatResponder or properties.chatResponder
+	if chatResponder ~= nil then window:SetChatResponder(chatResponder) end
+	local chatConfigProvider = properties.ChatConfigProvider or properties.chatConfigProvider
+	if chatConfigProvider ~= nil then window:SetChatConfigProvider(chatConfigProvider) end
 	window.Destroy = window.Unload
 	window.SetTheme = window.ChangeTheme
 	window._apolloV2 = true
@@ -605,41 +643,29 @@ function ApolloV2:CreateWindow(properties)
 				return result
 			end
 		end
-		local show = window.Show
-		function window:Show(...)
-			local result = show(self, ...)
-			task.delay(0.25, function()
-				if not self.unloaded and self._apolloFilterTabNames then
-					self._apolloFilterTabNames(self.tabSearchInput.Text)
-				end
-			end)
-			return result
-		end
+	end
+	local show = window.Show
+	function window:Show(...)
+		local result = show(self, ...)
+		task.delay(0.25, function()
+			if not self.unloaded and self._apolloFilterTabNames and self.tabSearchInput then
+				self._apolloFilterTabNames(self.tabSearchInput.Text)
+			end
+		end)
+		return result
 	end
 
-	local requestedSize = typeof(properties.Size) == "UDim2" and properties.Size or nil
-	local width = tonumber(properties.Width) or (requestedSize and requestedSize.X.Offset) or 620
-	local height = tonumber(properties.Height) or (requestedSize and requestedSize.Y.Offset)
-	if typeof(window.size) == "UDim2" and typeof(window.main) == "Instance" then
-		local camera = workspace.CurrentCamera
-		local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
-		width = math.clamp(width, 560, math.max(560, viewport.X - 24))
-		height = height and math.clamp(height, 350, math.max(350, viewport.Y - 24)) or window.size.Y.Offset
-		window.size = UDim2.fromOffset(width, height)
-		-- Rayfield initializes the visible frame before returning. Keep the frame and the
-		-- sizing state in sync so the first reveal uses the requested compact dimensions.
-		window.main.Size = window.size
-		if type(window._applyRailWidth) == "function" then window:_applyRailWidth() end
-	end
 	function window:SetWidth(newWidth)
 		newWidth = tonumber(newWidth)
 		assert(newWidth, "SetWidth expects a number")
-		local camera = workspace.CurrentCamera
-		local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
-		local widthValue = math.clamp(newWidth, 560, math.max(560, viewport.X - 24))
-		self.size = UDim2.fromOffset(widthValue, self.size.Y.Offset)
-		self.main.Size = self.size
-		if type(self._applyRailWidth) == "function" then self:_applyRailWidth() end
+		local heightValue = self._preferredSize and self._preferredSize.Y or self.size.Y.Offset
+		if type(self.SetSize) == "function" then
+			self:SetSize(newWidth, heightValue)
+		else
+			self.size = UDim2.fromOffset(newWidth, heightValue)
+			self.main.Size = self.size
+			if type(self._applyRailWidth) == "function" then self:_applyRailWidth() end
+		end
 		return self
 	end
 	table.insert(self.Windows, window)
