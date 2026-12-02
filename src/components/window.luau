@@ -66,9 +66,9 @@ local viewportReconcileInterval = 2
 
 -- The size the current screen calls for, for this window's layout. Everything downstream (the
 -- reveal target, drag clamp, collapse) reads self.size, so it all inherits whatever this returns.
-local function fitWindowSize(mode): UDim2
+local function fitWindowSize(mode, preferredSize): UDim2
     local camera = variables.workspace.CurrentCamera
-    return windowSizing.fit(camera and camera.ViewportSize, mode)
+    return windowSizing.fit(camera and camera.ViewportSize, mode, preferredSize)
 end
 
 -- Per-corner radii are newer than the oldest clients Rayfield runs on, so a shape that only
@@ -224,12 +224,26 @@ function Window.new(properties)
 
     -- the layout decides the window's whole shape, so it has to settle before the first fit
     local layout = resolveLayout(properties.sidebarLayout or properties.SidebarLayout)
+    local preferredSize = properties.size or properties.Size
+    if typeof(preferredSize) == "UDim2" then
+        preferredSize = Vector2.new(preferredSize.X.Offset, preferredSize.Y.Offset)
+    else
+        local requestedWidth = tonumber(properties.width or properties.Width)
+        local requestedHeight = tonumber(properties.height or properties.Height)
+        if requestedWidth or requestedHeight then
+            local defaults = windowSizing.profile(layout.mode).defaultSize
+            preferredSize = Vector2.new(requestedWidth or defaults.X, requestedHeight or defaults.Y)
+        else
+            preferredSize = nil
+        end
+    end
 
     local self = setmetatable({
         name = properties.name or properties.Name or "Rayfield Window",
         subheading = properties.subtitle or properties.Subtitle,
         layout = layout,
-        size = fitWindowSize(layout.mode),
+        _preferredSize = preferredSize,
+        size = fitWindowSize(layout.mode, preferredSize),
         instances = {},
         connections = {},
 
@@ -839,6 +853,10 @@ function Window:CreateTab(properties)
         end
     end
 
+    if self.layout.mode == "sidebar" and self.tabSearchInput and self.tabSearchInput.Text ~= "" then
+        sidebar.filterTabs(self, self.tabSearchInput.Text)
+    end
+
     return newTab
 end
 
@@ -1438,7 +1456,7 @@ function Window:_applyWindowSize()
         return
     end
 
-    local size = fitWindowSize(self.layout.mode)
+    local size = fitWindowSize(self.layout.mode, self._preferredSize)
     local changed = size ~= self.size
     self.size = size
 
@@ -1461,6 +1479,34 @@ function Window:_applyWindowSize()
     self.main.Size = size
     self:_clampToScreen()
     self:_syncDragBar()
+end
+
+-- Remember the requested size separately from the currently fitted size. A later camera or
+-- viewport change can then constrain the window temporarily without replacing the user's
+-- chosen dimensions with the Rayfield default.
+function Window:SetSize(widthOrSize, height)
+    local preferredSize
+    if typeof(widthOrSize) == "UDim2" then
+        preferredSize = Vector2.new(widthOrSize.X.Offset, widthOrSize.Y.Offset)
+    else
+        local width = tonumber(widthOrSize)
+        local heightValue = tonumber(height)
+        assert(width and heightValue, "SetSize expects UDim2 or width and height")
+        preferredSize = Vector2.new(width, heightValue)
+    end
+    assert(preferredSize.X > 0 and preferredSize.Y > 0, "SetSize dimensions must be positive")
+
+    self._preferredSize = preferredSize
+    self.size = fitWindowSize(self.layout.mode, preferredSize)
+    self:_applyRailWidth()
+    if self.hidden or self.minimised or self.animating or self._revealing then
+        self._pendingResize = true
+        return self
+    end
+    self.main.Size = self.size
+    self:_clampToScreen()
+    self:_syncDragBar()
+    return self
 end
 
 -- The rail keeps its labels while there's width to spare and drops to icons when there isn't,
@@ -2223,6 +2269,9 @@ function Window:_quickRestore()
         end
         self:_setTabSectionsVisible(true)
         self:_setTabSectionsShown(true, fadeInfo)
+        if self.layout.mode == "sidebar" and self.tabSearchInput then
+            sidebar.filterTabs(self, self.tabSearchInput.Text)
+        end
 
         self:_revealElements(0.035, 0.4)
     end)
@@ -2334,6 +2383,9 @@ function Window:_firstShow()
                     task.wait(tabStagger)
                 end
             end
+        end
+        if self.layout.mode == "sidebar" and self.tabSearchInput then
+            sidebar.filterTabs(self, self.tabSearchInput.Text)
         end
     end)
 
