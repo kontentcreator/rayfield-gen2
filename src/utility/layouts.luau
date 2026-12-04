@@ -93,24 +93,24 @@ layouts.sidebar = {
 
     -- offset, not scale: element rows want a stable width, so a narrower window takes it out
     -- of the rail rather than shaving both sides proportionally.
-    railWidth = 219,
+    railWidth = 195,
     -- under railCollapseBelow the rail drops its titles and becomes an icon rail, which is the
     -- difference between a usable content card and an unusable one on a phone.
     railCollapsedWidth = 64,
-    railCollapseBelow = 589,
+    railCollapseBelow = 560,
 
-    rowHeight = 38,
-    rowCornerRadius = 14,
+    rowHeight = 34,
+    rowCornerRadius = 11,
     rowSpacing = 4,
     -- clears the selected row's glow, which reaches about this far past its own top edge
-    railPadding = 17,
+    railPadding = 14,
     rowInset = 15,
     rowPadding = 10,
-    rowContentSpacing = 6,
-    rowIconSize = 20,
+    rowContentSpacing = 8,
+    rowIconSize = 18,
 
-    footerHeight = 60,
-    avatarSize = 34,
+    footerHeight = 40,
+    avatarSize = 30,
 
     pageDirection = Enum.FillDirection.Vertical,
 
