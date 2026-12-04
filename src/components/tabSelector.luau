@@ -43,7 +43,7 @@ tabSelector.states = {
     -- the rail row sits on the window rather than on a strip, so its selected fill is lighter
     -- and an unselected row is bare text. Ported from RF2-Sidebar.Window.Sidebar.Options.
     sidebar = {
-        selected = { background = 0.4, stroke = 0.5, content = 0, shadow = 0.8, accent = 0, accentIcon = true },
+        selected = { background = 0.4, stroke = 0.18, content = 0, shadow = 0.8, accent = 0, accentIcon = true },
         hover = { background = 0.7, stroke = 0.8, content = 0.3, shadow = 1, accent = 0.7 },
         unselected = { background = 1, stroke = 1, content = 0.5, shadow = 1, accent = 1 },
         hidden = { background = 1, stroke = 1, content = 1, shadow = 1, accent = 1 },
