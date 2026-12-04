@@ -223,7 +223,7 @@ function Window.new(properties)
     end
 
     -- the layout decides the window's whole shape, so it has to settle before the first fit
-    local layout = resolveLayout(properties.sidebarLayout or properties.SidebarLayout)
+    local layout = resolveLayout(properties.sidebarLayout or properties.SidebarLayout or properties.sidebarlayout)
     local preferredSize = properties.size or properties.Size
     if typeof(preferredSize) == "UDim2" then
         preferredSize = Vector2.new(preferredSize.X.Offset, preferredSize.Y.Offset)
@@ -252,6 +252,7 @@ function Window.new(properties)
         showIcon = properties.showIcon or properties.ShowIcon or constants.icons.rayfield,
         -- collapse to a round badge rather than an icon-and-label pill
         showIconOnly = properties.showIconOnly or properties.ShowIconOnly or false,
+        sidebarActions = properties.sidebarActions or properties.SidebarActions or false,
         -- the line under the player's name in the sidebar's profile block
         profileText = properties.profile or properties.Profile,
 
@@ -315,7 +316,7 @@ function Window.new(properties)
         keepOnScreen = true, -- clamp the drag so the window cant be pulled off screen
         welcomeToast = true, -- the "signed in as" toast on first open for a new/changed account
         haptics = true, -- buzzes on presses and notifications; silent where the device has none
-        showProfile = true, -- the player chip at the base of the sidebar rail
+        showProfile = false, -- the reference rail uses a toggle-key hint at its base
         usageAnalytics = true, -- SIA: anonymous counts of what is used (utility/sia)
     }
 
@@ -699,6 +700,12 @@ function Window.new(properties)
     -- the field is built after the rail, so hand it the width the rail actually settled on
     self:_applyRailWidth()
 
+    if self.layout.mode == "sidebar" and not self.sidebarActions then
+        self.minimiseAction.action.Visible = false
+        self.settingsAction.action.Visible = false
+        self.searchAction.action.Visible = false
+    end
+
     self.unloaded = false
     self.minimised = false
     self.hidden = true
@@ -710,6 +717,14 @@ function Window.new(properties)
     -- saved settings land after the rail was built against the defaults, so let it settle again
     self:LoadSettings()
     if self.layout.mode == "sidebar" then
+        local showProfile = properties.showProfile
+        if showProfile == nil then showProfile = properties.ShowProfile end
+        if type(showProfile) == "boolean" then
+            self.settings.showProfile = showProfile
+        end
+        if self.hideHintKey then
+            self.hideHintKey.Text = self.settings.toggleKeybind.Name
+        end
         sidebar.reflowProfile(self)
         sidebar.setSubtitle(self, self.profileText)
     end
@@ -1740,6 +1755,9 @@ function Window:_buildSettingsUI()
         isMenuToggle = true, -- reject keys already owned by an element keybind
         onChanged = function(key)
             self.settings.toggleKeybind = key
+            if self.hideHintKey then
+                self.hideHintKey.Text = key.Name
+            end
             self:SaveSettings()
         end,
     })
@@ -2087,6 +2105,11 @@ function Window:_fadeSurfaces(shown, fadeInfo)
             BackgroundTransparency = if shown then self.layout.cardTransparency else 1,
         }
         targets[self.elementsStroke] = { Transparency = if shown then 0 else 1 }
+    end
+
+    if self.sidebarPanel and self.sidebarPanelStroke then
+        targets[self.sidebarPanel] = { BackgroundTransparency = if shown then 0.08 else 1 }
+        targets[self.sidebarPanelStroke] = { Transparency = if shown then 0.78 else 1 }
     end
 
     for instance, properties in targets do
