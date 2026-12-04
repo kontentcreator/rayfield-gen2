@@ -14,6 +14,7 @@ local enums = require(script.Parent.enums)
 local persistenceSettings = {}
 
 type SettingsWindow = {
+    layout: { mode: string },
     settings: {
         toggleKeybind: EnumItem,
         mouseOverride: boolean,
@@ -33,6 +34,7 @@ type DecodedSettings = {
     haptics: unknown?,
     showProfile: unknown?,
     usageAnalytics: unknown?,
+    sidebarStyle: unknown?,
 }
 
 function persistenceSettings.getSettingsPath(): (string, string)
@@ -53,6 +55,7 @@ function persistenceSettings.saveSettings(window: SettingsWindow): boolean
         haptics = window.settings.haptics,
         showProfile = window.settings.showProfile,
         usageAnalytics = window.settings.usageAnalytics,
+        sidebarStyle = if window.layout.mode == "sidebar" then "apollo-reference-v1" else nil,
     }
 
     local ok, encoded = pcall(variables.httpService.JSONEncode, variables.httpService, data)
@@ -143,6 +146,11 @@ function persistenceSettings.loadSettings(window: SettingsWindow): boolean
 
     if type(settings.showProfile) == "boolean" then
         window.settings.showProfile = settings.showProfile
+    end
+    if window.layout.mode == "sidebar" and settings.sidebarStyle ~= "apollo-reference-v1" then
+        -- Before the screenshot-matched rail, Rayfield defaulted this to true. Treat that old
+        -- default as migrated so the new toggle-key footer is visible on first launch.
+        window.settings.showProfile = false
     end
     if type(settings.usageAnalytics) == "boolean" then
         window.settings.usageAnalytics = settings.usageAnalytics
