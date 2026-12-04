@@ -33,6 +33,10 @@ export type WindowProps = {
     showIcon: (string | number)?,
     showIconOnly: boolean?, -- collapse to a round icon badge instead of an icon-and-label pill
     sidebarLayout: boolean?, -- tabs down the left instead of across the top
+    SidebarLayout: boolean?, -- PascalCase alias for script configurations
+    sidebarlayout: boolean?, -- legacy all-lowercase alias
+    sidebarActions: boolean?, -- keep settings, minimize and global search actions visible in sidebar mode
+    showProfile: boolean?, -- show the player profile in the sidebar footer instead of the toggle-key hint
     profile: string?, -- the line under the player's name in the sidebar; empty leaves the name alone
     configuration: WindowConfiguration?,
     fallbackFont: (Font | Enum.Font)?, -- built-in stand-in shown in secure mode while the brand font downloads
