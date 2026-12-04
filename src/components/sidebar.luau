@@ -29,6 +29,10 @@ local avatarPlateTransparency = 0.95
 local settleInfo = TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 local tabSearchHeight = 36
 local tabSearchBottomGap = 8
+local tabSearchTop = 78
+local panelInset = 8
+local panelRightInset = 25
+local headerInset = 24
 
 -- Apollo V2 downstream addition: keep a Tahoe-style search field above the connected
 -- sidebar tabs. This filters navigation labels; Rayfield's title-bar search still searches
@@ -89,7 +93,7 @@ local function buildProfile(window, layout)
     window.profile = window:Create("Frame", {
         Name = "Profile",
         AnchorPoint = Vector2.new(0.5, 1),
-        Position = UDim2.fromScale(0.5, 1),
+        Position = UDim2.new(0.5, 0, 1, -panelInset),
         Size = UDim2.new(1, 0, 0, layout.footerHeight),
         BackgroundTransparency = 1,
 
@@ -198,9 +202,8 @@ end
 function sidebar.build(window, layout)
     window.sidebar = window:Create("Frame", {
         Name = "Sidebar",
-        AnchorPoint = Vector2.new(0, 1),
-        Position = UDim2.fromScale(0, 1),
-        Size = UDim2.new(0, layout.railWidth, 1, -layout.chromeHeight),
+        Position = UDim2.fromScale(0, 0),
+        Size = UDim2.new(0, layout.railWidth, 1, 0),
         BackgroundTransparency = 1,
 
         Visible = false, -- In = true
@@ -208,10 +211,90 @@ function sidebar.build(window, layout)
         Parent = window.main,
     })
 
+    window.sidebarPanel = window:Create("Frame", {
+        Name = "SidebarPanel",
+        Position = UDim2.fromOffset(panelInset, panelInset),
+        Size = UDim2.new(1, -(panelInset + panelRightInset), 1, -panelInset * 2),
+        BackgroundColor3 = Color3.fromRGB(14, 16, 19),
+        BackgroundTransparency = 1, -- shown with the rest of the window surfaces
+        BorderSizePixel = 0,
+        ZIndex = 1,
+        Parent = window.sidebar,
+    })
+    window:Create("UICorner", {
+        CornerRadius = UDim.new(0, 13),
+        Parent = window.sidebarPanel,
+    })
+    window.sidebarPanelStroke = window:Create("UIStroke", {
+        Color = Color3.fromRGB(77, 81, 89),
+        Thickness = 1,
+        Transparency = 1,
+        Parent = window.sidebarPanel,
+    })
+    window:Create("UIGradient", {
+        Rotation = 270,
+        Color = ColorSequence.new(Color3.fromRGB(19, 21, 25), Color3.fromRGB(10, 11, 14)),
+        Parent = window.sidebarPanel,
+    })
+
+    -- In sidebar mode the brand belongs in the rail. Keep the topbar as a clean drag strip
+    -- with its actions on the right, matching the reference's rail header and lone close button.
+    if window.topContainer then
+        window.topContainer.Parent = window.sidebar
+        window.topContainer.AnchorPoint = Vector2.zero
+        window.topContainer.Position = UDim2.new(0, headerInset, 0, 19)
+        window.topContainer.Size = UDim2.new(1, -(headerInset + panelRightInset + 15), 0, 42)
+        window.topContainer.ZIndex = 3
+    end
+    for _, instance in {window.topbarIcon, window.titleContainer, window.title, window.subtitle, window.tagContainer} do
+        if instance then instance.ZIndex = 3 end
+    end
+    if window.topbarIcon then window.topbarIcon.Size = UDim2.fromOffset(27, 27) end
+
+    window.hideHint = window:Create("Frame", {
+        Name = "HideHint",
+        AnchorPoint = Vector2.new(0, 1),
+        Position = UDim2.new(0, layout.rowInset, 1, -panelInset),
+        Size = UDim2.new(1, -layout.rowInset * 2, 0, 27),
+        BackgroundTransparency = 1,
+        Parent = window.sidebar,
+    })
+    window.hideHintKey = window:Create("TextLabel", {
+        Name = "ToggleKey",
+        Text = window.settings.toggleKeybind.Name,
+        TextSize = 13,
+        BackgroundColor3 = Color3.fromRGB(17, 19, 22),
+        BackgroundTransparency = 0.05,
+        BorderSizePixel = 0,
+        Size = UDim2.fromOffset(27, 27),
+        TextXAlignment = Enum.TextXAlignment.Center,
+        TextYAlignment = Enum.TextYAlignment.Center,
+        ZIndex = 3,
+        Parent = window.hideHint,
+    }, {TextColor3 = "ContentColor", FontFace = "Font"})
+    window:Create("UICorner", {CornerRadius = UDim.new(0, 7), Parent = window.hideHintKey})
+    window:Create("UIStroke", {
+        Color = Color3.fromRGB(70, 74, 82),
+        Thickness = 1,
+        Transparency = 0.45,
+        Parent = window.hideHintKey,
+    })
+    window.hideHintText = window:Create("TextLabel", {
+        Name = "HintText",
+        Text = "to hide",
+        TextSize = 12,
+        Position = UDim2.fromOffset(37, 0),
+        Size = UDim2.new(1, -37, 1, 0),
+        BackgroundTransparency = 1,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 3,
+        Parent = window.hideHint,
+    }, {TextColor3 = "PlaceholderColor", FontFace = "Font"})
+
     window.tabSearch = window:Create("Frame", {
         Name = "TabSearch",
-        Position = UDim2.new(0, layout.rowInset, 0, layout.railPadding),
-        Size = UDim2.new(1, -layout.rowInset * 2, 0, tabSearchHeight),
+        Position = UDim2.new(0, layout.rowInset, 0, tabSearchTop),
+        Size = UDim2.new(1, -(layout.rowInset * 2 + panelRightInset), 0, tabSearchHeight),
         BackgroundColor3 = Color3.fromRGB(255, 255, 255),
         BackgroundTransparency = 0.94,
         BorderSizePixel = 0,
@@ -270,8 +353,8 @@ function sidebar.build(window, layout)
     window.tabSearchEmpty = window:Create("TextLabel", {
         Name = "NoMatchingTabs",
         Text = locale.t("No matching tabs"),
-        Position = UDim2.new(0, layout.rowInset, 0, layout.railPadding + tabSearchHeight + 24),
-        Size = UDim2.new(1, -layout.rowInset * 2, 0, 22),
+        Position = UDim2.new(0, layout.rowInset, 0, tabSearchTop + tabSearchHeight + 24),
+        Size = UDim2.new(1, -(layout.rowInset * 2 + panelRightInset), 0, 22),
         BackgroundTransparency = 1,
         TextSize = 13,
         TextXAlignment = Enum.TextXAlignment.Center,
@@ -297,8 +380,8 @@ function sidebar.build(window, layout)
     window.tabList = window:Create("ScrollingFrame", {
         Name = "Tabs",
         Active = true,
-        Position = UDim2.new(0, 0, 0, layout.railPadding + tabSearchHeight + tabSearchBottomGap),
-        Size = UDim2.new(1, 0, 1, -(layout.railPadding + tabSearchHeight + tabSearchBottomGap)),
+        Position = UDim2.new(0, 0, 0, tabSearchTop + tabSearchHeight + tabSearchBottomGap),
+        Size = UDim2.new(1, -panelRightInset, 1, -(tabSearchTop + tabSearchHeight + tabSearchBottomGap + layout.footerHeight)),
         BackgroundTransparency = 1,
         BorderSizePixel = 0,
         AutomaticCanvasSize = Enum.AutomaticSize.Y,
@@ -336,7 +419,7 @@ function sidebar.build(window, layout)
         TextSize = 20,
         AutoButtonColor = true,
         AnchorPoint = Vector2.new(0.5, 1),
-        Position = UDim2.new(0.5, 0, 1, -(layout.footerHeight + 7)),
+        Position = UDim2.new(0.5, (panelInset - panelRightInset) / 2, 1, -(layout.footerHeight + 7)),
         Size = UDim2.fromOffset(34, 23),
         BackgroundColor3 = Color3.fromRGB(20, 22, 25),
         BackgroundTransparency = 0.08,
@@ -380,10 +463,14 @@ function sidebar.reflowProfile(window)
     if window.profile then
         window.profile.Visible = shown
     end
-    local listTop = layout.railPadding + tabSearchHeight + tabSearchBottomGap
-    local footerOffset = if shown then layout.footerHeight else 0
+    if window.hideHint then
+        window.hideHint.Visible = not shown
+    end
+    local listTop = tabSearchTop + tabSearchHeight + tabSearchBottomGap
+    local footerOffset = layout.footerHeight
+    local listRightInset = if window._sidebarCollapsed then 0 else panelRightInset
     window.tabList.Position = UDim2.new(0, 0, 0, listTop)
-    window.tabList.Size = UDim2.new(1, 0, 1, -listTop - footerOffset)
+    window.tabList.Size = UDim2.new(1, -listRightInset, 1, -listTop - footerOffset)
 end
 
 -- Take the rail's width, and size what it displaces with it. The card and its fade start where
@@ -391,25 +478,64 @@ end
 function sidebar.applyWidth(window, width)
     local layout = window.layout
 
-    window.sidebar.Size = UDim2.new(0, width, 1, -layout.chromeHeight)
+    window.sidebar.Size = UDim2.new(0, width, 1, 0)
+    if window.sidebarPanel then
+        window.sidebarPanel.Size = UDim2.new(1, -(panelInset + panelRightInset), 1, -panelInset * 2)
+    end
     window.elements.Size = UDim2.new(1, -width, 1, -layout.chromeHeight)
     window.bottomFade.Size = UDim2.new(1, -width, layout.fadeSize.Y.Scale, layout.fadeSize.Y.Offset)
     search.railWidth(window, width)
 
     local collapsed = width < (layout.railWidth :: number)
+    window._sidebarCollapsed = collapsed
+    local listRightInset = if collapsed then 0 else panelRightInset
+    if window.tabList then
+        window.tabList.Size = UDim2.new(1, -listRightInset, 1, -tabSearchTop - tabSearchHeight - tabSearchBottomGap - layout.footerHeight)
+    end
+    if window.topContainer then
+        if collapsed then
+            window.topContainer.AnchorPoint = Vector2.new(0.5, 0)
+            window.topContainer.Position = UDim2.new(0.5, 0, 0, 19)
+            window.topContainer.Size = UDim2.fromOffset(30, 34)
+            window.topContainerLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            if window.titleContainer then window.titleContainer.Visible = false end
+            if window.tagContainer then window.tagContainer.Visible = false end
+            if window.topbarIcon then window.topbarIcon.Size = UDim2.fromOffset(24, 24) end
+        else
+            window.topContainer.AnchorPoint = Vector2.zero
+            window.topContainer.Position = UDim2.new(0, headerInset, 0, 19)
+            window.topContainer.Size = UDim2.new(1, -(headerInset + panelRightInset + 15), 0, 42)
+            window.topContainerLayout.HorizontalAlignment = Enum.HorizontalAlignment.Left
+            if window.titleContainer then window.titleContainer.Visible = true end
+            if window.tagContainer then window.tagContainer.Visible = true end
+            if window.topbarIcon then window.topbarIcon.Size = UDim2.fromOffset(27, 27) end
+        end
+    end
     if window.tabSearch then
         if collapsed then
-            window.tabSearch.Position = UDim2.new(0, math.max(0, (width - 40) / 2), 0, layout.railPadding)
+            window.tabSearch.Position = UDim2.new(0, math.max(0, (width - 40) / 2), 0, tabSearchTop)
             window.tabSearch.Size = UDim2.fromOffset(40, tabSearchHeight)
             window.tabSearchInput.Visible = false
             window.tabSearchClear.Visible = false
             window.tabSearchIcon.Position = UDim2.new(0.5, -8, 0, 10)
         else
-            window.tabSearch.Position = UDim2.new(0, layout.rowInset, 0, layout.railPadding)
-            window.tabSearch.Size = UDim2.new(1, -layout.rowInset * 2, 0, tabSearchHeight)
+            window.tabSearch.Position = UDim2.new(0, layout.rowInset, 0, tabSearchTop)
+            window.tabSearch.Size = UDim2.new(1, -(layout.rowInset * 2 + panelRightInset), 0, tabSearchHeight)
             window.tabSearchInput.Visible = true
             window.tabSearchClear.Visible = window.tabSearchInput.Text ~= ""
             window.tabSearchIcon.Position = UDim2.fromOffset(11, 10)
+        end
+    end
+
+    if window.hideHint then
+        if collapsed then
+            window.hideHint.Position = UDim2.new(0, math.max(0, (width - 27) / 2), 1, -panelInset)
+            window.hideHint.Size = UDim2.fromOffset(27, 27)
+            window.hideHintText.Visible = false
+        else
+            window.hideHint.Position = UDim2.new(0, layout.rowInset, 1, -panelInset)
+            window.hideHint.Size = UDim2.new(1, -layout.rowInset * 2, 0, 27)
+            window.hideHintText.Visible = true
         end
     end
 
