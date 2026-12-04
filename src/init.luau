@@ -367,7 +367,7 @@ function ApolloV2:CreateWindow(properties)
 	local requestedSize = typeof(properties.Size) == "UDim2" and properties.Size or nil
 	requestedSize = requestedSize or (typeof(properties.size) == "UDim2" and properties.size or nil)
 	local requestedWidth = tonumber(properties.Width or properties.width) or (requestedSize and requestedSize.X.Offset) or 620
-	local requestedHeight = tonumber(properties.Height or properties.height) or (requestedSize and requestedSize.Y.Offset) or 450
+	local requestedHeight = tonumber(properties.Height or properties.height) or (requestedSize and requestedSize.Y.Offset) or 480
 	local window = self.Rayfield:CreateWindow({
 		name = properties.name or properties.Name or "Oblivion",
 		subtitle = properties.subtitle or properties.Subtitle or "Apollo V2",
@@ -377,6 +377,7 @@ function ApolloV2:CreateWindow(properties)
 		showIcon = properties.showIcon or properties.ShowIcon or "moon-star",
 		profile = properties.profile or properties.Profile or "Apollo V2",
 		sidebarLayout = true,
+		sidebarActions = properties.sidebarActions or properties.SidebarActions,
 		size = UDim2.fromOffset(requestedWidth, requestedHeight),
 		configuration = properties.configuration or properties.Configuration,
 	})
