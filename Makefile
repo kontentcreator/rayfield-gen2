@@ -40,7 +40,8 @@ GLOBAL_TYPES_URL ?= https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/$(L
 GLOBAL_TYPES_STAMP ?= $(GLOBAL_TYPES).ref
 COVERAGE_THRESHOLD ?= 70
 
-.PHONY: help install hooks ci check test test-verbose coverage coverage-baseline testez-model test-place format format-check lint typecheck build bundle serve sourcemap-watch dev clean
+.PHONY: help install hooks ci check test test-verbose coverage coverage-baseline testez-model test-place format format-check lint typecheck build bundle serve sourcemap-watch dev clean apollo-bundle
+
 
 help:
 	@echo Rayfield Gen2 Make targets:
@@ -60,6 +61,7 @@ help:
 	@echo   typecheck  Generate sourcemap and run luau-lsp analysis
 	@echo   build      Build the Rojo place file
 	@echo   bundle     Build the release Luau bundle
+	@echo   apollo-bundle  Build the Apollo release Luau bundle
 	@echo   serve      Start the Rojo development server
 	@echo   clean      Remove generated local outputs
 	@echo   dev        Start Rojo serve and watch sourcemap generation
@@ -135,6 +137,9 @@ build:
 bundle:
 	$(MKDIR) "$(dir $(BUNDLE_FILE))"
 	$(LUNE) run wax bundle output="$(BUNDLE_FILE)" input="$(WAX_PROJECT)" minify=true env-name=Rayfield
+
+apollo-bundle: bundle
+	sh scripts/build-apollo-bundle.sh
 
 serve:
 	$(ROJO) serve $(PROJECT_FILE)
