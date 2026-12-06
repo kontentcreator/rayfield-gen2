@@ -1958,15 +1958,15 @@ Offset+12),TweenInfo.new(0.2,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),32
 (x,y):UDim2 local z=f.workspace.CurrentCamera return am.fit(z and z.ViewportSize,x,y)end local x,y={'TopLeftRadius',
 'TopRightRadius','BottomLeftRadius','BottomRightRadius'},(function()return(pcall(function()local x=Instance.new
 'UICorner'x.TopLeftRadius=UDim.new(0,1)x:Destroy()end))end)()local function z(A)return if A then b.sidebar else b.top
-end local A={WindowColor=true,SidebarGradient=true,CloseGradientColor=true,ElementGradient=true,ElementStrokeGradient=
-true,TabBackground=true,TabStroke=true,SliderProgress=true}local function B(C,D)if A[C]and typeof(D)=='Color3'then
-return ColorSequence.new(D)end return D end local function C(D)return if typeof(D)=='ColorSequence'then D.Keypoints[1].
-Value else D end local function D(E,F)local G=E._toastsTop if not G then return end local H=if E._collapsedShown then n
-else m if not F or G.Position==H then G.Position=H return end f.tweenService:Create(G,o,{Position=H}):Play()end local 
-function E(F,G)local H=0.299*F.R+0.587*F.G+0.114*F.B local I=if H>0.5 then Color3.new(0,0,0)else Color3.new(1,1,1)return
-F:Lerp(I,G)end local function F(G,H)if H.ElementGradient then local I=C(G.ElementGradient)if H.ElementStroke==nil then G
-.ElementStroke=E(I,0.28)end if H.ElementStrokeGradient==nil then G.ElementStrokeGradient=ColorSequence.new(E(I,0.4))end
-if H.ElementStrokeHover==nil then G.ElementStrokeHover=E(I,0.52)end end if H.TabBackground and H.TabStroke==nil then G.
+end local A={WindowColor=true,SidebarGradient=true,ElementGradient=true,ElementStrokeGradient=true,TabBackground=true,
+TabStroke=true,SliderProgress=true}local function B(C,D)if A[C]and typeof(D)=='Color3'then return ColorSequence.new(D)
+end return D end local function C(D)return if typeof(D)=='ColorSequence'then D.Keypoints[1].Value else D end local 
+function D(E,F)local G=E._toastsTop if not G then return end local H=if E._collapsedShown then n else m if not F or G.
+Position==H then G.Position=H return end f.tweenService:Create(G,o,{Position=H}):Play()end local function E(F,G)local H=
+0.299*F.R+0.587*F.G+0.114*F.B local I=if H>0.5 then Color3.new(0,0,0)else Color3.new(1,1,1)return F:Lerp(I,G)end local 
+function F(G,H)if H.ElementGradient then local I=C(G.ElementGradient)if H.ElementStroke==nil then G.ElementStroke=E(I,
+0.28)end if H.ElementStrokeGradient==nil then G.ElementStrokeGradient=ColorSequence.new(E(I,0.4))end if H.
+ElementStrokeHover==nil then G.ElementStrokeHover=E(I,0.52)end end if H.TabBackground and H.TabStroke==nil then G.
 TabStroke=ColorSequence.new(E(C(G.TabBackground),0.4))end end local function G(H)if typeof(H)=='table'then return H
 elseif typeof(H)=='string'then local I=g:FindFirstChild(string.lower(H))if I then return ac(I)end ak.warn(
 "Rayfield: unknown theme '"..H.."', using default")elseif H~=nil then ak.warn
@@ -1997,13 +1997,9 @@ guiContainer})M.main=M:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,2
 Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.fromOffset((M.size.X.Offset-50),0),
 BackgroundTransparency=1,Visible=false,Parent=M.screenGui})M.drag=ac(ab.Parent.drag).new(M)M.windowCorner=M:Create(
 'UICorner',{Parent=M.main},{CornerRadius='CornerRoundness'})M.windowStroke=M:Create('UIStroke',{Transparency=1,Parent=M.
-main},{Color='SurfaceStroke'})M.windowGradient=M:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,-0.1),Parent=M.
-main},{Color={'WindowColor',ag.toColorSequence}})M.closeGradient=M:Create('Frame',{Name='CloseGradient',AnchorPoint=
-Vector2.new(1,0),Position=UDim2.new(1,-12,0,10),Size=UDim2.fromOffset(300,145),BackgroundColor3=Color3.fromRGB(255,255,
-255),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=1,Parent=M.main})M:Create('UICorner',{CornerRadius=UDim.new(1,0),
-Parent=M.closeGradient})M:Create('UIGradient',{Rotation=135,Parent=M.closeGradient},{Color='CloseGradientColor',
-Transparency='CloseGradientTransparency'})M.bottomFade=M:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,255),
-BorderSizePixel=0,AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1),Size=M.layout.fadeSize,ZIndex=ai.zIndex.
+main},{Color='SurfaceStroke'})M.windowGradient=M:Create('UIGradient',{Rotation=135,Offset=Vector2.new(0,0),Parent=M.main
+},{Color={'WindowColor',ag.toColorSequence}})M.bottomFade=M:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,255)
+,BorderSizePixel=0,AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1),Size=M.layout.fadeSize,ZIndex=ai.zIndex.
 bottomFade,BackgroundTransparency=1,Parent=M.main})M.bottomFadeCorner=M:_roundCorners(M.bottomFade,M.layout.fadeCorners)
 M.bottomFadeGradient=M:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,0.2),Transparency=M.layout.
 fadeTransparency,Parent=M.bottomFade},{Color={'WindowColor',function(N)return ColorSequence.new(ag.toColorSequence(N).
@@ -2246,21 +2242,20 @@ elementLock,Visible=false,BackgroundTransparency=1,Parent=K.main},{BackgroundCol
 'UICorner',{Parent=K.lockScrim},{CornerRadius='ElementCornerRadius'})end function h._setContentVisible(J,K)J.elements.
 Visible=K J.tabList.Visible=K if J.sidebar then J.sidebar.Visible=K end end function h._fadeSurfaces(J,K,L)local M={[J.
 windowShadow]={Transparency=if K then 0.6 else 1},[J.windowStroke]={Transparency=if K then(J.theme.
-WindowStrokeTransparency or 0.95)else 1},[J.bottomFade]={BackgroundTransparency=if K then 0 else 1}}if J.closeGradient
-then M[J.closeGradient]={BackgroundTransparency=if K then 0 else 1}end if J.elementsStroke then M[J.elements]={
-BackgroundTransparency=if K then J.layout.cardTransparency else 1}M[J.elementsStroke]={Transparency=if K then 0 else 1}
-end if J.sidebarPanel and J.sidebarPanelStroke then M[J.sidebarPanel]={BackgroundTransparency=if K then 0.08 else 1}M[J.
-sidebarPanelStroke]={Transparency=if K then 0.78 else 1}end for N,O in M do if L then f.tweenService:Create(N,L,O):Play(
-)else for P,Q in O do N[P]=Q end end end e.setProfileShown(J,K,L)end function h._fadeSelectedElementsOut(J)if J.
-selectedTab then for K,L in ipairs(J.selectedTab.elements)do L:_setShown(false,true)end end end function h.
-_revealElements(J,K,L)for M,N in pairs(J.tabs)do if N~=J.selectedTab then for O,P in ipairs(N.elements)do P:_setShown(
-true,false)end end end local M=J.selectedTab if not M then return end local N=M.tabPage local O=N.AbsolutePosition.Y
-local P,Q,R=O+N.AbsoluteWindowSize.Y,math.floor(L/K),0 for S,T in ipairs(M.elements)do local U=T.main.AbsolutePosition.Y
-local V=(U+T.main.AbsoluteSize.Y)>O and U<P if V then T:_setShown(true,true)R+=1 if R<=Q then task.wait(K)end else T:
-_setShown(true,false)end end end function h.Show(J)if J.animating or not J.hidden then return end J.animating=true J.
-_revealing=true if J._sia then J._sia:window(if J._siaShown then'restore'else'open')end J._siaShown=true if J.
-configuration.autoLoad and not J._autoLoaded then J._autoLoaded=true local K,L=pcall(J.Load,J)if not K then ak.warn(
-'Rayfield: Failed to load configuration - '..tostring(L))end end J.hidden=false J.minimised=false if J.
+WindowStrokeTransparency or 0.95)else 1},[J.bottomFade]={BackgroundTransparency=if K then 0 else 1}}if J.elementsStroke
+then M[J.elements]={BackgroundTransparency=if K then J.layout.cardTransparency else 1}M[J.elementsStroke]={Transparency=
+if K then 0 else 1}end if J.sidebarPanel and J.sidebarPanelStroke then M[J.sidebarPanel]={BackgroundTransparency=if K
+then 0.08 else 1}M[J.sidebarPanelStroke]={Transparency=if K then 0.78 else 1}end for N,O in M do if L then f.
+tweenService:Create(N,L,O):Play()else for P,Q in O do N[P]=Q end end end e.setProfileShown(J,K,L)end function h.
+_fadeSelectedElementsOut(J)if J.selectedTab then for K,L in ipairs(J.selectedTab.elements)do L:_setShown(false,true)end
+end end function h._revealElements(J,K,L)for M,N in pairs(J.tabs)do if N~=J.selectedTab then for O,P in ipairs(N.
+elements)do P:_setShown(true,false)end end end local M=J.selectedTab if not M then return end local N=M.tabPage local O=
+N.AbsolutePosition.Y local P,Q,R=O+N.AbsoluteWindowSize.Y,math.floor(L/K),0 for S,T in ipairs(M.elements)do local U=T.
+main.AbsolutePosition.Y local V=(U+T.main.AbsoluteSize.Y)>O and U<P if V then T:_setShown(true,true)R+=1 if R<=Q then
+task.wait(K)end else T:_setShown(true,false)end end end function h.Show(J)if J.animating or not J.hidden then return end
+J.animating=true J._revealing=true if J._sia then J._sia:window(if J._siaShown then'restore'else'open')end J._siaShown=
+true if J.configuration.autoLoad and not J._autoLoaded then J._autoLoaded=true local K,L=pcall(J.Load,J)if not K then ak
+.warn('Rayfield: Failed to load configuration - '..tostring(L))end end J.hidden=false J.minimised=false if J.
 _themeRefreshPending then J._themeRefreshPending=false J:_refreshElementThemes()end J.collapsedInteract.Visible=false if
 J._freeMouse then J._freeMouse()end if J.hasShownOnce then J:_quickRestore()else J.hasShownOnce=true J:_firstShow()end
 end function h._quickRestore(J)local K=J:_clampedPosition(J._restorePosition or UDim2.new(0.5,0,0.5,0))J.
@@ -2409,13 +2404,10 @@ AccentStroke=Color3.fromRGB(96,164,255),ToggleKnobOff=Color3.fromRGB(196,206,232
 ),DropdownHighlight=Color3.fromRGB(48,120,240),NeutralButton=Color3.fromRGB(40,48,78),NeutralButtonHover=Color3.fromRGB(
 54,64,100),NeutralButtonStroke=Color3.fromRGB(120,138,195)}end)()end,[35]=function()local aa,ab,ac=a(35)local ad return(
 function(...)local ae=ac(ab.Parent.Parent.utility.variables)return{CornerRoundness=UDim.new(0,26),WindowColor=
-ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(6,7,8)),ColorSequenceKeypoint.new(1,Color3.fromRGB(22,24,26
-))},ShadowColor=Color3.fromRGB(5,7,9),WindowStrokeTransparency=0.84,CloseGradientColor=ColorSequence.new{
-ColorSequenceKeypoint.new(0,Color3.fromRGB(82,86,90)),ColorSequenceKeypoint.new(1,Color3.fromRGB(42,46,50))},
-CloseGradientTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.64),NumberSequenceKeypoint.new(0.36,0.8),
-NumberSequenceKeypoint.new(0.76,0.96),NumberSequenceKeypoint.new(1,1)},SidebarBackground=Color3.fromRGB(25,28,31),
-SidebarGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(33,36,39)),ColorSequenceKeypoint.new(1,
-Color3.fromRGB(22,25,28))},SidebarStroke=Color3.fromRGB(64,68,73),ElementStroke=Color3.fromRGB(37,40,44),ElementGradient
+ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(42,44,46)),ColorSequenceKeypoint.new(1,Color3.fromRGB(13,15
+,17))},ShadowColor=Color3.fromRGB(5,7,9),WindowStrokeTransparency=0.84,SidebarBackground=Color3.fromRGB(20,22,24),
+SidebarGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(27,29,31)),ColorSequenceKeypoint.new(1,
+Color3.fromRGB(16,18,20))},SidebarStroke=Color3.fromRGB(64,68,73),ElementStroke=Color3.fromRGB(37,40,44),ElementGradient
 =ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(19,21,24)),ColorSequenceKeypoint.new(1,Color3.fromRGB(23,
 25,28))},ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(42,45,49)),
 ColorSequenceKeypoint.new(1,Color3.fromRGB(53,57,61))},TabColor=Color3.fromRGB(255,255,255),TabBackground=ColorSequence.
@@ -2757,32 +2749,36 @@ false end local h,i,j=g::(url:string)->number?,d::string,{}ai[i]=j f.spawn(funct
 local l,m=pcall(h,i)k=if l and m==404 then k+1 else 0 if k>=ah.giveUpAfter then af.warn
 [[Rayfield: Sentivel doesn't recognise this heartbeat, so pings have stopped. Check the ping URL.]]break end f.wait(ah.
 period)end if ai[i]==j then ai[i]=nil end end)return true end return ah end)()end,[52]=function()local aa,ab,ac=a(52)
-local ad return(function(...)local ae,af=ac(ab.Parent.imageCache),ac(ab.Parent.variables)type AvatarCallback=ae.
-AvatarCallback type PreloadCallback=ae.PreloadCallback local ag={}ag.rewrites=ae.rewrites ag.onBlock=nil::((unknown)->()
-)?type PendingProperties={[string]:boolean}ag.pending={}::{[number]:{[Instance]:PendingProperties}}local ah,ai:{[string]
-:boolean}=false,{Image=true,HoverImage=true,PressedImage=true}local function aj(ak:unknown):number?if type(ak)=='number'
-then return ak elseif type(ak)=='string'then return tonumber(string.match(ak,'^rbxassetid://(%d+)$'))end return nil end
-local function ak(al:unknown):string if ag.onBlock then ag.onBlock(al)end return''end function ag.preload(al:
-PreloadCallback?):(boolean,number)ah=false return ae.preload(function(am)ah=true table.clear(ag.pending)if al then al(am
-)end end)end function ag.avatar(al:number,am:AvatarCallback?):string if not af.secureMode then return`rbxthumb://type=AvatarHeadShot&id={
-al}&w=48&h=48`end return ae.avatar(al,am)end function ag.assign(al:Instance,am:string,b:unknown)local c=al::any if not
-ai[am]then c[am]=b return end c[am]=ag.resolve(b)if af.secureMode and not ah then local d=aj(b)if d and not ag.rewrites[
-d]then local e=ag.pending[d]if not e then e=setmetatable({},{__mode='k'})::any ag.pending[d]=e end local f=e[al]if not f
-then f={}e[al]=f end f[am]=true end end end ae.onCached=function(al:number)local am=ag.pending[al]if not am then return
-end local b=ag.rewrites[al]if b then for c,d in am do if c.Parent then local e=c::any for f in d do e[f]=b end end end
-end ag.pending[al]=nil end function ag.resolve(al:unknown):string if al==nil or al==0 or al==''then return''end if type(
-al)=='string'then if string.sub(al,1,11)=='rbxasset://'then return al end if string.sub(al,1,11)=='rbxthumb://'then
-return if af.secureMode then ak(al)else al end end local am:number?if type(al)=='number'then am=al elseif type(al)==
-'string'then am=tonumber(string.match(al,'^rbxassetid://(%d+)$'))end local b=if am then ag.rewrites[am]else nil if b
-then return b end if af.secureMode then return ak(al)end if type(al)=='number'then return'rbxassetid://'..al end if
-type(al)=='string'then return al end return ak(al)end return ag end)()end,[53]=function()local aa,ab,ac=a(53)local ad
-return(function(...)local ae,af,ag,ah=ac(ab.Parent.filesystem),ac(ab.Parent.path),ac(ab.Parent.variables),ac(ab.Parent.
-constants)export type RewriteMap={[number]:string}export type CacheSettledCallback=(failed:number)->()export type
-PreloadCallback=CacheSettledCallback export type AvatarCallback=(uri:string)->()export type OnCachedCallback=(id:number
-)->()export type ThumbnailEntry={state:string?,imageUrl:string?}export type ThumbnailResponse={data:{ThumbnailEntry}?}
-local ai,aj,ak,al,am,b,c,d:{[number]:string}={},ag.fileSystemManager:getRootFolder(),ag.fileSystemManager:
-getAssetsFolder(),ag.assetResolver,[[https://raw.githubusercontent.com/SiriusSoftwareLtd/rayfield-gen2/main/assets/]],48
-,[[https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=%d&size=%dx%d&format=Png&isCircular=false]],{}for e,f
+local ad return(function(...)local ae,af,ag=ac(ab.Parent.imageCache),ac(ab.Parent.lucide),ac(ab.Parent.variables)type
+AvatarCallback=ae.AvatarCallback type PreloadCallback=ae.PreloadCallback local ah={}local function ai(aj:unknown):any if
+type(aj)~='string'then return nil end local ak,al=pcall(af.GetAsset,aj)return if ak and type(al)=='table'and type(al.Url
+)=='string'then al else nil end ah.rewrites=ae.rewrites ah.onBlock=nil::((unknown)->())?type PendingProperties={[string]
+:boolean}ah.pending={}::{[number]:{[Instance]:PendingProperties}}local aj,ak:{[string]:boolean}=false,{Image=true,
+HoverImage=true,PressedImage=true}local function al(am:unknown):number?if type(am)=='number'then return am elseif type(
+am)=='string'then return tonumber(string.match(am,'^rbxassetid://(%d+)$'))end return nil end local function am(b:unknown
+):string if ah.onBlock then ah.onBlock(b)end return''end function ah.preload(b:PreloadCallback?):(boolean,number)aj=
+false return ae.preload(function(c)aj=true table.clear(ah.pending)if b then b(c)end end)end function ah.avatar(b:number,
+c:AvatarCallback?):string if not ag.secureMode then return`rbxthumb://type=AvatarHeadShot&id={b}&w=48&h=48`end return ae
+.avatar(b,c)end function ah.assign(b:Instance,c:string,d:unknown)local e=b::any if not ak[c]then e[c]=d return end if c
+=='Image'then local f=ai(d)if f then e.Image=f.Url e.ImageRectSize=f.ImageRectSize or Vector2.new(0,0)e.ImageRectOffset=
+f.ImageRectOffset or Vector2.new(0,0)return end e.ImageRectSize=Vector2.new(0,0)e.ImageRectOffset=Vector2.new(0,0)end e[
+c]=ah.resolve(d)if ag.secureMode and not aj then local f=al(d)if f and not ah.rewrites[f]then local g=ah.pending[f]if
+not g then g=setmetatable({},{__mode='k'})::any ah.pending[f]=g end local h=g[b]if not h then h={}g[b]=h end h[c]=true
+end end end ae.onCached=function(b:number)local c=ah.pending[b]if not c then return end local d=ah.rewrites[b]if d then
+for e,f in c do if e.Parent then local g=e::any for h in f do g[h]=d end end end end ah.pending[b]=nil end function ah.
+resolve(b:unknown):string if b==nil or b==0 or b==''then return''end if type(b)=='string'then if string.sub(b,1,11)==
+'rbxasset://'then return b end if string.sub(b,1,11)=='rbxthumb://'then return if ag.secureMode then am(b)else b end
+local c=ai(b)if c then return c.Url end end local c:number?if type(b)=='number'then c=b elseif type(b)=='string'then c=
+tonumber(string.match(b,'^rbxassetid://(%d+)$'))end local d=if c then ah.rewrites[c]else nil if d then return d end if
+ag.secureMode then return am(b)end if type(b)=='number'then return'rbxassetid://'..b end if type(b)=='string'then return
+b end return am(b)end return ah end)()end,[53]=function()local aa,ab,ac=a(53)local ad return(function(...)local ae,af,ag
+,ah=ac(ab.Parent.filesystem),ac(ab.Parent.path),ac(ab.Parent.variables),ac(ab.Parent.constants)export type RewriteMap={[
+number]:string}export type CacheSettledCallback=(failed:number)->()export type PreloadCallback=CacheSettledCallback
+export type AvatarCallback=(uri:string)->()export type OnCachedCallback=(id:number)->()export type ThumbnailEntry={state
+:string?,imageUrl:string?}export type ThumbnailResponse={data:{ThumbnailEntry}?}local ai,aj,ak,al,am,b,c,d:{[number]:
+string}={},ag.fileSystemManager:getRootFolder(),ag.fileSystemManager:getAssetsFolder(),ag.assetResolver,
+[[https://raw.githubusercontent.com/SiriusSoftwareLtd/rayfield-gen2/main/assets/]],48,
+[[https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=%d&size=%dx%d&format=Png&isCircular=false]],{}for e,f
 in ah.icons do local g=f::number d[g]=am..tostring(g)..'.png'end local e=0 for f in d do e+=1 end ai.rewrites={}::
 RewriteMap ai.onCached=nil::OnCachedCallback?local f='\137PNG\r\n\26\n'local function g(h:string,i:string):string?if
 type(getfenv().getcustomasset)~='function'or typeof(ae.isfile)~='function'then return nil end if not ae.isfile(h)then
@@ -2817,48 +2813,998 @@ cardCorners:{string}?}ae.top={mode='top'::Mode,topbarHeight=af,chromeHeight=ag+a
 tabPageLeftInset=10,tabPageRightInset=10,elementSectionInset=40,pageDirection=Enum.FillDirection.Horizontal,fadeSize=
 UDim2.new(1,0,-9.3E-2,100),fadeTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.
 new(0.4414,0),NumberSequenceKeypoint.new(0.7007,0.631),NumberSequenceKeypoint.new(1,1)}}::Layout ae.sidebar={mode=
-'sidebar'::Mode,topbarHeight=af,chromeHeight=af,tabPageLeftInset=0,tabPageRightInset=28,elementSectionInset=40,railWidth
-=195,railCollapsedWidth=64,railCollapseBelow=560,rowHeight=34,rowCornerRadius=11,rowSpacing=4,railPadding=14,rowInset=15
-,rowPadding=10,rowContentSpacing=8,rowIconSize=18,footerHeight=40,avatarSize=30,pageDirection=Enum.FillDirection.
-Vertical,cardTransparency=0.98,cardStrokeRotation=55,cardCorners={'TopLeftRadius','BottomRightRadius'},
-cardStrokeTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.9),NumberSequenceKeypoint.new(0.128,0.95),
-NumberSequenceKeypoint.new(0.414,0.985),NumberSequenceKeypoint.new(1,1)},fadeSize=UDim2.new(1,0,0,55),fadeTransparency=
-NumberSequence.new{NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.377,0),NumberSequenceKeypoint.new(1,1)},
-fadeCorners={'BottomRightRadius'}}::Layout function ae.get(aj:unknown):Layout?if aj=='sidebar'then return ae.sidebar
-elseif aj=='top'then return ae.top end return nil end function ae.railWidthFor(aj:Layout,ak:number):number if aj.mode~=
-'sidebar'then return 0 end local al=aj.railWidth::number if ak<(aj.railCollapseBelow::number)then return aj.
-railCollapsedWidth::number end return al end return ae end)()end,[55]=function()local aa,ab,ac=a(55)local ad return(
-function(...)local ae,af,ag=ac(ab.Parent.variables),ac(ab.Parent.log),{}export type LocaleToken={[any]:string}export
-type Translator=(source:string,localeId:string)->string?export type TranslationTables={[string]:{[string]:string}}ag.
-strings={}::TranslationTables ag.current='en'ag.translator=nil::Translator?local ah={}local function ai(aj:string):
-string return string.match(aj,'^(%a+)')or aj end function ag.t(aj:unknown):unknown if type(aj)~='string'or aj==''then
-return aj end return{[ah]=aj}end function ag.isToken(aj:unknown):boolean return type(aj)=='table'and type((aj::{[any]:
-unknown})[ah])=='string'end function ag.sourceOf(aj:LocaleToken):string return aj[ah]end function ag.resolve(aj:unknown)
-:any if type(aj)~='string'then return aj end if ag.translator then local ak,al=pcall(ag.translator,aj,ag.current)if ak
-and type(al)=='string'and al~=''then return al end end local ak=ag.strings[ag.current]if ak and ak[aj]then return ak[aj]
-end local al=ag.strings[ai(ag.current)]if al and al[aj]then return al[aj]end return aj end function ag.register(aj:
-TranslationTables?)if type(aj)~='table'then return end for ak,al in aj do if type(ak)=='string'and type(al)=='table'then
-ak=string.lower(ak)local am=ag.strings[ak]if not am then am={}ag.strings[ak]=am end for b,c in al do if type(b)==
-'string'and type(c)=='string'then am[b]=c else af.warn(`Rayfield: skipping a '{ak}' translation, entries must be string to string.`
-)end end end end end function ag.setActive(aj:string?):string ag.current=if type(aj)=='string'and aj~=''then string.
-lower(aj)else'en'return ag.current end function ag.detect():string local aj=ae.localizationService.RobloxLocaleId if
-type(aj)=='string'and aj~=''then return string.lower(aj)end return'en'end return ag end)()end,[56]=function()local aa,ab
-,ac=a(56)local ad return(function(...)local function ae<T>(af:T):T local ag=af::any function ag.Lock(ah,ai:string?)ah.
-window:_setElementLocked(ah,true,ai)end function ag.Unlock(ah)ah.window:_setElementLocked(ah,false)end function ag.
-IsLocked(ah):boolean return ah.locked==true end return af end return ae end)()end,[57]=function()local aa,ab,ac=a(57)
-local ad return(function(...)local ae,af=ac(ab.Parent.runtime),{}type SuppressPredicate=()->boolean local function ag():
-boolean return ae.secureMode end local ah:SuppressPredicate,ai:SuppressPredicate?=ag function af.setSecureModeSource(aj:
-SuppressPredicate?)ah=if type(aj)=='function'then aj else ag end function af.setSuppressPredicate(aj:SuppressPredicate?)
-ai=if type(aj)=='function'then aj else nil end local function aj():boolean if ai and ai()then return true end return ah(
-)end function af.warn(...)if aj()then return end warn(...)end function af.print(...)if aj()then return end print(...)end
-return af end)()end,[58]=function()local aa,ab,ac=a(58)local ad return(function(...)local function ae<T>(af:T):T local
+'sidebar'::Mode,topbarHeight=af,chromeHeight=af,tabPageLeftInset=0,tabPageRightInset=0,elementSectionInset=40,railWidth=
+195,railCollapsedWidth=64,railCollapseBelow=560,rowHeight=34,rowCornerRadius=11,rowSpacing=4,railPadding=14,rowInset=15,
+rowPadding=10,rowContentSpacing=8,rowIconSize=18,footerHeight=40,avatarSize=30,pageDirection=Enum.FillDirection.Vertical
+,cardTransparency=0.98,cardStrokeRotation=55,cardCorners={'TopLeftRadius','BottomRightRadius'},cardStrokeTransparency=
+NumberSequence.new{NumberSequenceKeypoint.new(0,0.9),NumberSequenceKeypoint.new(0.128,0.95),NumberSequenceKeypoint.new(
+0.414,0.985),NumberSequenceKeypoint.new(1,1)},fadeSize=UDim2.new(1,0,0,55),fadeTransparency=NumberSequence.new{
+NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.377,0),NumberSequenceKeypoint.new(1,1)},fadeCorners={
+'BottomRightRadius'}}::Layout function ae.get(aj:unknown):Layout?if aj=='sidebar'then return ae.sidebar elseif aj=='top'
+then return ae.top end return nil end function ae.railWidthFor(aj:Layout,ak:number):number if aj.mode~='sidebar'then
+return 0 end local al=aj.railWidth::number if ak<(aj.railCollapseBelow::number)then return aj.railCollapsedWidth::number
+end return al end return ae end)()end,[55]=function()local aa,ab,ac=a(55)local ad return(function(...)local ae,af,ag=ac(
+ab.Parent.variables),ac(ab.Parent.log),{}export type LocaleToken={[any]:string}export type Translator=(source:string,
+localeId:string)->string?export type TranslationTables={[string]:{[string]:string}}ag.strings={}::TranslationTables ag.
+current='en'ag.translator=nil::Translator?local ah={}local function ai(aj:string):string return string.match(aj,'^(%a+)'
+)or aj end function ag.t(aj:unknown):unknown if type(aj)~='string'or aj==''then return aj end return{[ah]=aj}end
+function ag.isToken(aj:unknown):boolean return type(aj)=='table'and type((aj::{[any]:unknown})[ah])=='string'end
+function ag.sourceOf(aj:LocaleToken):string return aj[ah]end function ag.resolve(aj:unknown):any if type(aj)~='string'
+then return aj end if ag.translator then local ak,al=pcall(ag.translator,aj,ag.current)if ak and type(al)=='string'and
+al~=''then return al end end local ak=ag.strings[ag.current]if ak and ak[aj]then return ak[aj]end local al=ag.strings[
+ai(ag.current)]if al and al[aj]then return al[aj]end return aj end function ag.register(aj:TranslationTables?)if type(aj
+)~='table'then return end for ak,al in aj do if type(ak)=='string'and type(al)=='table'then ak=string.lower(ak)local am=
+ag.strings[ak]if not am then am={}ag.strings[ak]=am end for b,c in al do if type(b)=='string'and type(c)=='string'then
+am[b]=c else af.warn(`Rayfield: skipping a '{ak}' translation, entries must be string to string.`)end end end end end
+function ag.setActive(aj:string?):string ag.current=if type(aj)=='string'and aj~=''then string.lower(aj)else'en'return
+ag.current end function ag.detect():string local aj=ae.localizationService.RobloxLocaleId if type(aj)=='string'and aj~=
+''then return string.lower(aj)end return'en'end return ag end)()end,[56]=function()local aa,ab,ac=a(56)local ad return(
+function(...)local function ae<T>(af:T):T local ag=af::any function ag.Lock(ah,ai:string?)ah.window:_setElementLocked(ah
+,true,ai)end function ag.Unlock(ah)ah.window:_setElementLocked(ah,false)end function ag.IsLocked(ah):boolean return ah.
+locked==true end return af end return ae end)()end,[57]=function()local aa,ab,ac=a(57)local ad return(function(...)local
+ae,af=ac(ab.Parent.runtime),{}type SuppressPredicate=()->boolean local function ag():boolean return ae.secureMode end
+local ah:SuppressPredicate,ai:SuppressPredicate?=ag function af.setSecureModeSource(aj:SuppressPredicate?)ah=if type(aj)
+=='function'then aj else ag end function af.setSuppressPredicate(aj:SuppressPredicate?)ai=if type(aj)=='function'then aj
+else nil end local function aj():boolean if ai and ai()then return true end return ah()end function af.warn(...)if aj()
+then return end warn(...)end function af.print(...)if aj()then return end print(...)end return af end)()end,[58]=
+function()local aa,ab,ac=a(58)local ad return(function(...)local ae={}local function af(...)for ag=1,select('#',...)do
+if typeof((select(ag,...)))~='function'then return false end end return true end local function ag(ah:{any},ai:{any})for
+aj,ak in ai do if ah[aj]then continue end ah[aj]=ak end return ah end local ah={}do local ai='lucide-icons'ah.Supported=
+af(isfile,isfolder,makefolder,readfile,writefile,getcustomasset)ah.CanDelete=ah.Supported and af(listfiles,delfolder)
+function ah.Path(aj:string?):string return if aj then`{ai}/{aj}`else ai end function ah.EnsureFolder(aj:string?)local ak
+=''for al,am in string.split(ah.Path(aj),'/')do ak=if ak==''then am else`{ak}/{am}`if not isfolder(ak)then makefolder(ak
+)end end end function ah.IsFile(aj:string):boolean local ak,al=pcall(isfile,ah.Path(aj))return ak and al==true end
+function ah.IsFolder(aj:string):boolean local ak,al=pcall(isfolder,ah.Path(aj))return ak and al==true end function ah.
+Read(aj:string):string?return if ah.IsFile(aj)then readfile(ah.Path(aj))else nil end function ah.Write(aj:string,ak:
+string)writefile(ah.Path(aj),ak)end function ah.Download(aj:string,ak:string,al:((string)->boolean)?)if ah.IsFile(aj)
+then return end local am=game:HttpGet(ak)assert(not al or al(am),`Invalid download for {aj}`)ah.Write(aj,am)end function
+ah.ListNames():{string}local aj={}for ak,al in listfiles(ai)do local am=al:gsub('\\','/'):gsub('/$',''):match'([^/]+)$'
+if am then table.insert(aj,am)end end return aj end function ah.DeleteFolder(aj:string)if ah.CanDelete and ah.IsFolder(
+aj)then pcall(delfolder,ah.Path(aj))end end function ah.GetAsset(aj:string):string return getcustomasset(ah.Path(aj))end
+end local ai={'^'..string.rep('%x',64)..'$','^font%-'..string.rep('%x',64)..'$','^sprites%-%d%d%d%d%-%d%d%-%d%dT%d+Z?$'}
+local function aj(ak:string):boolean for al,am in ai do if ak:match(am)then return true end end return false end local 
+function ak(al:string)if not ah.CanDelete then return end local am,b='cache.txt',ah.Path(al)local c=string.split(ah.
+Read(am)or'','\n')local d=if c[1]==b then c[2]else c[1]for e,f in ah.ListNames()do local g=ah.Path(f)if aj(f)and g~=b
+and g~=d and not ah.IsFile(g)then ah.DeleteFolder(f)end end ah.Write(am,b..'\n'..(d or''))end local al,am,b=
+[[https://raw.githubusercontent.com/notpoiu/lucide-roblox-direct/d64d9e669ba2b9aad9491dbbf6a8443b3ffd173d/]],
+[[0d0438b2b95b5b535f5727460999f674aeab313d8a5114052ed96deb2f8b7acd]],false if ah.Supported then b=pcall(function()ah.
+EnsureFolder(am)for c=1,2 do ah.Download(`{am}/{c}.png`,`{al}spritesheets/{c}.png`,function(d)return d:sub(1,8)==
+'\137PNG\r\n\26\n'end)end ah.GetAsset(`{am}/1.png`)end)if b then pcall(ak,am)end end local c={{
+'align-vertical-distribute-center','chevron-down','list-restart','table-cells-split','gavel','dna-off','refresh-ccw-dot'
+,'venus','bean','circle-question-mark','folder-code','bolt','heater','feather','align-horizontal-distribute-center',
+'grip-vertical','pill-bottle','person-standing','badge-swiss-franc','between-horizontal-end','file-braces-corner',
+'rotate-cw','house-plus','bus-front','shield-ellipsis','between-vertical-end','globe-lock','tags','concierge-bell',
+'bookmark-minus','plant-pot','file-down','picture-in-picture','messages-square','scissors','file-check-corner',
+'phone-call','anchor','hand-helping','text-wrap','birdhouse','wifi-off','cloud-alert','message-square','cloud-download',
+'folder-plus','cctv-off','notebook-dot','mirror-round','user-round','pointer','between-horizontal-start',
+'chevrons-up-down','brush','message-circle-more','parentheses','book-up-2','flame','chevrons-up','square-dashed',
+'square-mouse-pointer','superscript','signal','wifi-cog','hexagon','navigation-2-off','eye-off','arrows-up-from-line',
+'file-code-corner','square-centerline-dashed-horizontal','panels-right-bottom','scaling','hash','arrow-left-from-line',
+'ship','ticket-percent','calendar-clock','x','non-binary','voicemail','presentation','tree-palm','badge','captions-off',
+'align-vertical-justify-center','download','mouse-right','text-align-justify-start','lens-convex','shrimp-off','focus',
+'diamond-percent','arrow-big-up','volume-x','mouse-pointer-click','face-slightly-smiling-plus','hard-drive','grid-2x2-x'
+,'package-minus','cloud','pipette','corner-left-down','badge-cent','cloud-lightning','user-round-pen',
+'arrow-left-to-line','book-open-text','monitor-cloud','parking-meter','cat','heart-handshake','dam','trees','ham',
+'circle-pause','chess-king','bean-off','clef-alto','separator-horizontal','ambulance','globe-code','citrus',
+'phone-missed','calendar-off','chart-column','battery-medium','square-minus','star-check','decimals-arrow-left',
+'folder-output','menu','bangladeshi-taka','image-down','terminal','building-complex-plus','circle-dot-dashed','medal',
+'cake-slice','git-graph','armchair','tickets','qr-code','copy','goal','book-bookmark','trending-down','creative-commons'
+,'layers-arrow-down','ev-charger','user-star','road','nfc','align-center-horizontal','text-align-justify-end','car',
+'notebook-tabs','ear','videotape','sun-moon','chart-scatter','podium','toolbox','calendar','calendar-cog',
+'gallery-horizontal','clipboard-x','list-sort-ascending','book-open','circle-pile','rectangle-ellipsis','badge-plus',
+'badge-info','file-headphone','bow-arrow','clipboard-pen-line','user-round-key','folder-search','utensils-crossed',
+'arrow-up','arrow-up-from-dot','align-vertical-justify-start','layers-minus','pause','shrub','flag','biceps-flexed',
+'align-horizontal-distribute-end','donut','calendar-plus-2','move-vertical','file-pen-line','badge-russian-ruble',
+'radius','pilcrow','corner-left-up','georgian-lari','cable','book-user','square-arrow-down','circle-plus','view','cctv',
+'circle-arrow-left','square-off','octagon-alert','panel-bottom-dashed','book-a','align-end-vertical','thumbs-up','globe'
+,'rabbit','layers-plus','door-stairwell','banknote-arrow-down','message-square-off','dice-4','message-circle-x',
+'folder-x','message-circle-warning','map','move','zoom-out','zoom-in','arrow-up-left','award','zodiac-virgo',
+'layout-panel-top','file-check','list-music','arrow-down-wide-narrow','unfold-horizontal','lens-concave','zodiac-pisces'
+,'stone','motorbike','music-4','wind-arrow-up','shield-x','file-volume','disc-3','file-signal','columns-4','archive-x',
+'zodiac-libra','square-dashed-kanban','mouse-pointer-2','clock-arrow-up','clock-fading','pencil-sparkles','zodiac-leo',
+'vegan','star-plus','zodiac-gemini','clef-bass','message-circle-plus','popsicle','credit-card-plus',
+'square-chevron-left','fast-forward','user-pen','chess-knight','wifi-pen','files','send-to-back','alarm-clock',
+'zodiac-aries','zodiac-aquarius','receipt','wifi','shopping-basket','send','x-line-top','solar-panel','shelving-unit',
+'worm','workflow','wine-off','germ-off','brush-cleaning','skip-back','wine','book-audio','wind-arrow-down','file-scan',
+'cupcake','midi-port','message-square-dashed','tic-tac-toe','euro','chevrons-left','wifi-sync','umbrella','skip-forward'
+,'clipboard-copy','map-pin-off','arrow-up-from-line','circle-chevron-up','magnet','wifi-high','circle-small',
+'align-vertical-space-between','lamp-desk','circle-arrow-up','zap','beaker','sun-dim','whistle','wheat-off','paintbrush'
+,'wheat','broccoli','weight-tilde','weight','chevron-up','send-horizontal','flask-conical-off','pen-tool',
+'database-check','webcam-off','form','pencil-ruler','dna','arrow-big-down-dash','chart-area','bug-off','webcam',
+'waypoints','card-sim','waves-vertical','waves-ladder','map-pin-search','waves-horizontal','eye-dashed','save','ellipse'
+,'spell-check','waves-arrow-down','watch','popcorn','blocks','washing-machine','layer-arrow-up','microchip','heart',
+'badge-minus','cloud-sun','circle','shield-alert','wand-sparkles','utensils','map-minus','wallpaper','wallet-minimal',
+'separator-vertical','wallet-cards','wallet','scan-square','ampersands','vote','user-search','volume-off','fence',
+'rows-3','square-user-round','volume-1','volume','sunrise','strikethrough','calendar-days','folder-bookmark',
+'volleyball','banknote-arrow-up','layout-arrow-right','clock-arrow-right','dollar-sign','message-square-quote','virus',
+'tag','video','list-minus','cloud-hail','package-plus','eye-closed','app-window-mac','vibrate','ellipsis','copy-check',
+'venus-and-mars','satellite','bookmark-plus','pentagon','folder-key','coffee','circle-power','logs','hourglass',
+'tickets-plane','folder-git','vector-polygon','bomb','layers-2','battery-full','vault','line-dot-bottom-vertical',
+'chart-gantt','folder-tree','command','badge-dollar-sign','align-start-vertical','briefcase-conveyor-belt',
+'message-circle-question-mark','badge-x','bluetooth-off','van','square-square','cannabis','equal-approximately-not',
+'book','grip-horizontal','circle-minus','audio-waveform','moon-star','arrow-down-narrow-wide','maximize-2',
+'database-backup','wand','receipt-turkish-lira','users-round','calendar-minus-2','copy-minus','users','folder-input',
+'book-image','user-x','mouse-left','tag-plus','shirt','percent','server-off','move-up','user-round-x',
+'user-round-search','plug-2','crosshair','chess-rook','brackets','calendar-heart','list-ordered','image-plus','star-x',
+'mic-off','user-round-group','arrow-big-left','square-split-horizontal','user-round-cog','user-round-check','clover',
+'sun-snow','sofa','user-round-arrow-left','computer','funnel-x','user-minus','clock-2','calendar-fold','fish-off','baby'
+,'database-x','fold-vertical','user-lock','hop','face-angry','user-key','cigarette','calendar-chevrons-right',
+'user-group','user-cog','diamond-plus','server-cog','file-chart-column','triangle-dashed','git-pull-request-closed',
+'badge-check','user','usb-c-port','layers-arrow-up','plug-zap','heading-4','chess-queen','graduation-cap','grid-3x2',
+'zodiac-sagittarius','square-dashed-x-corner','square-dashed-bottom-code','clock-7','ethernet-port','scan-text','upload'
+,'shower-head','equal-not','unplug','move-down','clock-arrow-down','ticket-slash','ruler','locate','unlink',
+'circle-user-round','university','ungroup','list-filter','map-pin-check','egg-off','unfold-vertical','cog','dog',
+'ice-cream-bowl','swords','spotlight','panel-right-dashed','undo-2','paper-bag','truck-electric','undo','check-line',
+'underline','bubbles','bot','chart-bar-increasing','umbrella-off','playing-card','air-vent','type-outline','dot',
+'flask-round','mouth','armenian-dram','clipboard-paste','chevron-last','book-heart','paperclip','circle-parking',
+'globe-check','cloud-check','panel-left','circle-chevron-right','case-lower','fan','squares-unite','arrow-down-up',
+'git-fork','forward','brain-circuit','between-vertical-start','database','panel-right','fingerprint-pattern','turntable'
+,'turkish-lira','log-out','git-branch-plus','clipboard-minus','file-text','tube-lotion','truck','trophy',
+'table-rows-split','milk-off','tv-minimal','cloud-upload','banknote','triangles-centerline-dashed-horizontal',
+'message-circle-dashed-check','drumstick','folder-closed','calendar-search','triangle-alert','line-dot-top-vertical',
+'bell-ring','circle-chevron-left','triangle','arrow-down','arrow-up-down','folder-dot','tree-deciduous','trending-up',
+'whole-word','monitor','disc-2','trending-up-down','square-asterisk','user-shield','transgender','tv-minimal-play',
+'circle-stop','align-vertical-space-around','chess-bishop','train-front-tunnel','train-front','arrow-big-down',
+'circle-parking-off','calendar-x-2','user-plus','move-diagonal-2','bandage','gallery-horizontal-end','panel-top-dashed',
+'traffic-cone','tractor','tram-front','tower-control','plug','touchpad-off','audio-lines','touchpad','torus','tornado',
+'toothbrush-sparkles','rocket','toothbrush','ear-off','tool-case','save-check','toilet','squares-exclude','printer',
+'megaphone-off','toggle-left','arrow-big-right','section','file-clock','timer-reset','toy-brick','square-chevron-down',
+'dice-1','drill','app-window','robot-vacuum','hand-metal','timer','spell-check-2','timeline','ticket-x','list-plus',
+'sport-shoe','rotate-ccw-key','ticket-minus','chart-pie','replace','message-circle-off','copy-slash','wind',
+'move-down-left','layout-panel-left','thermometer-sun','circle-percent','thermometer-snowflake',
+'circle-arrow-out-down-right','square-x','italic','chart-column-increasing','thermometer','step-forward','theater',
+'a-arrow-down','broom-sparkles','sticker','lock-keyhole-open','text-quote','newspaper','text-cursor-input','text-cursor'
+,'heart-pulse','import','badge-turkish-lira','square-terminal','file-music','text-align-justify-center','beef','faucet',
+'file-user','text-align-justify','square-radical','text-align-end','image-upscale','book-type','text-align-center',
+'signpost-big','test-tubes','cloudy','test-tube-diagonal','rugby-ball','brick-wall-fire','navigation-off','arrow-left',
+'car-taxi-front','square-scissors','mouth-off','chevrons-right-left','tent','telescope','house-wifi','tangent',
+'saudi-riyal','leaf','square-dimensions','face-slightly-smiling','align-end-horizontal','layer-arrow-down','equal',
+'megaphone','calendar-x','tally-3','table-of-contents','egg','tally-1','rotate-cw-clock','ship-cargo',
+'circle-pound-sterling','video-off','japanese-yen','tablets','tablet-smartphone','refresh-cw-off','library',
+'file-terminal','circle-chevron-down','accessibility','table-properties','square-library','amphora','hourglass-cog',
+'tally-2','table-columns-split','table-cells-merge','building-complex','table-2','sheet','circle-check-big','table',
+'syringe','map-pinned','corner-down-left','circuit-board','power-off','switch-camera','swiss-franc','shield-lock',
+'folder-open-dot','book-dashed','sunset','sun-medium','bluetooth','tree-pine','receipt-indian-rupee','rotate-ccw-clock',
+'mic-audio-lines','subscript','stretch-vertical','stretch-horizontal','can-soda','flask-conical','hotel','funnel',
+'square-star','folder-sync','monitor-pc','zodiac-ophiuchus','headset','sticky-note-x','arrow-up-narrow-wide',
+'fishing-hook','chart-no-axes-column-increasing','equal-approximately','gap-horizontal','frame','calendar-arrow-down',
+'clock-12','star-minus','sticky-note-check','sticky-note','images','lollipop','book-text','stethoscope','lamp-floor',
+'file-plus-corner','image','step-back','badge-euro','bike','angle','star-off','refrigerator','star','stamp','squirrel',
+'file-video-camera','option','banknote-check','scroll-text','server-plus','squircle','search-alert','repeat',
+'toggle-right','square-user','ferris-wheel','camera-off','square-text','case-sensitive','square-stack',
+'square-split-vertical','soap-dispenser-droplet','group','square-slash','battery','rewind','tent-tree',
+'square-round-corner','rectangle-horizontal','iv-bag','square-plus','square-play','bitcoin','square-pilcrow',
+'battery-plus','database-search','square-pi','file-diff','square-percent','message-square-lock','square-pause',
+'spline-pointer','ligature','axis-3d','square-parking','piano','binoculars','square-m','square-kanban','square-function'
+,'rose','land-plot','mail-minus','square-equal','square-dot','square-divide','nut-off','clipboard-pen','bottle-wine',
+'alarm-clock-off','shield-question-mark','list','monitor-pause','square-arrow-right','dome','badge-pound-sterling',
+'bookmark-check','sliders-horizontal','wrench-off','square-dashed-bottom','a-arrow-up','clock-check','square-code',
+'square-chevron-up','vibrate-off','face-grinning','zodiac-cancer','ratio','file-code','sliders-vertical','carton-off',
+'credit-card-reader','square-chart-gantt','cassette-tape','battery-low','square-centerline-dashed-vertical',
+'square-bottom-dashed-scissors','signpost','square-bookmark','calendar-arrow-up','landmark','fish-symbol','trash-off',
+'loader','bold','dice-2','file-type','clipboard-clock','beer','lectern','square-arrow-up-right','router',
+'phone-incoming','binary','move-diagonal','square-arrow-right-exit','door-closed','square-arrow-right-enter',
+'layout-template','square-arrow-out-up-right','square-arrow-out-up-left','monitor-off','bookmark-off','hand-heart',
+'square-arrow-out-down-left','scan-qr-code','message-square-check','search-x','square-arrow-down-right',
+'gamepad-directional','brain','monitor-up','square','sprout','key','clock-11','spray-can','ticket-plus','arrow-up-0-1',
+'bell-electric','shield-keyhole','heading','book-open-check','panel-top-close','lasso-select','screen-share-off',
+'caravan','speech','speaker','bus','sparkles','audio-lines-x','chart-no-axes-gantt','file-spreadsheet','sparkle',
+'clipboard-list','spade','contact-round','file-play','keyboard-off','soup','file-badge','battery-warning',
+'mail-question-mark','arrow-down-from-line','briefcase','biohazard','rectangle-circle','braces','scale-3d',
+'panel-top-bottom-dashed','mail-x','square-dashed-mouse-pointer','square-sparkles','lock-open','snowflake','pizza',
+'list-indent-decrease','arrow-up-wide-narrow','snail','clock-5','smartphone-nfc','rotate-ccw',
+'align-horizontal-justify-center','chevrons-down','antenna','memory-stick','scan-eye','smartphone','square-check',
+'heart-plus','door-closed-cog','map-pin-minus-inside','git-merge','gallery-vertical-end','square-dashed-plus',
+'hand-coins','zodiac-capricorn','wifi-low','skull','clock','file-pen','git-compare-arrows','cloud-sun-rain',
+'align-horizontal-justify-start','siren','signature','signal-zero','calendar-plus','signal-medium','arrow-down-z-a',
+'bath','signal-low','unlink-2','sigma','shopping-cart-minus','folder-check','shuffle','book-key','ribbon','microwave',
+'shrink','gallery-vertical','shrimp','hard-drive-download','square-dashed-text','map-pin-pen','move-up-left',
+'shopping-cart-plus','folder-heart','orbit','shopping-bag','ship-wheel','arrow-up-a-z','shield-user',
+'square-dashed-top-solid','shield-plus','shield-off','git-pull-request-create','swatch-book','receipt-cent','spool',
+'folder-archive','folder-symlink','can','ban','message-square-x','paint-roller','shield-half','archive',
+'shield-cog-corner','shield-cog','shield-check','circle-slash-2','shield-ban','cake','cloud-rain','chart-bar','shield',
+'wrench','shell','gamepad','share','flag-triangle-right','shapes','settings-2','bell','settings','server-crash',
+'music-3','chart-bar-big','user-check','proportions','server','plane','webhook-off','carrot','square-arrow-left',
+'file-cog','circle-dashed','search-slash','search-code','dices','germ','squares-subtract','search','scroll','split',
+'list-sort-descending','screen-share','forklift','lightbulb','alarm-clock-minus','heart-x','eraser','square-sigma',
+'school','bluetooth-connected','rotate-ccw-square','chart-no-axes-column','cannabis-off','folder-kanban','scan-search',
+'mars-stroke','phone-off','messages-circle','scan-face','file-box','scan-box','paint-bucket','glass-water',
+'scan-barcode','glasses','piggy-bank','scan','cuboid','cloud-off','check-check','activity','axe','plane-takeoff',
+'pin-off','cloud-rain-wind','save-plus','gem','copy-x','file-axis-3d','radical','chart-column-decreasing','save-off',
+'bug-play','align-vertical-distribute-start','file-braces','waves-arrow-up','tally-5','satellite-dish','sandwich',
+'salad','circle-divide','sailboat','rows-2','ruler-dimension-line','life-buoy','external-link','rows-4','volume-2',
+'battery-charging','russian-ruble','square-arrow-up-left','brick-wall-shield','footprints','route-off','building',
+'route','fire-extinguisher','rotate-cw-fading-clock','tag-x','book-alert','link-2','astroid','bell-minus','image-up',
+'closed-caption','drum','arrow-up-z-a','sun','rotate-3d','roller-coaster','file-key','database-arrow-down','robot-arm',
+'scissors-line-dashed','layers','reply','replace-all','ticket-check','combine','repeat-off','repeat-2','mountain','mars'
+,'picture-in-picture-2','radio-off','flower-2','repeat-1','squares-intersect','remove-formatting','regex',
+'keyboard-music','star-half','playing-cards-fan','code-xml','pencil-line','mails','brain-cog','tablet','refresh-cw','pi'
+,'trash','book-down','hdmi-port','trailer','case-upper','circle-fading-arrow-up','pilcrow-left','croissant','redo',
+'circle-arrow-right','barcode','rectangle-vertical','rectangle-goggles','bed','git-merge-conflict','divide','grape',
+'receipt-swiss-franc','party-popper','file-chart-pie','receipt-russian-ruble','list-indent-increase','dice-6',
+'receipt-japanese-yen','blender','receipt-euro','zap-off','square-check-big','rat','rainbow','octagon-pause',
+'laptop-minimal','radio-receiver','radio','map-pin-minus','radiation','chart-spline','message-square-more','radar',
+'chart-candlestick','quote','arrow-down-a-z','pyramid','puzzle','move-horizontal','file-sliders','projector',
+'square-exclamation-point','cup-soda','printer-check','map-pin-plus','sword','power','pound-sterling','earth','slice',
+'dice-3','milk','mouse-pointer-ban','crown','circle-slash','circle-star','rotate-cw-square','atom','package-x',
+'bed-double','layout-dashboard','circle-dot','file-exclamation-point','hand-fist','message-circle-code','folder-git-2',
+'message-square-code','plus','towel-rack','playing-cards','arrow-big-left-dash','play-off','dumbbell','play',
+'plane-landing','houses','scale','pin','flashlight','panel-top-open','pill','mailbox','notebook','redo-2','pickaxe',
+'square-menu','chevrons-left-right','monitor-smartphone','laptop','scan-line','clock-4','square-arrow-up','book-minus',
+'file-question-mark','phone-forwarded','phone','save-pen','arrow-down-to-line','phi','refresh-ccw','venetian-mask',
+'calendar-check-2','pencil-off','spline','banknote-x','git-pull-request-create-arrow','pen-off','circle-check',
+'pen-line','hand','pc-case','paw-print','bed-single','parasol','timer-off','arrow-big-right-dash','calendar-minus',
+'panels-left-bottom','panel-top','backpack','panel-right-open','panel-right-close','panel-left-right-dashed',
+'panel-left-open','mic-signal','arrow-down-right','panel-left-dashed','letters','wifi-zero','eject','panel-bottom-close'
+,'panel-bottom','layout-grid-circles','image-off','panda','move-right','paintbrush-vertical','package-search',
+'square-chevron-right','mail-search','package-open','bone-fracture','crop','package-2','package','origami','lambda',
+'ampersand','ad','shopping-cart','align-vertical-justify-end','omega','alarm-smoke','dock','file-input','clock-8',
+'hand-grab','cloud-cog','blend','hd','radio-tower','list-tree','droplet','octagon-minus','eye','cloud-sync',
+'square-dashed-x','banana','gpu','nut','notepad-text-dashed','circle-equal','face-slightly-frowning','notepad-text',
+'library-big','file-chart-column-increasing','text-initial','arrow-up-right','network','leafy-green',
+'message-square-dot','file-chart-line','columns-3-cog','nepali-rupee','navigation-2','minimize-2','navigation','music-2'
+,'cone','engine','file-image','move-up-right','palette','barrel','gallery-thumbnails','move-left','cpu',
+'move-down-right','thumbs-down','merge','hamburger','move-3d','hat-glasses','code','mail','mouse-pointer','mouse-off',
+'list-clock','carton','circle-arrow-out-down-left','kanban','bone','apple','rocking-chair','bot-off','flower','mop',
+'moon','circle-arrow-out-up-left','message-square-plus','cable-car','arrow-down-left','square-activity','monitor-stop',
+'cigarette-off','monitor-speaker','message-circle','circle-arrow-out-up-right','car-battery','monitor-play',
+'fold-horizontal','shovel','calendar-1','cloud-moon','square-arrow-out-down-right','lock-keyhole','clock-plus',
+'circle-euro','cloud-snow','anvil','arrow-big-up-dash','monitor-dot','monitor-cog','monitor-check','link-2-off','minus',
+'list-chevrons-up-down','chevrons-down-up','clipboard-plus','circle-x','list-end','milestone','microscope',
+'chevrons-right','audio-lines-off','message-square-reply','corner-down-right','mic-vocal','summary','lamp-wall-down',
+'mic','layout-arrow-down','ellipsis-vertical','globe-off','square-stop','arrow-up-1-0','align-horizontal-justify-end',
+'scan-heart','align-vertical-distribute-end','heart-crack','airplay','message-square-warning','message-square-text',
+'message-square-share','monitor-x','bell-check','database-minus','square-pen','message-square-heart',
+'message-square-diff','dice-5','octagon','ticket','message-circle-heart','message-circle-dashed','briefcase-plus',
+'bookmark','message-circle-check','utility-pole','maximize','chart-bar-decreasing','database-plus','calendar-sync',
+'funnel-plus','store','circle-arrow-down','notebook-pen','egg-fried','map-pin-x-inside','map-pin-x','corner-right-up',
+'hand-platter','printer-3d','user-round-plus','panel-left-close','map-pin','pilcrow-right','user-round-minus','bell-off'
+,'mail-pen','mail-plus','mail-clock','mail-check','mail-badge','mouse-pointer-2-off','drone','slash','credit-card-x',
+'aperture','arrow-right-left','circle-alert','vector-square','circle-gauge','log-in','check','text-search',
+'arrow-down-to-dot','monitor-down','lock','chef-hat','calculator','locate-fixed','file-archive','signal-high','inbox',
+'loader-pinwheel','loader-circle','image-play','align-horizontal-space-between','corner-right-down','calendar-check',
+'database-zap','droplets','list-video','broom','bird','layout-list','file-search','lamp-ceiling','alarm-clock-plus',
+'circle-dollar-sign','usb','house','receipt-pound-sterling','house-plug','list-collapse','id-card','mouse','minimize',
+'list-chevrons-down-up','list-checks','galaxy','list-check','book-x','mirror-rectangular','link','line-style',
+'line-squiggle','headphone-off','asterisk','line-dot-right-horizontal','octagon-x','languages','lighthouse',
+'alarm-clock-check','guitar','calendar-range','beer-off','scooter','square-parking-off','notebook-text',
+'arrow-right-to-line','clef-treble','tally-4','zodiac-taurus','layout-grid','door-open','flag-triangle-left','grid-3x3',
+'file','layout-freeform','pocket-knife','book-copy','castle','car-front','clock-alert','reply-all','cloud-moon-rain',
+'clipboard-type','lasso','list-todo','printer-x','lamp-wall-up','list-start','lamp','a-large-small','keyboard',
+'key-square','map-plus','kazakh-tenge','kayak','joystick','database-arrow-up','arrow-right-from-line','flame-kindling',
+'square-power','iteration-cw','bring-to-front','iteration-ccw','inspection-panel','bell-plus','info','infinity',
+'indian-rupee','folders','mail-warning','image-minus','id-card-lanyard','ice-cream-cone','bridge','chart-line',
+'file-lock','cast','circle-fading-plus','clock-10','undo-dot','target','list-filter-plus','house-heart','drama',
+'compass','baseline','martini','contrast','hospital','candy-off','heart-minus','book-check','highlighter','book-lock',
+'helicopter','briefcase-medical','calendars','text-align-start','heart-off','hop-off','warehouse','sticky-notes',
+'drafting-compass','save-all','heading-6','heading-5','heading-3','heading-2','heading-1','fishing-rod',
+'book-headphones','credit-card','haze','hard-hat','hard-drive-upload','shredder','panel-bottom-open',
+'door-closed-package','handbag','credit-card-check','balloon','map-pin-plus-inside','bookmark-x','badge-question-mark',
+'pen','hammer','candy-cane','grip','file-symlink','gamepad-2','grid-2x2-check','grid-2x2','globe-x',
+'git-pull-request-draft','shield-minus','circle-off','dessert','eclipse','church','columns-3','cylinder',
+'badge-japanese-yen','file-x','receipt-text','git-compare','git-commit-vertical','git-commit-horizontal',
+'circle-ellipsis','file-output','disc-album','git-branch','arrow-down-0-1','captions','gift','ghost','philippine-peso',
+'badge-alert','gauge','folder-pen','cross','gap-vertical','chevron-right','sticky-note-minus','square-arrow-down-left',
+'share-2','fullscreen','fuel','folder-up','folder-search-2','folder-root','folder-open','chess-pawn','folder-minus',
+'briefcase-business','folder-lock','message-circle-reply','folder-cog','triangle-right','folder-clock','folder',
+'mop-sparkles','type','webhook','flashlight-off','align-horizontal-distribute-start','flag-off','fish','pointer-off',
+'turtle','camera','film','file-x-corner','git-pull-request','bluetooth-searching','arrow-up-to-line','squircle-dashed',
+'clock-3','badge-percent','face-expressionless','file-up','file-type-corner','grid-2x2-plus','file-stack','box',
+'file-search-corner','clock-1','file-heart','house-cog','space','file-minus-corner','file-minus','file-digit',
+'corner-up-left','clock-6','zodiac-scorpio','key-round','headphones','tv','factory','face-neutral','rss','expand',
+'at-sign','map-pin-check-inside','sticky-note-off','music','handshake','earth-lock','circle-user','copy-plus',
+'droplet-off','virus-off','line-dot-left-horizontal','disc','diff','search-check','clipboard-check','columns-2',
+'diamond-minus','clipboard','align-center-vertical','diameter','delete','club','cloud-fog','mosque','currency',
+'map-pin-house','package-check','chevron-first','pencil','boxes','list-x','copyright','copyleft','corner-up-right',
+'cookie','clock-arrow-left','container','contact','badge-indian-rupee','construction','redo-dot','component',
+'align-start-horizontal','chart-column-stacked','file-plus','git-pull-request-arrow','coins','decimals-arrow-right',
+'bell-dot','folder-down','cloud-drizzle','cloud-backup','align-horizontal-space-around','door-closed-locked','clock-9',
+'diamond','blinds','clapperboard','circle-play','book-search','git-branch-minus','circle-dashed-check','recycle',
+'mountain-snow','luggage','chevrons-left-right-ellipsis','bot-message-square','phone-outgoing','smartphone-charging',
+'chevron-left','train-track','cherry','chart-bar-stacked','sticky-note-plus','chart-no-axes-column-decreasing',
+'chart-network','chart-column-big','chart-no-axes-combined','metronome','triangles-centerline-dashed-vertical',
+'arrow-down-1-0','credit-card-minus','candy','arrow-left-right','lightbulb-off','panels-top-left','beef-off',
+'locate-off','bug','test-tube','brick-wall','cooking-pot','boom-box','book-up','book-plus','laptop-minimal-check',
+'mail-open','park','baggage-claim','variable','arrow-right','archive-restore'},{if b then ah.GetAsset(am..'/1.png')else
+'rbxassetid://136111683851629',if b then ah.GetAsset(am..'/2.png')else'rbxassetid://135883070486325'},{[48]={{1,{24,24},
+{175,0}},{1,{24,24},{625,25}},{1,{24,24},{750,350}},{2,{24,24},{25,125}},{1,{24,24},{200,750}},{1,{24,24},{575,250}},{1,
+{24,24},{475,900}},{2,{24,24},{25,425}},{1,{24,24},{25,375}},{1,{24,24},{650,50}},{1,{24,24},{450,475}},{1,{24,24},{25,
+425}},{1,{24,24},{25,975}},{1,{24,24},{775,100}},{1,{24,24},{50,75}},{1,{24,24},{125,850}},{1,{24,24},{950,375}},{1,{24,
+24},{750,550}},{1,{24,24},{300,75}},{1,{24,24},{75,350}},{1,{24,24},{600,275}},{1,{24,24},{850,575}},{1,{24,24},{675,350
+}},{1,{24,24},{400,150}},{1,{24,24},{525,975}},{1,{24,24},{25,400}},{1,{24,24},{500,475}},{2,{24,24},{150,50}},{1,{24,24
+},{0,750}},{1,{24,24},{275,225}},{1,{24,24},{725,600}},{1,{24,24},{250,625}},{1,{24,24},{400,900}},{1,{24,24},{850,325}}
+,{1,{24,24},{925,550}},{1,{24,24},{450,425}},{1,{24,24},{675,625}},{1,{24,24},{100,100}},{1,{24,24},{850,150}},{2,{24,24
+},{0,250}},{1,{24,24},{300,150}},{2,{24,24},{375,150}},{1,{24,24},{150,575}},{1,{24,24},{900,275}},{1,{24,24},{50,675}},
+{1,{24,24},{50,875}},{1,{24,24},{200,400}},{1,{24,24},{425,800}},{1,{24,24},{400,775}},{2,{24,24},{25,400}},{1,{24,24},{
+400,925}},{1,{24,24},{50,375}},{1,{24,24},{300,350}},{1,{24,24},{25,500}},{1,{24,24},{675,475}},{1,{24,24},{500,775}},{1
+,{24,24},{425,75}},{1,{24,24},{850,75}},{1,{24,24},{275,375}},{1,{24,24},{950,750}},{1,{24,24},{925,800}},{2,{24,24},{75
+,50}},{1,{24,24},{625,925}},{2,{24,24},{450,75}},{1,{24,24},{950,75}},{1,{24,24},{650,575}},{1,{24,24},{200,650}},{1,{24
+,24},{225,100}},{1,{24,24},{375,500}},{1,{24,24},{800,850}},{1,{24,24},{625,650}},{1,{24,24},{750,700}},{1,{24,24},{600,
+400}},{1,{24,24},{75,200}},{1,{24,24},{675,850}},{2,{24,24},{50,225}},{1,{24,24},{75,475}},{2,{24,24},{450,100}},{1,{24,
+24},{450,775}},{2,{24,24},{300,175}},{1,{24,24},{900,450}},{2,{24,24},{200,150}},{1,{24,24},{225,150}},{1,{24,24},{25,
+550}},{1,{24,24},{100,75}},{1,{24,24},{225,600}},{1,{24,24},{425,775}},{2,{24,24},{200,50}},{1,{24,24},{675,400}},{1,{24
+,24},{875,675}},{1,{24,24},{650,275}},{1,{24,24},{125,675}},{1,{24,24},{125,125}},{2,{24,24},{175,300}},{1,{24,24},{475,
+725}},{1,{24,24},{25,825}},{1,{24,24},{650,350}},{1,{24,24},{250,725}},{1,{24,24},{675,575}},{1,{24,24},{450,300}},{1,{
+24,24},{850,475}},{1,{24,24},{325,450}},{1,{24,24},{225,125}},{1,{24,24},{725,25}},{2,{24,24},{125,300}},{1,{24,24},{25,
+250}},{1,{24,24},{50,425}},{1,{24,24},{350,825}},{1,{24,24},{450,825}},{1,{24,24},{225,375}},{1,{24,24},{200,800}},{1,{
+24,24},{550,250}},{2,{24,24},{150,200}},{1,{24,24},{25,950}},{1,{24,24},{100,575}},{1,{24,24},{75,550}},{1,{24,24},{50,
+350}},{1,{24,24},{325,375}},{1,{24,24},{525,950}},{1,{24,24},{200,0}},{1,{24,24},{525,450}},{1,{24,24},{375,325}},{1,{24
+,24},{600,700}},{1,{24,24},{500,75}},{1,{24,24},{525,100}},{1,{24,24},{175,225}},{1,{24,24},{950,775}},{1,{24,24},{975,
+875}},{1,{24,24},{275,525}},{1,{24,24},{100,825}},{1,{24,24},{850,300}},{1,{24,24},{75,300}},{1,{24,24},{475,550}},{2,{
+24,24},{125,100}},{1,{24,24},{475,75}},{1,{24,24},{400,275}},{1,{24,24},{950,200}},{1,{24,24},{300,250}},{1,{24,24},{825
+,150}},{1,{24,24},{75,150}},{2,{24,24},{225,75}},{1,{24,24},{675,675}},{1,{24,24},{450,325}},{1,{24,24},{400,575}},{1,{
+24,24},{350,125}},{2,{24,24},{125,225}},{1,{24,24},{150,625}},{1,{24,24},{225,825}},{1,{24,24},{325,525}},{2,{24,24},{
+425,25}},{1,{24,24},{650,750}},{1,{24,24},{475,750}},{1,{24,24},{0,100}},{2,{24,24},{225,25}},{1,{24,24},{525,75}},{1,{
+24,24},{375,850}},{1,{24,24},{800,50}},{2,{24,24},{400,75}},{2,{24,24},{50,50}},{1,{24,24},{275,350}},{1,{24,24},{450,
+875}},{2,{24,24},{0,300}},{1,{24,24},{300,275}},{1,{24,24},{50,500}},{1,{24,24},{450,500}},{1,{24,24},{0,700}},{1,{24,24
+},{725,375}},{1,{24,24},{25,450}},{1,{24,24},{50,625}},{1,{24,24},{675,700}},{1,{24,24},{0,350}},{1,{24,24},{100,250}},{
+1,{24,24},{200,675}},{1,{24,24},{25,475}},{1,{24,24},{100,600}},{2,{24,24},{175,250}},{1,{24,24},{950,0}},{2,{24,24},{
+300,150}},{1,{24,24},{250,75}},{1,{24,24},{100,200}},{1,{24,24},{50,125}},{1,{24,24},{175,875}},{1,{24,24},{400,875}},{1
+,{24,24},{800,750}},{1,{24,24},{900,25}},{1,{24,24},{450,0}},{1,{24,24},{25,100}},{1,{24,24},{425,400}},{1,{24,24},{475,
+100}},{1,{24,24},{800,425}},{1,{24,24},{875,25}},{1,{24,24},{325,50}},{1,{24,24},{425,925}},{1,{24,24},{975,350}},{1,{24
+,24},{300,475}},{1,{24,24},{150,800}},{1,{24,24},{325,225}},{1,{24,24},{375,125}},{1,{24,24},{825,800}},{1,{24,24},{0,
+675}},{2,{24,24},{375,100}},{1,{24,24},{175,425}},{1,{24,24},{125,525}},{1,{24,24},{900,825}},{1,{24,24},{950,300}},{1,{
+24,24},{350,900}},{1,{24,24},{425,50}},{1,{24,24},{75,50}},{2,{24,24},{150,125}},{1,{24,24},{425,550}},{1,{24,24},{625,
+725}},{1,{24,24},{150,900}},{1,{24,24},{275,550}},{1,{24,24},{50,325}},{1,{24,24},{275,875}},{1,{24,24},{825,0}},{1,{24,
+24},{525,625}},{1,{24,24},{825,125}},{1,{24,24},{550,600}},{1,{24,24},{250,875}},{1,{24,24},{775,450}},{2,{24,24},{450,
+125}},{2,{24,24},{475,100}},{1,{24,24},{50,250}},{1,{24,24},{0,325}},{2,{24,24},{75,475}},{1,{24,24},{825,250}},{1,{24,
+24},{425,450}},{1,{24,24},{825,275}},{1,{24,24},{150,125}},{2,{24,24},{275,125}},{1,{24,24},{700,375}},{2,{24,24},{175,
+375}},{2,{24,24},{50,0}},{1,{24,24},{675,525}},{1,{24,24},{700,525}},{2,{24,24},{225,300}},{1,{24,24},{775,750}},{1,{24,
+24},{350,550}},{1,{24,24},{675,150}},{1,{24,24},{650,250}},{1,{24,24},{150,600}},{1,{24,24},{125,100}},{2,{24,24},{225,
+325}},{1,{24,24},{825,850}},{1,{24,24},{525,675}},{1,{24,24},{300,425}},{1,{24,24},{250,475}},{1,{24,24},{850,450}},{2,{
+24,24},{250,300}},{2,{24,24},{100,350}},{1,{24,24},{875,975}},{2,{24,24},{275,275}},{1,{24,24},{300,400}},{1,{24,24},{
+625,525}},{1,{24,24},{350,975}},{1,{24,24},{75,700}},{1,{24,24},{975,700}},{1,{24,24},{825,50}},{2,{24,24},{325,100}},{1
+,{24,24},{50,575}},{2,{24,24},{350,175}},{1,{24,24},{250,650}},{1,{24,24},{575,900}},{1,{24,24},{50,50}},{2,{24,24},{350
+,200}},{2,{24,24},{375,175}},{1,{24,24},{725,650}},{2,{24,24},{275,250}},{1,{24,24},{600,925}},{1,{24,24},{550,925}},{2,
+{24,24},{475,75}},{1,{24,24},{975,625}},{1,{24,24},{675,825}},{2,{24,24},{100,425}},{2,{24,24},{125,400}},{2,{24,24},{
+175,350}},{1,{24,24},{125,825}},{1,{24,24},{50,475}},{1,{24,24},{925,650}},{2,{24,24},{150,375}},{1,{24,24},{375,100}},{
+2,{24,24},{250,275}},{1,{24,24},{725,175}},{1,{24,24},{625,175}},{1,{24,24},{600,575}},{1,{24,24},{425,725}},{2,{24,24},
+{125,150}},{1,{24,24},{350,500}},{1,{24,24},{375,275}},{2,{24,24},{325,200}},{2,{24,24},{400,0}},{1,{24,24},{900,675}},{
+1,{24,24},{200,500}},{1,{24,24},{500,625}},{1,{24,24},{75,225}},{1,{24,24},{525,150}},{1,{24,24},{150,950}},{2,{24,24},{
+425,100}},{1,{24,24},{575,125}},{1,{24,24},{0,175}},{1,{24,24},{625,425}},{1,{24,24},{675,0}},{2,{24,24},{400,150}},{1,{
+24,24},{75,325}},{2,{24,24},{100,0}},{2,{24,24},{25,475}},{2,{24,24},{75,425}},{1,{24,24},{450,800}},{2,{24,24},{50,450}
+},{1,{24,24},{125,400}},{2,{24,24},{125,375}},{2,{24,24},{100,400}},{1,{24,24},{500,150}},{1,{24,24},{600,875}},{1,{24,
+24},{775,150}},{1,{24,24},{975,325}},{1,{24,24},{450,350}},{2,{24,24},{225,275}},{1,{24,24},{700,250}},{1,{24,24},{875,
+425}},{1,{24,24},{550,275}},{1,{24,24},{25,200}},{1,{24,24},{150,450}},{1,{24,24},{550,0}},{2,{24,24},{200,300}},{2,{24,
+24},{250,250}},{1,{24,24},{475,125}},{2,{24,24},{275,225}},{2,{24,24},{300,200}},{1,{24,24},{400,725}},{2,{24,24},{325,
+175}},{1,{24,24},{225,625}},{1,{24,24},{825,625}},{1,{24,24},{600,250}},{1,{24,24},{750,850}},{2,{24,24},{375,125}},{2,{
+24,24},{400,100}},{1,{24,24},{375,950}},{1,{24,24},{175,275}},{2,{24,24},{425,75}},{1,{24,24},{275,775}},{1,{24,24},{675
+,500}},{1,{24,24},{50,950}},{1,{24,24},{50,300}},{1,{24,24},{525,225}},{1,{24,24},{425,275}},{1,{24,24},{650,850}},{2,{
+24,24},{0,475}},{2,{24,24},{275,175}},{1,{24,24},{650,475}},{2,{24,24},{25,450}},{2,{24,24},{75,400}},{1,{24,24},{500,
+975}},{2,{24,24},{100,375}},{2,{24,24},{50,425}},{1,{24,24},{525,925}},{1,{24,24},{150,50}},{2,{24,24},{125,350}},{2,{24
+,24},{0,425}},{2,{24,24},{200,275}},{1,{24,24},{750,125}},{1,{24,24},{725,700}},{1,{24,24},{950,850}},{2,{24,24},{250,
+225}},{2,{24,24},{150,325}},{2,{24,24},{125,0}},{2,{24,24},{50,25}},{1,{24,24},{25,525}},{1,{24,24},{550,375}},{2,{24,24
+},{275,200}},{1,{24,24},{25,350}},{1,{24,24},{75,975}},{1,{24,24},{325,400}},{1,{24,24},{475,350}},{1,{24,24},{225,925}}
+,{2,{24,24},{325,150}},{2,{24,24},{175,25}},{2,{24,24},{425,50}},{1,{24,24},{850,250}},{1,{24,24},{750,0}},{1,{24,24},{
+625,625}},{1,{24,24},{250,600}},{1,{24,24},{225,0}},{2,{24,24},{475,0}},{1,{24,24},{550,300}},{1,{24,24},{575,200}},{2,{
+24,24},{50,400}},{1,{24,24},{450,975}},{1,{24,24},{225,275}},{1,{24,24},{800,500}},{1,{24,24},{225,700}},{1,{24,24},{300
+,450}},{1,{24,24},{675,25}},{1,{24,24},{225,875}},{1,{24,24},{775,250}},{2,{24,24},{250,50}},{1,{24,24},{325,600}},{2,{
+24,24},{150,300}},{1,{24,24},{0,450}},{1,{24,24},{250,800}},{1,{24,24},{225,175}},{2,{24,24},{175,275}},{1,{24,24},{450,
+625}},{1,{24,24},{500,125}},{1,{24,24},{875,75}},{1,{24,24},{100,650}},{1,{24,24},{175,175}},{1,{24,24},{0,150}},{1,{24,
+24},{250,275}},{1,{24,24},{600,550}},{1,{24,24},{250,125}},{1,{24,24},{125,325}},{2,{24,24},{225,225}},{1,{24,24},{900,
+875}},{1,{24,24},{50,525}},{1,{24,24},{500,350}},{1,{24,24},{325,175}},{1,{24,24},{150,825}},{1,{24,24},{200,475}},{1,{
+24,24},{25,300}},{1,{24,24},{800,400}},{1,{24,24},{275,0}},{1,{24,24},{150,975}},{1,{24,24},{475,325}},{2,{24,24},{475,
+25}},{1,{24,24},{750,625}},{2,{24,24},{350,100}},{1,{24,24},{550,25}},{1,{24,24},{550,225}},{2,{24,24},{325,125}},{1,{24
+,24},{275,650}},{1,{24,24},{175,300}},{2,{24,24},{400,50}},{1,{24,24},{600,600}},{2,{24,24},{0,175}},{1,{24,24},{650,875
+}},{1,{24,24},{775,525}},{1,{24,24},{925,575}},{1,{24,24},{825,400}},{2,{24,24},{50,375}},{2,{24,24},{75,350}},{1,{24,24
+},{575,750}},{1,{24,24},{725,75}},{1,{24,24},{650,0}},{1,{24,24},{475,50}},{1,{24,24},{575,0}},{1,{24,24},{800,300}},{1,
+{24,24},{375,650}},{1,{24,24},{975,900}},{1,{24,24},{775,400}},{2,{24,24},{200,225}},{1,{24,24},{225,25}},{1,{24,24},{
+950,825}},{2,{24,24},{225,200}},{2,{24,24},{250,175}},{1,{24,24},{400,350}},{2,{24,24},{25,75}},{1,{24,24},{600,975}},{2
+,{24,24},{275,150}},{1,{24,24},{25,725}},{1,{24,24},{550,400}},{2,{24,24},{350,75}},{1,{24,24},{600,125}},{1,{24,24},{0,
+550}},{1,{24,24},{150,750}},{1,{24,24},{300,50}},{1,{24,24},{350,450}},{1,{24,24},{600,325}},{2,{24,24},{375,50}},{1,{24
+,24},{875,150}},{1,{24,24},{150,700}},{2,{24,24},{400,25}},{1,{24,24},{200,450}},{1,{24,24},{100,450}},{2,{24,24},{425,0
+}},{2,{24,24},{0,400}},{1,{24,24},{100,700}},{1,{24,24},{975,525}},{1,{24,24},{525,350}},{2,{24,24},{25,325}},{1,{24,24}
+,{725,250}},{1,{24,24},{200,150}},{2,{24,24},{375,75}},{2,{24,24},{75,325}},{1,{24,24},{200,850}},{1,{24,24},{550,775}},
+{1,{24,24},{400,600}},{1,{24,24},{0,625}},{1,{24,24},{350,625}},{1,{24,24},{200,775}},{2,{24,24},{150,400}},{1,{24,24},{
+700,975}},{1,{24,24},{875,800}},{1,{24,24},{475,250}},{1,{24,24},{375,475}},{1,{24,24},{500,950}},{2,{24,24},{100,300}},
+{1,{24,24},{925,625}},{1,{24,24},{450,400}},{2,{24,24},{125,275}},{1,{24,24},{975,250}},{1,{24,24},{375,350}},{2,{24,24}
+,{0,275}},{1,{24,24},{600,825}},{1,{24,24},{400,700}},{2,{24,24},{150,250}},{1,{24,24},{500,200}},{2,{24,24},{200,200}},
+{2,{24,24},{225,175}},{1,{24,24},{925,175}},{1,{24,24},{600,525}},{1,{24,24},{675,175}},{2,{24,24},{250,150}},{1,{24,24}
+,{275,475}},{1,{24,24},{500,325}},{1,{24,24},{575,450}},{2,{24,24},{125,25}},{1,{24,24},{975,650}},{1,{24,24},{850,425}}
+,{2,{24,24},{350,50}},{1,{24,24},{575,700}},{2,{24,24},{275,100}},{2,{24,24},{300,100}},{1,{24,24},{200,425}},{2,{24,24}
+,{375,25}},{1,{24,24},{0,525}},{1,{24,24},{75,425}},{1,{24,24},{75,525}},{2,{24,24},{0,375}},{1,{24,24},{650,675}},{1,{
+24,24},{75,0}},{2,{24,24},{50,325}},{1,{24,24},{250,575}},{1,{24,24},{725,200}},{1,{24,24},{350,850}},{1,{24,24},{50,175
+}},{1,{24,24},{125,575}},{1,{24,24},{575,75}},{1,{24,24},{200,275}},{1,{24,24},{550,725}},{1,{24,24},{125,550}},{1,{24,
+24},{550,425}},{1,{24,24},{100,625}},{1,{24,24},{900,375}},{1,{24,24},{550,125}},{1,{24,24},{375,225}},{1,{24,24},{850,
+25}},{1,{24,24},{950,875}},{1,{24,24},{175,100}},{1,{24,24},{850,125}},{1,{24,24},{675,275}},{1,{24,24},{450,75}},{1,{24
+,24},{0,425}},{1,{24,24},{300,500}},{1,{24,24},{800,475}},{1,{24,24},{200,700}},{2,{24,24},{175,200}},{2,{24,24},{200,
+175}},{1,{24,24},{250,850}},{1,{24,24},{0,950}},{1,{24,24},{150,550}},{1,{24,24},{500,400}},{2,{24,24},{225,150}},{2,{24
+,24},{250,125}},{2,{24,24},{300,75}},{2,{24,24},{125,50}},{1,{24,24},{550,625}},{2,{24,24},{100,275}},{1,{24,24},{475,
+275}},{1,{24,24},{375,25}},{2,{24,24},{350,25}},{1,{24,24},{750,400}},{1,{24,24},{0,825}},{1,{24,24},{475,450}},{1,{24,
+24},{400,175}},{2,{24,24},{50,300}},{1,{24,24},{375,700}},{1,{24,24},{125,300}},{1,{24,24},{575,100}},{2,{24,24},{375,0}
+},{1,{24,24},{100,175}},{1,{24,24},{125,175}},{1,{24,24},{400,525}},{2,{24,24},{225,125}},{2,{24,24},{75,275}},{2,{24,24
+},{475,50}},{1,{24,24},{825,375}},{1,{24,24},{700,125}},{2,{24,24},{100,250}},{1,{24,24},{875,775}},{2,{24,24},{450,0}},
+{2,{24,24},{300,50}},{2,{24,24},{125,250}},{1,{24,24},{525,175}},{1,{24,24},{25,150}},{1,{24,24},{100,525}},{2,{24,24},{
+25,300}},{2,{24,24},{0,325}},{1,{24,24},{0,225}},{1,{24,24},{150,525}},{1,{24,24},{350,225}},{2,{24,24},{300,125}},{1,{
+24,24},{300,900}},{1,{24,24},{100,275}},{1,{24,24},{475,475}},{1,{24,24},{725,550}},{2,{24,24},{75,250}},{2,{24,24},{100
+,225}},{2,{24,24},{325,25}},{2,{24,24},{150,175}},{1,{24,24},{525,800}},{2,{24,24},{225,100}},{1,{24,24},{50,275}},{2,{
+24,24},{200,125}},{2,{24,24},{250,75}},{2,{24,24},{275,50}},{2,{24,24},{325,0}},{1,{24,24},{575,825}},{2,{24,24},{300,25
+}},{1,{24,24},{825,25}},{2,{24,24},{25,275}},{1,{24,24},{925,525}},{2,{24,24},{50,250}},{1,{24,24},{850,950}},{1,{24,24}
+,{800,550}},{1,{24,24},{925,225}},{2,{24,24},{100,200}},{1,{24,24},{175,75}},{1,{24,24},{625,850}},{1,{24,24},{400,475}}
+,{2,{24,24},{150,150}},{2,{24,24},{125,200}},{1,{24,24},{675,975}},{1,{24,24},{50,750}},{1,{24,24},{150,675}},{1,{24,24}
+,{200,25}},{1,{24,24},{600,800}},{1,{24,24},{825,175}},{2,{24,24},{125,175}},{1,{24,24},{775,825}},{2,{24,24},{200,100}}
+,{2,{24,24},{300,0}},{1,{24,24},{775,325}},{1,{24,24},{625,975}},{1,{24,24},{425,975}},{2,{24,24},{75,200}},{1,{24,24},{
+300,325}},{1,{24,24},{775,625}},{1,{24,24},{650,500}},{1,{24,24},{500,275}},{2,{24,24},{200,325}},{1,{24,24},{250,950}},
+{1,{24,24},{850,225}},{2,{24,24},{225,50}},{1,{24,24},{75,600}},{2,{24,24},{250,25}},{1,{24,24},{75,575}},{1,{24,24},{
+900,900}},{1,{24,24},{100,925}},{1,{24,24},{575,50}},{2,{24,24},{200,75}},{1,{24,24},{900,975}},{2,{24,24},{275,0}},{1,{
+24,24},{0,0}},{1,{24,24},{100,425}},{1,{24,24},{950,950}},{1,{24,24},{375,725}},{2,{24,24},{50,200}},{1,{24,24},{500,725
+}},{2,{24,24},{125,125}},{2,{24,24},{100,150}},{1,{24,24},{100,900}},{1,{24,24},{250,775}},{1,{24,24},{275,100}},{1,{24,
+24},{800,975}},{1,{24,24},{0,875}},{2,{24,24},{250,0}},{1,{24,24},{350,75}},{1,{24,24},{800,75}},{1,{24,24},{400,500}},{
+2,{24,24},{175,75}},{1,{24,24},{875,875}},{2,{24,24},{0,225}},{1,{24,24},{325,700}},{1,{24,24},{450,50}},{2,{24,24},{25,
+200}},{1,{24,24},{575,975}},{2,{24,24},{50,175}},{1,{24,24},{425,325}},{2,{24,24},{100,125}},{1,{24,24},{650,775}},{1,{
+24,24},{375,150}},{1,{24,24},{600,625}},{1,{24,24},{0,275}},{1,{24,24},{550,50}},{1,{24,24},{825,925}},{1,{24,24},{375,
+825}},{1,{24,24},{350,300}},{2,{24,24},{150,75}},{2,{24,24},{200,25}},{1,{24,24},{650,375}},{2,{24,24},{0,200}},{1,{24,
+24},{975,475}},{1,{24,24},{775,300}},{1,{24,24},{925,775}},{1,{24,24},{0,850}},{1,{24,24},{100,25}},{1,{24,24},{300,750}
+},{1,{24,24},{425,425}},{1,{24,24},{900,250}},{1,{24,24},{325,250}},{2,{24,24},{75,125}},{2,{24,24},{175,0}},{1,{24,24},
+{650,200}},{2,{24,24},{125,75}},{1,{24,24},{925,500}},{1,{24,24},{725,800}},{1,{24,24},{700,0}},{2,{24,24},{450,25}},{1,
+{24,24},{950,100}},{2,{24,24},{25,150}},{2,{24,24},{75,100}},{1,{24,24},{425,950}},{1,{24,24},{600,475}},{1,{24,24},{525
+,375}},{1,{24,24},{600,75}},{1,{24,24},{50,0}},{2,{24,24},{150,25}},{1,{24,24},{750,950}},{1,{24,24},{125,75}},{1,{24,24
+},{800,225}},{2,{24,24},{100,100}},{2,{24,24},{0,150}},{2,{24,24},{50,100}},{1,{24,24},{450,100}},{2,{24,24},{75,75}},{1
+,{24,24},{725,775}},{1,{24,24},{650,25}},{2,{24,24},{100,75}},{2,{24,24},{100,50}},{1,{24,24},{300,825}},{1,{24,24},{375
+,400}},{1,{24,24},{400,300}},{1,{24,24},{950,400}},{2,{24,24},{0,125}},{2,{24,24},{25,100}},{1,{24,24},{925,600}},{1,{24
+,24},{150,775}},{1,{24,24},{275,200}},{2,{24,24},{100,25}},{2,{24,24},{75,25}},{1,{24,24},{75,375}},{2,{24,24},{175,175}
+},{1,{24,24},{900,475}},{1,{24,24},{450,950}},{1,{24,24},{800,375}},{2,{24,24},{25,50}},{2,{24,24},{75,0}},{2,{24,24},{0
+,50}},{1,{24,24},{200,375}},{1,{24,24},{750,175}},{1,{24,24},{825,200}},{1,{24,24},{525,425}},{1,{24,24},{850,925}},{1,{
+24,24},{900,50}},{1,{24,24},{200,975}},{2,{24,24},{200,350}},{1,{24,24},{250,750}},{2,{24,24},{0,0}},{1,{24,24},{25,275}
+},{1,{24,24},{75,825}},{1,{24,24},{400,225}},{1,{24,24},{475,375}},{1,{24,24},{275,675}},{1,{24,24},{650,300}},{1,{24,24
+},{200,350}},{1,{24,24},{625,100}},{1,{24,24},{925,925}},{1,{24,24},{925,975}},{2,{24,24},{25,0}},{1,{24,24},{275,750}},
+{1,{24,24},{200,900}},{1,{24,24},{475,25}},{1,{24,24},{975,925}},{1,{24,24},{600,450}},{1,{24,24},{800,100}},{1,{24,24},
+{300,725}},{1,{24,24},{925,950}},{1,{24,24},{150,200}},{1,{24,24},{425,25}},{1,{24,24},{75,125}},{1,{24,24},{900,950}},{
+1,{24,24},{975,425}},{1,{24,24},{950,925}},{1,{24,24},{850,975}},{1,{24,24},{875,950}},{1,{24,24},{375,525}},{1,{24,24},
+{800,450}},{1,{24,24},{0,375}},{1,{24,24},{825,650}},{1,{24,24},{900,600}},{1,{24,24},{900,925}},{1,{24,24},{775,700}},{
+1,{24,24},{825,575}},{2,{24,24},{75,225}},{1,{24,24},{925,875}},{1,{24,24},{725,150}},{1,{24,24},{250,325}},{1,{24,24},{
+975,825}},{1,{24,24},{350,250}},{1,{24,24},{875,900}},{1,{24,24},{925,850}},{1,{24,24},{625,950}},{1,{24,24},{75,900}},{
+1,{24,24},{775,975}},{1,{24,24},{100,300}},{1,{24,24},{700,700}},{2,{24,24},{175,50}},{1,{24,24},{850,900}},{1,{24,24},{
+625,750}},{1,{24,24},{975,75}},{1,{24,24},{925,825}},{1,{24,24},{950,800}},{1,{24,24},{275,175}},{1,{24,24},{975,775}},{
+1,{24,24},{150,250}},{1,{24,24},{375,425}},{1,{24,24},{750,975}},{1,{24,24},{300,575}},{1,{24,24},{775,950}},{1,{24,24},
+{325,825}},{1,{24,24},{825,900}},{1,{24,24},{725,875}},{1,{24,24},{550,525}},{1,{24,24},{325,25}},{1,{24,24},{850,875}},
+{1,{24,24},{475,825}},{1,{24,24},{375,75}},{1,{24,24},{725,975}},{1,{24,24},{775,925}},{1,{24,24},{800,900}},{1,{24,24},
+{500,900}},{1,{24,24},{500,550}},{1,{24,24},{925,200}},{1,{24,24},{850,850}},{1,{24,24},{875,825}},{1,{24,24},{900,800}}
+,{1,{24,24},{250,975}},{1,{24,24},{75,625}},{1,{24,24},{50,450}},{1,{24,24},{100,0}},{1,{24,24},{825,700}},{1,{24,24},{
+550,550}},{1,{24,24},{225,950}},{1,{24,24},{975,675}},{1,{24,24},{450,375}},{1,{24,24},{375,0}},{1,{24,24},{300,200}},{1
+,{24,24},{800,775}},{2,{24,24},{75,450}},{1,{24,24},{850,825}},{1,{24,24},{25,0}},{1,{24,24},{275,450}},{1,{24,24},{900,
+775}},{1,{24,24},{925,750}},{2,{24,24},{0,450}},{1,{24,24},{100,750}},{2,{24,24},{325,225}},{1,{24,24},{975,400}},{1,{24
+,24},{350,525}},{1,{24,24},{775,800}},{1,{24,24},{425,175}},{1,{24,24},{50,725}},{1,{24,24},{750,900}},{1,{24,24},{300,
+300}},{1,{24,24},{200,200}},{1,{24,24},{775,875}},{1,{24,24},{825,825}},{1,{24,24},{975,600}},{1,{24,24},{850,800}},{1,{
+24,24},{175,375}},{1,{24,24},{475,575}},{1,{24,24},{125,775}},{2,{24,24},{275,75}},{1,{24,24},{475,625}},{1,{24,24},{50,
+400}},{1,{24,24},{25,775}},{1,{24,24},{450,450}},{1,{24,24},{225,475}},{1,{24,24},{300,125}},{1,{24,24},{725,350}},{1,{
+24,24},{925,725}},{1,{24,24},{775,650}},{1,{24,24},{625,675}},{1,{24,24},{400,50}},{1,{24,24},{275,925}},{1,{24,24},{650
+,975}},{1,{24,24},{325,500}},{1,{24,24},{675,950}},{1,{24,24},{800,275}},{1,{24,24},{700,925}},{1,{24,24},{725,900}},{1,
+{24,24},{250,925}},{1,{24,24},{250,250}},{1,{24,24},{875,125}},{1,{24,24},{775,850}},{1,{24,24},{575,875}},{1,{24,24},{
+475,675}},{1,{24,24},{675,800}},{1,{24,24},{850,775}},{1,{24,24},{325,625}},{1,{24,24},{400,125}},{1,{24,24},{875,325}},
+{1,{24,24},{875,925}},{1,{24,24},{925,700}},{1,{24,24},{775,275}},{1,{24,24},{650,75}},{1,{24,24},{950,675}},{2,{24,24},
+{25,250}},{1,{24,24},{200,100}},{1,{24,24},{225,200}},{1,{24,24},{950,575}},{1,{24,24},{325,675}},{1,{24,24},{75,400}},{
+1,{24,24},{750,525}},{1,{24,24},{350,700}},{1,{24,24},{875,600}},{1,{24,24},{500,100}},{1,{24,24},{800,800}},{1,{24,24},
+{825,775}},{1,{24,24},{375,175}},{1,{24,24},{850,750}},{1,{24,24},{75,250}},{1,{24,24},{325,300}},{1,{24,24},{600,300}},
+{1,{24,24},{875,725}},{1,{24,24},{175,525}},{1,{24,24},{900,700}},{1,{24,24},{725,50}},{1,{24,24},{825,75}},{1,{24,24},{
+725,325}},{1,{24,24},{950,650}},{1,{24,24},{650,225}},{1,{24,24},{125,275}},{1,{24,24},{825,300}},{1,{24,24},{25,225}},{
+1,{24,24},{175,350}},{1,{24,24},{350,100}},{1,{24,24},{700,675}},{1,{24,24},{500,25}},{1,{24,24},{800,650}},{1,{24,24},{
+775,500}},{1,{24,24},{750,375}},{1,{24,24},{800,875}},{1,{24,24},{975,800}},{1,{24,24},{325,775}},{1,{24,24},{650,925}},
+{1,{24,24},{825,500}},{1,{24,24},{900,200}},{1,{24,24},{300,25}},{1,{24,24},{675,900}},{1,{24,24},{525,200}},{1,{24,24},
+{725,850}},{1,{24,24},{950,475}},{1,{24,24},{150,0}},{1,{24,24},{450,200}},{1,{24,24},{50,150}},{1,{24,24},{875,275}},{1
+,{24,24},{675,775}},{1,{24,24},{700,875}},{1,{24,24},{700,950}},{1,{24,24},{125,875}},{1,{24,24},{400,425}},{1,{24,24},{
+550,575}},{1,{24,24},{775,200}},{1,{24,24},{400,550}},{1,{24,24},{775,900}},{1,{24,24},{950,50}},{2,{24,24},{300,250}},{
+2,{24,24},{400,125}},{1,{24,24},{875,700}},{1,{24,24},{200,525}},{1,{24,24},{850,50}},{1,{24,24},{900,75}},{1,{24,24},{
+550,200}},{1,{24,24},{100,50}},{1,{24,24},{950,625}},{1,{24,24},{600,950}},{1,{24,24},{650,900}},{1,{24,24},{450,125}},{
+1,{24,24},{675,875}},{1,{24,24},{125,150}},{1,{24,24},{275,125}},{1,{24,24},{700,850}},{2,{24,24},{175,225}},{1,{24,24},
+{750,800}},{1,{24,24},{575,950}},{1,{24,24},{525,400}},{1,{24,24},{775,775}},{1,{24,24},{150,325}},{1,{24,24},{675,725}}
+,{1,{24,24},{625,550}},{1,{24,24},{825,725}},{1,{24,24},{375,575}},{1,{24,24},{850,700}},{1,{24,24},{700,300}},{1,{24,24
+},{750,925}},{1,{24,24},{475,650}},{1,{24,24},{875,350}},{1,{24,24},{550,975}},{1,{24,24},{300,625}},{1,{24,24},{775,475
+}},{1,{24,24},{625,900}},{1,{24,24},{700,825}},{1,{24,24},{150,150}},{1,{24,24},{800,725}},{1,{24,24},{725,950}},{1,{24,
+24},{850,675}},{1,{24,24},{875,650}},{1,{24,24},{675,300}},{2,{24,24},{50,75}},{1,{24,24},{950,425}},{1,{24,24},{650,950
+}},{1,{24,24},{575,350}},{1,{24,24},{925,25}},{1,{24,24},{175,400}},{1,{24,24},{150,225}},{1,{24,24},{925,250}},{1,{24,
+24},{500,750}},{1,{24,24},{975,550}},{1,{24,24},{100,125}},{1,{24,24},{575,925}},{1,{24,24},{550,950}},{1,{24,24},{600,
+900}},{1,{24,24},{625,75}},{1,{24,24},{625,875}},{1,{24,24},{275,275}},{1,{24,24},{600,150}},{1,{24,24},{25,575}},{1,{24
+,24},{750,775}},{2,{24,24},{50,475}},{1,{24,24},{700,800}},{1,{24,24},{300,650}},{1,{24,24},{750,750}},{1,{24,24},{925,0
+}},{1,{24,24},{800,700}},{1,{24,24},{850,650}},{1,{24,24},{100,325}},{1,{24,24},{825,675}},{1,{24,24},{950,550}},{1,{24,
+24},{725,500}},{1,{24,24},{125,475}},{2,{24,24},{25,375}},{1,{24,24},{750,600}},{1,{24,24},{875,625}},{1,{24,24},{750,
+575}},{2,{24,24},{175,325}},{1,{24,24},{450,150}},{1,{24,24},{800,825}},{1,{24,24},{325,550}},{1,{24,24},{475,200}},{1,{
+24,24},{700,775}},{1,{24,24},{725,750}},{1,{24,24},{750,75}},{1,{24,24},{100,850}},{1,{24,24},{975,850}},{1,{24,24},{650
+,825}},{1,{24,24},{800,675}},{1,{24,24},{675,925}},{1,{24,24},{700,400}},{1,{24,24},{850,625}},{1,{24,24},{725,225}},{1,
+{24,24},{500,575}},{1,{24,24},{0,75}},{1,{24,24},{75,925}},{1,{24,24},{400,450}},{1,{24,24},{800,950}},{1,{24,24},{975,
+500}},{1,{24,24},{150,300}},{1,{24,24},{975,450}},{1,{24,24},{375,250}},{1,{24,24},{75,500}},{1,{24,24},{250,675}},{1,{
+24,24},{550,900}},{1,{24,24},{225,900}},{1,{24,24},{575,725}},{1,{24,24},{875,300}},{1,{24,24},{650,800}},{1,{24,24},{
+625,250}},{1,{24,24},{700,750}},{1,{24,24},{525,725}},{1,{24,24},{600,375}},{1,{24,24},{725,725}},{1,{24,24},{575,400}},
+{1,{24,24},{375,925}},{1,{24,24},{475,975}},{1,{24,24},{675,125}},{1,{24,24},{650,100}},{1,{24,24},{225,400}},{1,{24,24}
+,{25,25}},{1,{24,24},{350,0}},{1,{24,24},{775,550}},{1,{24,24},{900,425}},{1,{24,24},{625,125}},{1,{24,24},{850,600}},{1
+,{24,24},{175,775}},{1,{24,24},{475,300}},{1,{24,24},{675,200}},{1,{24,24},{550,800}},{1,{24,24},{600,25}},{1,{24,24},{
+900,550}},{1,{24,24},{525,25}},{1,{24,24},{125,50}},{1,{24,24},{575,300}},{2,{24,24},{350,150}},{2,{24,24},{25,175}},{1,
+{24,24},{475,950}},{1,{24,24},{500,925}},{1,{24,24},{525,900}},{1,{24,24},{450,225}},{1,{24,24},{550,875}},{1,{24,24},{
+750,675}},{1,{24,24},{625,800}},{1,{24,24},{575,500}},{1,{24,24},{275,575}},{1,{24,24},{700,725}},{2,{24,24},{225,250}},
+{1,{24,24},{250,150}},{1,{24,24},{575,850}},{1,{24,24},{950,700}},{1,{24,24},{350,175}},{1,{24,24},{750,200}},{1,{24,24}
+,{825,600}},{1,{24,24},{425,125}},{1,{24,24},{800,625}},{1,{24,24},{175,725}},{1,{24,24},{900,525}},{2,{24,24},{200,0}},
+{1,{24,24},{400,75}},{1,{24,24},{275,800}},{1,{24,24},{175,150}},{1,{24,24},{200,225}},{1,{24,24},{350,675}},{1,{24,24},
+{175,550}},{1,{24,24},{25,800}},{1,{24,24},{275,50}},{2,{24,24},{0,100}},{1,{24,24},{475,925}},{1,{24,24},{525,875}},{1,
+{24,24},{100,775}},{1,{24,24},{525,275}},{1,{24,24},{625,775}},{1,{24,24},{950,525}},{1,{24,24},{125,925}},{1,{24,24},{
+725,675}},{1,{24,24},{800,600}},{2,{24,24},{100,175}},{1,{24,24},{125,625}},{1,{24,24},{850,550}},{1,{24,24},{875,525}},
+{1,{24,24},{625,575}},{1,{24,24},{200,925}},{1,{24,24},{425,875}},{1,{24,24},{525,825}},{1,{24,24},{700,225}},{1,{24,24}
+,{900,500}},{1,{24,24},{825,975}},{1,{24,24},{925,475}},{1,{24,24},{950,450}},{1,{24,24},{750,300}},{1,{24,24},{950,900}
+},{1,{24,24},{625,700}},{1,{24,24},{350,400}},{1,{24,24},{925,375}},{1,{24,24},{675,450}},{1,{24,24},{425,100}},{2,{24,
+24},{50,125}},{1,{24,24},{400,975}},{1,{24,24},{500,800}},{2,{24,24},{250,100}},{1,{24,24},{250,225}},{1,{24,24},{500,
+500}},{2,{24,24},{50,275}},{1,{24,24},{325,275}},{1,{24,24},{275,400}},{1,{24,24},{350,950}},{1,{24,24},{800,0}},{1,{24,
+24},{500,875}},{1,{24,24},{0,650}},{1,{24,24},{350,50}},{1,{24,24},{600,775}},{1,{24,24},{650,725}},{1,{24,24},{400,25}}
+,{1,{24,24},{800,175}},{1,{24,24},{600,225}},{1,{24,24},{325,650}},{1,{24,24},{800,575}},{1,{24,24},{425,850}},{1,{24,24
+},{475,400}},{1,{24,24},{825,550}},{1,{24,24},{875,225}},{1,{24,24},{775,50}},{1,{24,24},{875,500}},{1,{24,24},{225,225}
+},{1,{24,24},{925,450}},{2,{24,24},{425,125}},{1,{24,24},{725,925}},{1,{24,24},{375,975}},{1,{24,24},{400,950}},{1,{24,
+24},{900,350}},{1,{24,24},{400,650}},{1,{24,24},{500,850}},{1,{24,24},{450,900}},{1,{24,24},{525,600}},{1,{24,24},{575,
+775}},{1,{24,24},{250,375}},{1,{24,24},{300,850}},{1,{24,24},{600,750}},{1,{24,24},{0,600}},{1,{24,24},{650,700}},{1,{24
+,24},{50,200}},{1,{24,24},{700,650}},{1,{24,24},{725,625}},{1,{24,24},{950,275}},{1,{24,24},{625,275}},{1,{24,24},{775,
+575}},{1,{24,24},{825,875}},{1,{24,24},{650,150}},{1,{24,24},{850,500}},{1,{24,24},{425,700}},{2,{24,24},{150,0}},{1,{24
+,24},{925,425}},{1,{24,24},{975,375}},{1,{24,24},{750,100}},{1,{24,24},{825,750}},{1,{24,24},{0,800}},{1,{24,24},{525,
+650}},{1,{24,24},{500,700}},{1,{24,24},{700,100}},{1,{24,24},{600,100}},{1,{24,24},{550,150}},{1,{24,24},{875,550}},{1,{
+24,24},{125,200}},{1,{24,24},{575,675}},{1,{24,24},{0,400}},{1,{24,24},{975,100}},{1,{24,24},{375,300}},{1,{24,24},{225,
+650}},{1,{24,24},{925,75}},{1,{24,24},{775,375}},{1,{24,24},{350,575}},{1,{24,24},{450,700}},{1,{24,24},{500,825}},{2,{
+24,24},{175,150}},{1,{24,24},{600,725}},{1,{24,24},{250,0}},{1,{24,24},{700,625}},{1,{24,24},{850,0}},{1,{24,24},{675,
+650}},{1,{24,24},{800,525}},{1,{24,24},{600,425}},{1,{24,24},{775,675}},{1,{24,24},{875,450}},{1,{24,24},{800,125}},{1,{
+24,24},{700,575}},{1,{24,24},{925,400}},{1,{24,24},{700,425}},{1,{24,24},{325,900}},{1,{24,24},{550,825}},{1,{24,24},{
+450,850}},{1,{24,24},{975,750}},{1,{24,24},{400,250}},{1,{24,24},{950,250}},{1,{24,24},{375,675}},{1,{24,24},{600,850}},
+{1,{24,24},{550,175}},{1,{24,24},{900,750}},{1,{24,24},{100,375}},{1,{24,24},{750,150}},{1,{24,24},{650,650}},{1,{24,24}
+,{525,775}},{1,{24,24},{875,575}},{1,{24,24},{200,75}},{1,{24,24},{725,575}},{1,{24,24},{450,925}},{2,{24,24},{75,375}},
+{1,{24,24},{150,400}},{1,{24,24},{900,400}},{1,{24,24},{700,900}},{1,{24,24},{400,0}},{1,{24,24},{700,275}},{1,{24,24},{
+300,975}},{1,{24,24},{625,50}},{1,{24,24},{325,950}},{1,{24,24},{775,225}},{1,{24,24},{350,925}},{1,{24,24},{375,900}},{
+1,{24,24},{425,0}},{1,{24,24},{525,750}},{2,{24,24},{175,125}},{1,{24,24},{200,50}},{1,{24,24},{525,50}},{1,{24,24},{650
+,625}},{1,{24,24},{675,600}},{1,{24,24},{275,75}},{1,{24,24},{825,450}},{1,{24,24},{875,400}},{1,{24,24},{925,350}},{1,{
+24,24},{950,325}},{1,{24,24},{750,425}},{1,{24,24},{250,25}},{1,{24,24},{975,300}},{1,{24,24},{650,425}},{2,{24,24},{300
+,225}},{1,{24,24},{625,225}},{1,{24,24},{375,875}},{1,{24,24},{300,950}},{1,{24,24},{925,150}},{1,{24,24},{425,600}},{1,
+{24,24},{400,850}},{1,{24,24},{900,325}},{1,{24,24},{475,775}},{1,{24,24},{600,650}},{1,{24,24},{950,725}},{1,{24,24},{
+800,325}},{1,{24,24},{650,600}},{1,{24,24},{475,0}},{1,{24,24},{775,25}},{1,{24,24},{725,525}},{1,{24,24},{550,700}},{1,
+{24,24},{750,500}},{1,{24,24},{675,375}},{1,{24,24},{175,25}},{1,{24,24},{0,50}},{1,{24,24},{975,575}},{1,{24,24},{75,
+100}},{1,{24,24},{825,425}},{1,{24,24},{25,75}},{1,{24,24},{525,300}},{1,{24,24},{125,750}},{1,{24,24},{450,275}},{1,{24
+,24},{900,100}},{1,{24,24},{75,650}},{1,{24,24},{250,200}},{1,{24,24},{525,475}},{1,{24,24},{475,875}},{1,{24,24},{625,
+475}},{1,{24,24},{75,750}},{1,{24,24},{925,325}},{1,{24,24},{175,675}},{1,{24,24},{500,250}},{1,{24,24},{975,725}},{1,{
+24,24},{125,250}},{1,{24,24},{375,600}},{1,{24,24},{975,275}},{1,{24,24},{300,925}},{1,{24,24},{325,350}},{1,{24,24},{50
+,800}},{1,{24,24},{275,950}},{1,{24,24},{625,450}},{1,{24,24},{550,325}},{2,{24,24},{75,175}},{1,{24,24},{0,300}},{1,{24
+,24},{525,700}},{1,{24,24},{750,325}},{1,{24,24},{375,775}},{1,{24,24},{500,375}},{1,{24,24},{200,550}},{1,{24,24},{550,
+675}},{1,{24,24},{625,600}},{1,{24,24},{500,675}},{1,{24,24},{575,650}},{1,{24,24},{750,475}},{1,{24,24},{775,0}},{1,{24
+,24},{525,325}},{1,{24,24},{150,725}},{1,{24,24},{850,375}},{1,{24,24},{425,825}},{1,{24,24},{325,75}},{1,{24,24},{425,
+525}},{1,{24,24},{925,300}},{1,{24,24},{175,600}},{1,{24,24},{225,975}},{2,{24,24},{175,100}},{1,{24,24},{825,325}},{1,{
+24,24},{0,975}},{1,{24,24},{325,875}},{1,{24,24},{575,425}},{1,{24,24},{325,425}},{1,{24,24},{725,400}},{1,{24,24},{450,
+750}},{1,{24,24},{575,625}},{1,{24,24},{125,950}},{1,{24,24},{400,200}},{1,{24,24},{100,550}},{1,{24,24},{900,150}},{1,{
+24,24},{450,25}},{1,{24,24},{175,50}},{1,{24,24},{550,850}},{1,{24,24},{100,400}},{1,{24,24},{675,250}},{1,{24,24},{725,
+475}},{1,{24,24},{775,425}},{1,{24,24},{50,600}},{1,{24,24},{250,900}},{1,{24,24},{350,200}},{1,{24,24},{0,250}},{1,{24,
+24},{900,725}},{1,{24,24},{900,300}},{1,{24,24},{225,425}},{1,{24,24},{925,275}},{1,{24,24},{500,650}},{1,{24,24},{25,
+625}},{1,{24,24},{600,0}},{1,{24,24},{975,225}},{1,{24,24},{625,300}},{1,{24,24},{950,600}},{1,{24,24},{225,325}},{1,{24
+,24},{675,75}},{1,{24,24},{750,875}},{1,{24,24},{350,750}},{1,{24,24},{225,500}},{1,{24,24},{300,375}},{1,{24,24},{575,
+175}},{1,{24,24},{25,175}},{1,{24,24},{150,100}},{1,{24,24},{300,875}},{1,{24,24},{325,850}},{1,{24,24},{375,800}},{1,{
+24,24},{300,775}},{1,{24,24},{450,725}},{1,{24,24},{150,925}},{1,{24,24},{475,175}},{1,{24,24},{50,650}},{1,{24,24},{450
+,250}},{1,{24,24},{975,125}},{1,{24,24},{575,600}},{1,{24,24},{650,525}},{1,{24,24},{325,325}},{1,{24,24},{100,225}},{1,
+{24,24},{200,950}},{1,{24,24},{350,425}},{1,{24,24},{725,450}},{2,{24,24},{0,75}},{1,{24,24},{575,475}},{1,{24,24},{700,
+475}},{1,{24,24},{100,950}},{1,{24,24},{575,275}},{1,{24,24},{475,500}},{1,{24,24},{825,950}},{1,{24,24},{175,125}},{1,{
+24,24},{125,25}},{1,{24,24},{625,825}},{1,{24,24},{150,25}},{1,{24,24},{225,775}},{1,{24,24},{50,25}},{1,{24,24},{950,
+225}},{1,{24,24},{975,200}},{1,{24,24},{175,975}},{1,{24,24},{850,350}},{1,{24,24},{275,150}},{1,{24,24},{425,375}},{1,{
+24,24},{800,925}},{1,{24,24},{350,800}},{1,{24,24},{400,750}},{1,{24,24},{800,25}},{1,{24,24},{850,400}},{2,{24,24},{275
+,25}},{1,{24,24},{700,450}},{1,{24,24},{725,425}},{1,{24,24},{200,325}},{1,{24,24},{175,325}},{1,{24,24},{800,350}},{2,{
+24,24},{250,200}},{1,{24,24},{975,175}},{1,{24,24},{100,500}},{1,{24,24},{400,400}},{1,{24,24},{375,200}},{1,{24,24},{
+575,375}},{2,{24,24},{25,25}},{1,{24,24},{150,500}},{1,{24,24},{400,825}},{1,{24,24},{700,150}},{1,{24,24},{375,750}},{1
+,{24,24},{350,775}},{1,{24,24},{250,525}},{1,{24,24},{800,200}},{1,{24,24},{875,475}},{2,{24,24},{100,325}},{1,{24,24},{
+275,975}},{1,{24,24},{325,800}},{1,{24,24},{325,975}},{2,{24,24},{150,275}},{1,{24,24},{175,250}},{1,{24,24},{875,250}},
+{1,{24,24},{850,275}},{1,{24,24},{950,175}},{1,{24,24},{975,150}},{1,{24,24},{125,975}},{1,{24,24},{550,650}},{1,{24,24}
+,{125,700}},{1,{24,24},{850,725}},{1,{24,24},{25,750}},{1,{24,24},{0,200}},{1,{24,24},{275,25}},{1,{24,24},{175,475}},{2
+,{24,24},{125,325}},{1,{24,24},{225,450}},{1,{24,24},{275,825}},{1,{24,24},{175,450}},{2,{24,24},{25,225}},{1,{24,24},{
+225,50}},{1,{24,24},{275,900}},{1,{24,24},{300,800}},{1,{24,24},{150,475}},{1,{24,24},{250,300}},{1,{24,24},{450,650}},{
+1,{24,24},{700,175}},{1,{24,24},{725,825}},{1,{24,24},{225,800}},{1,{24,24},{500,600}},{1,{24,24},{525,575}},{1,{24,24},
+{400,625}},{1,{24,24},{50,100}},{1,{24,24},{275,500}},{1,{24,24},{125,425}},{1,{24,24},{325,475}},{1,{24,24},{50,775}},{
+1,{24,24},{600,500}},{1,{24,24},{75,450}},{1,{24,24},{325,125}},{1,{24,24},{875,200}},{1,{24,24},{675,225}},{1,{24,24},{
+650,400}},{1,{24,24},{75,25}},{1,{24,24},{425,250}},{2,{24,24},{50,350}},{1,{24,24},{625,400}},{1,{24,24},{850,525}},{1,
+{24,24},{700,325}},{1,{24,24},{100,975}},{1,{24,24},{500,525}},{1,{24,24},{400,800}},{1,{24,24},{475,700}},{1,{24,24},{
+175,900}},{1,{24,24},{200,875}},{1,{24,24},{500,450}},{1,{24,24},{225,850}},{1,{24,24},{350,150}},{1,{24,24},{425,750}},
+{1,{24,24},{250,825}},{1,{24,24},{325,750}},{1,{24,24},{350,725}},{1,{24,24},{300,700}},{1,{24,24},{200,125}},{1,{24,24}
+,{400,675}},{1,{24,24},{875,375}},{1,{24,24},{450,600}},{1,{24,24},{475,600}},{1,{24,24},{25,50}},{1,{24,24},{50,925}},{
+1,{24,24},{425,150}},{1,{24,24},{325,100}},{1,{24,24},{900,575}},{1,{24,24},{875,850}},{1,{24,24},{350,875}},{1,{24,24},
+{250,50}},{1,{24,24},{275,425}},{2,{24,24},{50,150}},{2,{24,24},{100,450}},{1,{24,24},{900,175}},{1,{24,24},{300,525}},{
+1,{24,24},{0,900}},{1,{24,24},{175,800}},{1,{24,24},{275,625}},{1,{24,24},{950,125}},{1,{24,24},{475,850}},{1,{24,24},{
+300,175}},{1,{24,24},{250,350}},{1,{24,24},{575,25}},{1,{24,24},{400,325}},{1,{24,24},{750,650}},{1,{24,24},{700,50}},{1
+,{24,24},{25,675}},{1,{24,24},{325,725}},{1,{24,24},{650,450}},{1,{24,24},{825,525}},{1,{24,24},{550,500}},{1,{24,24},{
+675,425}},{1,{24,24},{525,525}},{1,{24,24},{0,25}},{1,{24,24},{700,350}},{1,{24,24},{800,250}},{1,{24,24},{275,850}},{1,
+{24,24},{850,200}},{1,{24,24},{875,175}},{1,{24,24},{925,125}},{1,{24,24},{500,300}},{1,{24,24},{300,0}},{1,{24,24},{875
+,50}},{1,{24,24},{900,850}},{1,{24,24},{50,975}},{1,{24,24},{150,375}},{1,{24,24},{75,950}},{1,{24,24},{125,900}},{1,{24
+,24},{150,275}},{1,{24,24},{150,875}},{1,{24,24},{175,850}},{1,{24,24},{200,825}},{1,{24,24},{775,175}},{1,{24,24},{775,
+350}},{1,{24,24},{450,575}},{1,{24,24},{525,500}},{1,{24,24},{550,475}},{1,{24,24},{300,225}},{1,{24,24},{475,150}},{1,{
+24,24},{75,800}},{1,{24,24},{275,325}},{1,{24,24},{250,425}},{1,{24,24},{675,50}},{2,{24,24},{325,75}},{2,{24,24},{225,0
+}},{1,{24,24},{950,150}},{1,{24,24},{725,300}},{1,{24,24},{175,650}},{1,{24,24},{75,675}},{1,{24,24},{300,100}},{1,{24,
+24},{175,950}},{1,{24,24},{650,125}},{1,{24,24},{850,175}},{1,{24,24},{125,450}},{1,{24,24},{175,825}},{1,{24,24},{325,
+150}},{1,{24,24},{925,100}},{1,{24,24},{125,350}},{1,{24,24},{975,50}},{1,{24,24},{225,300}},{1,{24,24},{275,300}},{2,{
+24,24},{150,100}},{1,{24,24},{150,850}},{1,{24,24},{900,125}},{2,{24,24},{450,50}},{2,{24,24},{0,25}},{1,{24,24},{200,
+625}},{1,{24,24},{950,500}},{1,{24,24},{350,650}},{1,{24,24},{375,625}},{1,{24,24},{425,575}},{1,{24,24},{450,550}},{1,{
+24,24},{475,525}},{1,{24,24},{50,850}},{1,{24,24},{225,250}},{1,{24,24},{0,775}},{1,{24,24},{550,450}},{1,{24,24},{625,
+375}},{1,{24,24},{675,325}},{1,{24,24},{900,650}},{1,{24,24},{325,925}},{1,{24,24},{350,475}},{1,{24,24},{750,250}},{1,{
+24,24},{125,650}},{1,{24,24},{175,200}},{1,{24,24},{450,675}},{1,{24,24},{200,300}},{1,{24,24},{350,25}},{1,{24,24},{950
+,350}},{1,{24,24},{975,25}},{1,{24,24},{150,425}},{1,{24,24},{100,875}},{1,{24,24},{550,350}},{1,{24,24},{350,600}},{1,{
+24,24},{300,675}},{1,{24,24},{225,750}},{1,{24,24},{450,525}},{1,{24,24},{650,325}},{1,{24,24},{900,625}},{1,{24,24},{
+175,500}},{1,{24,24},{200,600}},{1,{24,24},{725,125}},{1,{24,24},{250,400}},{1,{24,24},{175,575}},{1,{24,24},{575,225}},
+{1,{24,24},{75,275}},{1,{24,24},{300,600}},{1,{24,24},{775,600}},{1,{24,24},{875,100}},{1,{24,24},{925,50}},{1,{24,24},{
+950,25}},{1,{24,24},{350,325}},{1,{24,24},{900,0}},{1,{24,24},{650,175}},{1,{24,24},{975,0}},{1,{24,24},{100,150}},{1,{
+24,24},{0,575}},{1,{24,24},{50,900}},{1,{24,24},{75,875}},{1,{24,24},{700,600}},{1,{24,24},{250,100}},{1,{24,24},{225,
+725}},{1,{24,24},{75,850}},{1,{24,24},{750,50}},{1,{24,24},{250,700}},{1,{24,24},{525,125}},{1,{24,24},{975,950}},{1,{24
+,24},{875,750}},{1,{24,24},{775,725}},{1,{24,24},{600,350}},{1,{24,24},{625,325}},{1,{24,24},{850,100}},{1,{24,24},{0,
+925}},{1,{24,24},{25,900}},{1,{24,24},{125,800}},{1,{24,24},{25,600}},{1,{24,24},{175,750}},{1,{24,24},{275,250}},{1,{24
+,24},{200,725}},{1,{24,24},{575,575}},{1,{24,24},{425,500}},{2,{24,24},{0,350}},{1,{24,24},{500,425}},{1,{24,24},{800,
+150}},{1,{24,24},{750,450}},{2,{24,24},{25,350}},{2,{24,24},{150,350}},{1,{24,24},{825,100}},{1,{24,24},{0,125}},{1,{24,
+24},{25,875}},{1,{24,24},{100,800}},{1,{24,24},{425,900}},{2,{24,24},{150,225}},{1,{24,24},{225,350}},{1,{24,24},{225,
+675}},{1,{24,24},{325,575}},{1,{24,24},{625,350}},{1,{24,24},{100,350}},{1,{24,24},{325,0}},{1,{24,24},{925,900}},{1,{24
+,24},{575,150}},{1,{24,24},{25,325}},{1,{24,24},{125,725}},{1,{24,24},{425,475}},{1,{24,24},{475,425}},{1,{24,24},{275,
+700}},{1,{24,24},{575,325}},{1,{24,24},{0,500}},{1,{24,24},{700,200}},{1,{24,24},{700,25}},{1,{24,24},{175,700}},{1,{24,
+24},{750,275}},{1,{24,24},{925,675}},{1,{24,24},{50,825}},{1,{24,24},{25,850}},{1,{24,24},{275,600}},{1,{24,24},{225,550
+}},{1,{24,24},{500,225}},{2,{24,24},{125,425}},{1,{24,24},{825,225}},{1,{24,24},{275,725}},{2,{24,24},{75,300}},{1,{24,
+24},{875,0}},{1,{24,24},{75,775}},{1,{24,24},{675,750}},{1,{24,24},{300,550}},{1,{24,24},{150,175}},{1,{24,24},{625,500}
+},{1,{24,24},{950,975}},{1,{24,24},{675,550}},{1,{24,24},{725,275}},{1,{24,24},{775,75}},{1,{24,24},{475,225}},{1,{24,24
+},{525,250}},{1,{24,24},{100,725}},{2,{24,24},{350,125}},{1,{24,24},{425,650}},{1,{24,24},{625,200}},{1,{24,24},{725,100
+}},{1,{24,24},{750,725}},{1,{24,24},{250,450}},{1,{24,24},{225,525}},{1,{24,24},{150,650}},{1,{24,24},{725,0}},{1,{24,24
+},{125,0}},{1,{24,24},{175,625}},{1,{24,24},{225,575}},{1,{24,24},{375,375}},{1,{24,24},{0,725}},{1,{24,24},{700,500}},{
+1,{24,24},{600,200}},{1,{24,24},{575,550}},{1,{24,24},{700,550}},{1,{24,24},{600,50}},{1,{24,24},{825,475}},{1,{24,24},{
+525,0}},{1,{24,24},{575,525}},{1,{24,24},{400,375}},{1,{24,24},{425,350}},{1,{24,24},{200,575}},{1,{24,24},{625,150}},{1
+,{24,24},{350,375}},{1,{24,24},{675,100}},{1,{24,24},{700,75}},{1,{24,24},{125,225}},{1,{24,24},{750,25}},{1,{24,24},{
+525,850}},{1,{24,24},{50,700}},{1,{24,24},{25,125}},{1,{24,24},{550,75}},{1,{24,24},{775,125}},{1,{24,24},{750,225}},{1,
+{24,24},{250,500}},{1,{24,24},{250,550}},{1,{24,24},{250,175}},{1,{24,24},{375,550}},{1,{24,24},{25,700}},{1,{24,24},{
+125,600}},{1,{24,24},{75,75}},{1,{24,24},{375,450}},{1,{24,24},{425,300}},{1,{24,24},{75,725}},{1,{24,24},{200,250}},{1,
+{24,24},{350,350}},{1,{24,24},{25,650}},{1,{24,24},{500,0}},{1,{24,24},{25,925}},{1,{24,24},{500,175}},{1,{24,24},{575,
+800}},{1,{24,24},{650,550}},{1,{24,24},{175,925}},{1,{24,24},{425,225}},{1,{24,24},{125,375}},{1,{24,24},{550,750}},{1,{
+24,24},{750,825}},{1,{24,24},{550,100}},{2,{24,24},{350,0}},{1,{24,24},{125,500}},{1,{24,24},{50,550}},{1,{24,24},{975,
+975}},{1,{24,24},{425,200}},{1,{24,24},{450,175}},{1,{24,24},{625,0}},{1,{24,24},{350,275}},{1,{24,24},{825,350}},{2,{24
+,24},{325,50}},{1,{24,24},{75,175}},{1,{24,24},{100,675}},{1,{24,24},{100,475}},{1,{24,24},{50,225}},{1,{24,24},{525,550
+}},{1,{24,24},{600,675}},{1,{24,24},{375,50}},{1,{24,24},{425,675}},{1,{24,24},{500,50}},{2,{24,24},{75,150}},{1,{24,24}
+,{325,200}},{1,{24,24},{600,175}},{1,{24,24},{150,350}},{1,{24,24},{400,100}},{1,{24,24},{0,475}},{1,{24,24},{425,625}},
+{1,{24,24},{900,225}},{1,{24,24},{475,800}},{1,{24,24},{200,175}},{2,{24,24},{200,250}},{1,{24,24},{225,75}},{1,{24,24},
+{150,75}}}}}local d:{string},e:{string},f:{[number]:{number|{number}}},g,h=c[1],c[2],c[3],{[
+'align-vertical-distribute-center']=57372,['chevron-down']=57695,['list-restart']=58320,['table-cells-split']=58966,
+gavel=58113,['dna-off']=57915,['refresh-ccw-dot']=58661,venus=59123,bean=57493,['circle-question-mark']=57752,[
+'folder-code']=58065,bolt=57531,heater=58200,feather=57976,['align-horizontal-distribute-center']=57362,['grip-vertical'
+]=58157,['pill-bottle']=58591,['person-standing']=58571,['badge-swiss-franc']=57467,['between-horizontal-end']=57510,[
+'file-braces-corner']=57985,['rotate-cw']=58689,['house-plus']=58214,['bus-front']=57603,['shield-ellipsis']=58768,[
+'between-vertical-end']=57512,['globe-lock']=58142,tags=58977,['concierge-bell']=57838,['bookmark-minus']=57563,[
+'plant-pot']=58599,['file-down']=57998,['picture-in-picture']=58584,['messages-square']=58417,scissors=58730,[
+'file-check-corner']=57991,['phone-call']=58575,anchor=57384,['hand-helping']=58168,['text-wrap']=59001,birdhouse=57520,
+['wifi-off']=59170,['cloud-alert']=57802,['message-square']=58399,['cloud-download']=57806,['folder-plus']=58081,[
+'cctv-off']=57660,['notebook-dot']=58498,['mirror-round']=58435,['user-round']=59096,pointer=58611,[
+'between-horizontal-start']=57511,['chevrons-up-down']=57709,brush=57593,['message-circle-more']=58392,parentheses=58553
+,['book-up-2']=57558,flame=58047,['chevrons-up']=57708,['square-dashed']=58866,['square-mouse-pointer']=58887,
+superscript=58956,signal=58796,['wifi-cog']=59167,hexagon=58202,['navigation-2-off']=58490,['eye-off']=57964,[
+'arrows-up-from-line']=57438,['file-code-corner']=57994,['square-centerline-dashed-horizontal']=58856,[
+'panels-right-bottom']=58548,scaling=58717,hash=58177,['arrow-left-from-line']=57418,ship=58778,['ticket-percent']=59012
+,['calendar-clock']=57616,x=59182,['non-binary']=58496,voicemail=59133,presentation=58618,['tree-palm']=59047,badge=
+57452,['captions-off']=57642,['align-vertical-justify-center']=57375,download=57927,['mouse-right']=58467,[
+'text-align-justify-start']=59208,['lens-convex']=58286,['shrimp-off']=58791,focus=58056,['diamond-percent']=57899,[
+'arrow-big-up']=57402,['volume-x']=59139,['mouse-pointer-click']=58466,['face-slightly-smiling-plus']=57971,[
+'hard-drive']=58173,['grid-2x2-x']=58152,['package-minus']=58518,cloud=57801,pipette=58594,['corner-left-down']=57857,[
+'badge-cent']=57454,['cloud-lightning']=57810,['user-round-pen']=59103,['arrow-left-to-line']=57420,['book-open-text']=
+57552,['monitor-cloud']=58438,['parking-meter']=58555,cat=57658,['heart-handshake']=58194,dam=57881,trees=59049,ham=
+58160,['circle-pause']=57745,['chess-king']=57690,['bean-off']=57494,['clef-alto']=57764,['separator-horizontal']=58747,
+ambulance=57380,['globe-code']=58141,citrus=57762,['phone-missed']=58578,['calendar-off']=57623,['chart-column']=57668,[
+'battery-medium']=57489,['square-minus']=58886,['star-check']=58925,['decimals-arrow-left']=57892,['folder-output']=
+58079,menu=58384,['bangladeshi-taka']=57475,['image-down']=58222,terminal=58988,['building-complex-plus']=57601,[
+'circle-dot-dashed']=57734,medal=58380,['cake-slice']=57607,['git-graph']=58128,armchair=57395,tickets=59016,['qr-code']
+=58627,copy=57847,goal=58145,['book-bookmark']=57539,['trending-down']=59050,['creative-commons']=57864,[
+'layers-arrow-down']=58269,['ev-charger']=57958,['user-star']=59109,road=58677,nfc=58495,['align-center-horizontal']=
+57358,['text-align-justify-end']=59207,car=57643,['notebook-tabs']=58500,ear=57938,videotape=59129,['sun-moon']=58952,[
+'chart-scatter']=57682,podium=58610,toolbox=59026,calendar=57609,['calendar-cog']=57617,['gallery-horizontal']=58102,[
+'clipboard-x']=57778,['list-sort-ascending']=58321,['book-open']=57550,['circle-pile']=57747,['rectangle-ellipsis']=
+58652,['badge-plus']=57463,['badge-info']=57459,['file-headphone']=58000,['bow-arrow']=57572,['clipboard-pen-line']=
+57775,['user-round-key']=59101,['folder-search']=58083,['utensils-crossed']=59114,['arrow-up']=57425,[
+'arrow-up-from-dot']=57430,['align-vertical-justify-start']=57377,['layers-minus']=58271,pause=58557,shrub=58793,flag=
+58043,['biceps-flexed']=57514,['align-horizontal-distribute-end']=57363,donut=57920,['calendar-plus-2']=57625,[
+'move-vertical']=58483,['file-pen-line']=58011,['badge-russian-ruble']=57466,radius=58637,pilcrow=58587,[
+'corner-left-up']=57858,['georgian-lari']=58115,cable=57604,['book-user']=57559,['square-arrow-down']=58839,[
+'circle-plus']=57749,view=59130,cctv=57659,['circle-arrow-left']=57716,['square-off']=58888,['octagon-alert']=58507,[
+'panel-bottom-dashed']=58531,['book-a']=57536,['align-end-vertical']=57361,['thumbs-up']=59007,globe=58139,rabbit=58629,
+['layers-plus']=58272,['door-stairwell']=57925,['banknote-arrow-down']=57477,['message-square-off']=58408,['dice-4']=
+57904,['message-circle-x']=58398,['folder-x']=58089,['message-circle-warning']=58397,map=58358,move=58470,['zoom-out']=
+59200,['zoom-in']=59199,['arrow-up-left']=57432,award=57447,['zodiac-virgo']=59198,['layout-panel-top']=58280,[
+'file-check']=57990,['list-music']=58317,['arrow-down-wide-narrow']=57415,['unfold-horizontal']=59077,['lens-concave']=
+58285,['zodiac-pisces']=59194,stone=58942,motorbike=58456,['music-4']=58487,['wind-arrow-up']=59209,['shield-x']=58777,[
+'file-volume']=58031,['disc-3']=57911,['file-signal']=58019,['columns-4']=57832,['archive-x']=57394,['zodiac-libra']=
+59192,['square-dashed-kanban']=58869,['mouse-pointer-2']=58463,['clock-arrow-up']=57796,['clock-fading']=57798,[
+'pencil-sparkles']=58568,['zodiac-leo']=59191,vegan=59121,['star-plus']=58929,['zodiac-gemini']=59190,['clef-bass']=
+57765,['message-circle-plus']=58394,popsicle=58614,['credit-card-plus']=57868,['square-chevron-left']=58862,[
+'fast-forward']=57974,['user-pen']=59094,['chess-knight']=57691,['wifi-pen']=59171,files=58034,['send-to-back']=58746,[
+'alarm-clock']=57352,['zodiac-aries']=59187,['zodiac-aquarius']=59186,receipt=58641,wifi=59166,['shopping-basket']=58783
+,send=58744,['x-line-top']=59183,['solar-panel']=58819,['shelving-unit']=58761,worm=59179,workflow=59178,['wine-off']=
+59177,['germ-off']=58117,['brush-cleaning']=57594,['skip-back']=58805,wine=59176,['book-audio']=57538,['wind-arrow-down'
+]=59175,['file-scan']=58016,cupcake=57878,['midi-port']=58427,['message-square-dashed']=58402,['tic-tac-toe']=59008,euro
+=57957,['chevrons-left']=57703,['wifi-sync']=59172,umbrella=59071,['skip-forward']=58806,['clipboard-copy']=57770,[
+'map-pin-off']=58366,['arrow-up-from-line']=57431,['circle-chevron-up']=57728,magnet=58343,['wifi-high']=59168,[
+'circle-small']=57755,['align-vertical-space-between']=57379,['lamp-desk']=58253,['circle-arrow-up']=57722,zap=59184,
+beaker=57492,['sun-dim']=58950,whistle=59164,['wheat-off']=59163,paintbrush=58525,wheat=59162,broccoli=57590,[
+'weight-tilde']=59161,weight=59160,['chevron-up']=57700,['send-horizontal']=58745,['flask-conical-off']=58052,[
+'pen-tool']=58563,['database-check']=57886,['webcam-off']=59157,form=58093,['pencil-ruler']=58567,dna=57914,[
+'arrow-big-down-dash']=57397,['chart-area']=57661,['bug-off']=57597,webcam=59156,waypoints=59155,['card-sim']=57648,[
+'waves-vertical']=59154,['waves-ladder']=59153,['map-pin-search']=58370,['waves-horizontal']=59152,['eye-dashed']=57963,
+save=58709,ellipse=57947,['spell-check']=58827,['waves-arrow-down']=59150,watch=59149,popcorn=58613,blocks=57525,[
+'washing-machine']=59148,['layer-arrow-up']=58266,microchip=58424,heart=58192,['badge-minus']=57461,['cloud-sun']=57817,
+circle=57713,['shield-alert']=58763,['wand-sparkles']=59146,utensils=59113,['map-minus']=58359,wallpaper=59144,[
+'wallet-minimal']=59143,['separator-vertical']=58748,['wallet-cards']=59142,wallet=59141,['scan-square']=58727,
+ampersands=57382,vote=59140,['user-search']=59107,['volume-off']=59138,fence=57977,['rows-3']=58697,['square-user-round'
+]=58914,['volume-1']=59136,volume=59135,sunrise=58954,strikethrough=58946,['calendar-days']=57618,['folder-bookmark']=
+58061,volleyball=59134,['banknote-arrow-up']=57478,['layout-arrow-right']=58274,['clock-arrow-right']=57795,[
+'dollar-sign']=57918,['message-square-quote']=58410,virus=59131,tag=58974,video=59127,['list-minus']=58316,['cloud-hail'
+]=57809,['package-plus']=58520,['eye-closed']=57962,['app-window-mac']=57390,vibrate=59125,ellipsis=57948,['copy-check']
+=57848,['venus-and-mars']=59124,satellite=58706,['bookmark-plus']=57565,pentagon=58569,['folder-key']=58074,coffee=57826
+,['circle-power']=57751,logs=58340,hourglass=58208,['tickets-plane']=59017,['folder-git']=58069,['vector-polygon']=59119
+,bomb=57532,['layers-2']=58268,['battery-full']=57487,vault=59118,['line-dot-bottom-vertical']=58295,['chart-gantt']=
+57673,['folder-tree']=58087,command=57834,['badge-dollar-sign']=57456,['align-start-vertical']=57371,[
+'briefcase-conveyor-belt']=57586,['message-circle-question-mark']=58395,['badge-x']=57469,['bluetooth-off']=57528,van=
+59116,['square-square']=58907,cannabis=57639,['equal-approximately-not']=57953,book=57535,['grip-horizontal']=58156,[
+'circle-minus']=57741,['audio-waveform']=57446,['moon-star']=58452,['arrow-down-narrow-wide']=57410,['maximize-2']=58379
+,['database-backup']=57885,wand=59145,['receipt-turkish-lira']=58650,['users-round']=59112,['calendar-minus-2']=57622,[
+'copy-minus']=57849,users=59111,['folder-input']=58072,['book-image']=57546,['user-x']=59110,['mouse-left']=58460,[
+'tag-plus']=58975,shirt=58781,percent=58570,['server-off']=58752,['move-up']=58480,['user-round-x']=59106,[
+'user-round-search']=59105,['plug-2']=58606,crosshair=57874,['chess-rook']=57694,brackets=57576,['calendar-heart']=57620
+,['list-ordered']=58318,['image-plus']=58226,['star-x']=58930,['mic-off']=58421,['user-round-group']=59100,[
+'arrow-big-left']=57398,['square-split-horizontal']=58905,['user-round-cog']=59099,['user-round-check']=59098,clover=
+57822,['sun-snow']=58953,sofa=58818,['user-round-arrow-left']=59097,computer=57837,['funnel-x']=58100,['user-minus']=
+59093,['clock-2']=57784,['calendar-fold']=57619,['fish-off']=58039,baby=57450,['database-x']=57890,['fold-vertical']=
+58058,['user-lock']=59092,hop=58204,['face-angry']=57965,['user-key']=59091,cigarette=57711,['calendar-chevrons-right']=
+57615,['user-group']=59090,['user-cog']=59089,['diamond-plus']=57900,['server-cog']=58750,['file-chart-column']=57986,[
+'triangle-dashed']=59055,['git-pull-request-closed']=58133,['badge-check']=57455,user=59087,['usb-c-port']=59086,[
+'layers-arrow-up']=58270,['plug-zap']=58607,['heading-4']=58186,['chess-queen']=57693,['graduation-cap']=58147,[
+'grid-3x2']=58153,['zodiac-sagittarius']=59195,['square-dashed-x-corner']=58875,['square-dashed-bottom-code']=58868,[
+'clock-7']=57789,['ethernet-port']=57956,['scan-text']=58728,upload=59084,['shower-head']=58788,['equal-not']=57954,
+unplug=59083,['move-down']=58474,['clock-arrow-down']=57793,['ticket-slash']=59014,ruler=58700,locate=58331,unlink=59081
+,['circle-user-round']=57759,university=59080,ungroup=59079,['list-filter']=58312,['map-pin-check']=58361,['egg-off']=
+57945,['unfold-vertical']=59078,cog=57827,dog=57917,['ice-cream-bowl']=58217,swords=58961,spotlight=58834,[
+'panel-right-dashed']=58540,['undo-2']=59075,['paper-bag']=58550,['truck-electric']=59061,undo=59074,['check-line']=
+57686,underline=59073,bubbles=57595,bot=57568,['chart-bar-increasing']=57665,['umbrella-off']=59072,['playing-card']=
+58602,['air-vent']=57350,['type-outline']=59070,dot=57926,['flask-round']=58053,mouth=58468,['armenian-dram']=59201,[
+'clipboard-paste']=57773,['chevron-last']=57697,['book-heart']=57545,paperclip=58551,['circle-parking']=57743,[
+'globe-check']=58140,['cloud-check']=57804,['panel-left']=58533,['circle-chevron-right']=57727,['case-lower']=57652,fan=
+57973,['squares-unite']=58919,['arrow-down-up']=57414,['git-fork']=58127,forward=58094,['brain-circuit']=57578,[
+'between-vertical-start']=57513,database=57882,['panel-right']=58538,['fingerprint-pattern']=58036,turntable=59064,[
+'turkish-lira']=59063,['log-out']=58339,['git-branch-plus']=58122,['clipboard-minus']=57772,['file-text']=58025,[
+'tube-lotion']=59062,truck=59060,trophy=59059,['table-rows-split']=58970,['milk-off']=58430,['tv-minimal']=59067,[
+'cloud-upload']=57820,banknote=57476,['triangles-centerline-dashed-horizontal']=59057,['message-circle-dashed-check']=
+58390,drumstick=57936,['folder-closed']=58064,['calendar-search']=57627,['triangle-alert']=59054,[
+'line-dot-top-vertical']=58298,['bell-ring']=57509,['circle-chevron-left']=57726,triangle=59053,['arrow-down']=57404,[
+'arrow-up-down']=57429,['folder-dot']=58067,['tree-deciduous']=59046,['trending-up']=59051,['whole-word']=59165,monitor=
+58436,['disc-2']=57910,['trending-up-down']=59052,['square-asterisk']=58853,['user-shield']=59108,transgender=59043,[
+'tv-minimal-play']=59068,['circle-stop']=57757,['align-vertical-space-around']=57378,['chess-bishop']=57689,[
+'train-front-tunnel']=59040,['train-front']=59039,['arrow-big-down']=57396,['circle-parking-off']=57744,['calendar-x-2']
+=57630,['user-plus']=59095,['move-diagonal-2']=58473,bandage=57474,['gallery-horizontal-end']=58103,['panel-top-dashed']
+=58545,['traffic-cone']=59037,tractor=59036,['tram-front']=59042,['tower-control']=59034,plug=58605,['touchpad-off']=
+59032,['audio-lines']=57443,touchpad=59031,torus=59030,tornado=59029,['toothbrush-sparkles']=59028,rocket=58680,
+toothbrush=59027,['ear-off']=57939,['tool-case']=59025,['save-check']=58711,toilet=59024,['squares-exclude']=58916,
+printer=58619,['megaphone-off']=58382,['toggle-left']=59022,['arrow-big-right']=57400,section=58743,['file-clock']=57992
+,['timer-reset']=59021,['toy-brick']=59035,['square-chevron-down']=58861,['dice-1']=57901,drill=57930,['app-window']=
+57389,['robot-vacuum']=58679,['hand-metal']=58169,timer=59019,['spell-check-2']=58828,timeline=59018,['ticket-x']=59015,
+['list-plus']=58319,['sport-shoe']=58833,['rotate-ccw-key']=58687,['ticket-minus']=59011,['chart-pie']=57681,replace=
+58671,['message-circle-off']=58393,['copy-slash']=57851,wind=59174,['move-down-left']=58475,['layout-panel-left']=58279,
+['thermometer-sun']=59005,['circle-percent']=57746,['thermometer-snowflake']=59004,['circle-arrow-out-down-right']=57718
+,['square-x']=58915,italic=58236,['chart-column-increasing']=57671,thermometer=59003,['step-forward']=58932,theater=
+59002,['a-arrow-down']=57344,['broom-sparkles']=57592,sticker=58934,['lock-keyhole-open']=58336,['text-quote']=58999,
+newspaper=58494,['text-cursor-input']=58997,['text-cursor']=58996,['heart-pulse']=58198,import=58230,[
+'badge-turkish-lira']=57468,['square-terminal']=58911,['file-music']=58008,['text-align-justify-center']=59206,beef=
+57498,faucet=57975,['file-user']=58029,['text-align-justify']=58994,['square-radical']=58899,['text-align-end']=58993,[
+'image-upscale']=58228,['book-type']=57556,['text-align-center']=58992,['signpost-big']=58803,['test-tubes']=58991,
+cloudy=57821,['test-tube-diagonal']=58990,['rugby-ball']=59205,['brick-wall-fire']=57581,['navigation-off']=58491,[
+'arrow-left']=57417,['car-taxi-front']=57646,['square-scissors']=58901,['mouth-off']=58469,['chevrons-right-left']=57707
+,tent=58986,telescope=58985,['house-wifi']=58215,tangent=58983,['saudi-riyal']=58708,leaf=58282,['square-dimensions']=
+58876,['face-slightly-smiling']=57970,['align-end-horizontal']=57360,['layer-arrow-down']=58265,equal=57951,megaphone=
+58381,['calendar-x']=57629,['tally-3']=58980,['table-of-contents']=58968,egg=57943,['tally-1']=58978,['rotate-cw-clock']
+=58690,['ship-cargo']=58779,['circle-pound-sterling']=57750,['video-off']=59128,['japanese-yen']=58240,tablets=58973,[
+'tablet-smartphone']=58972,['refresh-cw-off']=58663,library=58288,['file-terminal']=58024,['circle-chevron-down']=57725,
+accessibility=57347,['table-properties']=58969,['square-library']=58883,amphora=57383,['hourglass-cog']=58209,['tally-2'
+]=58979,['table-columns-split']=58967,['table-cells-merge']=58965,['building-complex']=57600,['table-2']=58964,sheet=
+58759,['circle-check-big']=57724,table=58963,syringe=58962,['map-pinned']=58373,['corner-down-left']=57855,[
+'circuit-board']=57761,['power-off']=58617,['switch-camera']=58959,['swiss-franc']=58958,['shield-lock']=58771,[
+'folder-open-dot']=58078,['book-dashed']=57542,sunset=58955,['sun-medium']=58951,bluetooth=57526,['tree-pine']=59048,[
+'receipt-indian-rupee']=58644,['rotate-ccw-clock']=58686,['mic-audio-lines']=58420,subscript=58947,['stretch-vertical']=
+58945,['stretch-horizontal']=58944,['can-soda']=57635,['flask-conical']=58051,hotel=58207,funnel=58098,['square-star']=
+58909,['folder-sync']=58086,['monitor-pc']=58444,['zodiac-ophiuchus']=59193,headset=58191,['sticky-note-x']=58940,[
+'arrow-up-narrow-wide']=57433,['fishing-hook']=58041,['chart-no-axes-column-increasing']=57678,['equal-approximately']=
+57952,['gap-horizontal']=58110,frame=58095,['calendar-arrow-down']=57611,['clock-12']=57783,['star-minus']=58927,[
+'sticky-note-check']=58936,['sticky-note']=58935,images=58229,lollipop=58341,['book-text']=57555,stethoscope=58933,[
+'lamp-floor']=58254,['file-plus-corner']=58014,image=58221,['step-back']=58931,['badge-euro']=57457,bike=57515,angle=
+57385,['star-off']=58928,refrigerator=58664,star=58924,stamp=58923,squirrel=58922,['file-video-camera']=58030,option=
+58512,['banknote-check']=57479,['scroll-text']=58736,['server-plus']=58753,squircle=58920,['search-alert']=58738,[
+'repeat']=58667,['toggle-right']=59023,['square-user']=58913,['ferris-wheel']=57978,['camera-off']=57633,['square-text']
+=58912,['case-sensitive']=57653,['square-stack']=58908,['square-split-vertical']=58906,['soap-dispenser-droplet']=58817,
+group=58158,['square-slash']=58903,battery=57485,rewind=58675,['tent-tree']=58987,['square-round-corner']=58900,[
+'rectangle-horizontal']=58654,['iv-bag']=58239,['square-plus']=58897,['square-play']=58896,bitcoin=57521,[
+'square-pilcrow']=58895,['battery-plus']=57490,['database-search']=57889,['square-pi']=58894,['file-diff']=57996,[
+'square-percent']=58893,['message-square-lock']=58406,['square-pause']=58891,['spline-pointer']=58830,ligature=58291,[
+'axis-3d']=57449,['square-parking']=58889,piano=58582,binoculars=57517,['square-m']=58884,['square-kanban']=58882,[
+'square-function']=58881,rose=58683,['land-plot']=58257,['mail-minus']=58348,['square-equal']=58879,['square-dot']=58878
+,['square-divide']=58877,['nut-off']=58505,['clipboard-pen']=57774,['bottle-wine']=57571,['alarm-clock-off']=57355,[
+'shield-question-mark']=58775,list=58304,['monitor-pause']=58443,['square-arrow-right']=58847,dome=57919,[
+'badge-pound-sterling']=57464,['bookmark-check']=57562,['sliders-horizontal']=58810,['wrench-off']=59181,[
+'square-dashed-bottom']=58867,['a-arrow-up']=57345,['clock-check']=57797,['square-code']=58865,['square-chevron-up']=
+58864,['vibrate-off']=59126,['face-grinning']=57967,['zodiac-cancer']=59188,ratio=58640,['file-code']=57993,[
+'sliders-vertical']=58811,['carton-off']=57651,['credit-card-reader']=57869,['square-chart-gantt']=58858,[
+'cassette-tape']=57655,['battery-low']=57488,['square-centerline-dashed-vertical']=58857,[
+'square-bottom-dashed-scissors']=58855,signpost=58802,['square-bookmark']=58854,['calendar-arrow-up']=57612,landmark=
+58258,['fish-symbol']=58040,['trash-off']=59045,loader=58328,bold=57530,['dice-2']=57902,['file-type']=58026,[
+'clipboard-clock']=57769,beer=57500,lectern=58284,['square-arrow-up-right']=58852,router=58695,['phone-incoming']=58577,
+binary=57516,['move-diagonal']=58472,['square-arrow-right-exit']=58849,['door-closed']=57921,['square-arrow-right-enter'
+]=58848,['layout-template']=58281,['square-arrow-out-up-right']=58846,['square-arrow-out-up-left']=58845,['monitor-off']
+=58442,['bookmark-off']=57564,['hand-heart']=58167,['square-arrow-out-down-left']=58843,['scan-qr-code']=58725,[
+'message-square-check']=58400,['search-x']=58742,['square-arrow-down-right']=58841,['gamepad-directional']=58109,brain=
+57577,['monitor-up']=58449,square=58837,sprout=58836,key=58244,['clock-11']=57782,['spray-can']=58835,['ticket-plus']=
+59013,['arrow-up-0-1']=57426,['bell-electric']=57505,['shield-keyhole']=58770,heading=58182,['book-open-check']=57551,[
+'panel-top-close']=58544,['lasso-select']=58264,['screen-share-off']=58734,caravan=57647,speech=58826,speaker=58825,bus=
+57602,sparkles=58824,['audio-lines-x']=57445,['chart-no-axes-gantt']=57680,['file-spreadsheet']=58021,sparkle=58823,[
+'clipboard-list']=57771,spade=58822,['contact-round']=57842,['file-play']=58012,['keyboard-off']=58249,soup=58820,[
+'file-badge']=57982,['battery-warning']=57491,['mail-question-mark']=58352,['arrow-down-from-line']=57408,briefcase=
+57584,biohazard=57518,['rectangle-circle']=58651,braces=57575,['scale-3d']=58716,['panel-top-bottom-dashed']=58543,[
+'mail-x']=58355,['square-dashed-mouse-pointer']=58870,['square-sparkles']=58904,['lock-open']=58337,snowflake=58816,
+pizza=58595,['list-indent-decrease']=58314,['arrow-up-wide-narrow']=57436,snail=58815,['clock-5']=57787,[
+'smartphone-nfc']=58814,['rotate-ccw']=58685,['align-horizontal-justify-center']=57365,['chevrons-down']=57701,antenna=
+57386,['memory-stick']=58383,['scan-eye']=58721,smartphone=58812,['square-check']=58859,['heart-plus']=58197,[
+'door-closed-cog']=59202,['map-pin-minus-inside']=58365,['git-merge']=58129,['gallery-vertical-end']=58106,[
+'square-dashed-plus']=58871,['hand-coins']=58164,['zodiac-capricorn']=59189,['wifi-low']=59169,skull=58807,clock=57779,[
+'file-pen']=58010,['git-compare-arrows']=58126,['cloud-sun-rain']=57818,['align-horizontal-justify-start']=57367,siren=
+58804,signature=58801,['signal-zero']=58800,['calendar-plus']=57624,['signal-medium']=58799,['arrow-down-z-a']=57416,
+bath=57484,['signal-low']=58798,['unlink-2']=59082,sigma=58795,['shopping-cart-minus']=58785,['folder-check']=58062,
+shuffle=58794,['book-key']=57547,ribbon=58676,microwave=58426,shrink=58792,['gallery-vertical']=58105,shrimp=58790,[
+'hard-drive-download']=58174,['square-dashed-text']=58872,['map-pin-pen']=58367,['move-up-left']=58481,[
+'shopping-cart-plus']=58786,['folder-heart']=58071,orbit=58513,['shopping-bag']=58782,['ship-wheel']=58780,[
+'arrow-up-a-z']=57428,['shield-user']=58776,['square-dashed-top-solid']=58873,['shield-plus']=58774,['shield-off']=58773
+,['git-pull-request-create']=58134,['swatch-book']=58957,['receipt-cent']=58642,spool=58832,['folder-archive']=58060,[
+'folder-symlink']=58085,can=57634,ban=57472,['message-square-x']=58415,['paint-roller']=58524,['shield-half']=58769,
+archive=57392,['shield-cog-corner']=58767,['shield-cog']=58766,['shield-check']=58765,['circle-slash-2']=57754,[
+'shield-ban']=58764,cake=57606,['cloud-rain']=57814,['chart-bar']=57662,shield=58762,wrench=59180,shell=58760,gamepad=
+58107,share=58757,['flag-triangle-right']=58046,shapes=58756,['settings-2']=58755,bell=57502,settings=58754,[
+'server-crash']=58751,['music-3']=58486,['chart-bar-big']=57663,['user-check']=59088,proportions=58624,server=58749,
+plane=58596,['webhook-off']=59159,carrot=57649,['square-arrow-left']=58842,['file-cog']=57995,['circle-dashed']=57729,[
+'search-slash']=58741,['search-code']=58740,dices=57907,germ=58116,['squares-subtract']=58918,search=58737,scroll=58735,
+split=58831,['list-sort-descending']=58322,['screen-share']=58733,forklift=58092,lightbulb=58292,['alarm-clock-minus']=
+57354,['heart-x']=58199,eraser=57955,['square-sigma']=58902,school=58729,['bluetooth-connected']=57527,[
+'rotate-ccw-square']=58688,['chart-no-axes-column']=57676,['cannabis-off']=57640,['folder-kanban']=58073,['scan-search']
+=58726,['mars-stroke']=58376,['phone-off']=58579,['messages-circle']=58416,['scan-face']=58722,['file-box']=57983,[
+'scan-box']=58720,['paint-bucket']=58523,['glass-water']=58137,['scan-barcode']=58719,glasses=58138,['piggy-bank']=58586
+,scan=58718,cuboid=57876,['cloud-off']=57813,['check-check']=57685,activity=57348,axe=57448,['plane-takeoff']=58598,[
+'pin-off']=58593,['cloud-rain-wind']=57815,['save-plus']=58714,gem=58114,['copy-x']=57852,['file-axis-3d']=57981,radical
+=58632,['chart-column-decreasing']=57670,['save-off']=58712,['bug-play']=57598,['align-vertical-distribute-start']=57374
+,['file-braces']=57984,['waves-arrow-up']=59151,['tally-5']=58982,['satellite-dish']=58707,sandwich=58705,salad=58704,[
+'circle-divide']=57731,sailboat=58703,['rows-2']=58696,['ruler-dimension-line']=58701,['life-buoy']=58290,[
+'external-link']=57960,['rows-4']=58698,['volume-2']=59137,['battery-charging']=57486,['russian-ruble']=58702,[
+'square-arrow-up-left']=58851,['brick-wall-shield']=57582,footprints=58091,['route-off']=58694,building=57599,route=
+58693,['fire-extinguisher']=58037,['rotate-cw-fading-clock']=58691,['tag-x']=58976,['book-alert']=57537,['link-2']=58302
+,astroid=57440,['bell-minus']=57506,['image-up']=58227,['closed-caption']=57800,drum=57935,['arrow-up-z-a']=57437,sun=
+58949,['rotate-3d']=58684,['roller-coaster']=58682,['file-key']=58004,['database-arrow-down']=57883,['robot-arm']=58678,
+['scissors-line-dashed']=58731,layers=58267,reply=58673,['replace-all']=58672,['ticket-check']=59010,combine=57833,[
+'repeat-off']=58670,['repeat-2']=58669,mountain=58457,mars=58375,['picture-in-picture-2']=58585,['radio-off']=58634,[
+'flower-2']=58055,['repeat-1']=58668,['squares-intersect']=58917,['remove-formatting']=58666,regex=58665,[
+'keyboard-music']=58248,['star-half']=58926,['playing-cards-fan']=58604,['code-xml']=57825,['pencil-line']=58565,mails=
+58357,['brain-cog']=57579,tablet=58971,['refresh-cw']=58662,pi=58581,trash=59044,['book-down']=57543,['hdmi-port']=58181
+,trailer=59038,['case-upper']=57654,['circle-fading-arrow-up']=57738,['pilcrow-left']=58588,croissant=57871,redo=58657,[
+'circle-arrow-right']=57721,barcode=57481,['rectangle-vertical']=58655,['rectangle-goggles']=58653,bed=57495,[
+'git-merge-conflict']=58130,divide=57913,grape=58148,['receipt-swiss-franc']=58648,['party-popper']=58556,[
+'file-chart-pie']=57989,['receipt-russian-ruble']=58647,['list-indent-increase']=58315,['dice-6']=57906,[
+'receipt-japanese-yen']=58645,blender=57523,['receipt-euro']=58643,['zap-off']=59185,['square-check-big']=58860,rat=
+58639,rainbow=58638,['octagon-pause']=58509,['laptop-minimal']=58261,['radio-receiver']=58635,radio=58633,[
+'map-pin-minus']=58364,radiation=58631,['chart-spline']=57683,['message-square-more']=58407,radar=58630,[
+'chart-candlestick']=57667,quote=58628,['arrow-down-a-z']=57407,pyramid=58626,puzzle=58625,['move-horizontal']=58477,[
+'file-sliders']=58020,projector=58623,['square-exclamation-point']=58880,['cup-soda']=57877,['printer-check']=58621,[
+'map-pin-plus']=58368,sword=58960,power=58616,['pound-sterling']=58615,earth=57940,slice=58809,['dice-3']=57903,milk=
+58429,['mouse-pointer-ban']=58465,crown=57875,['circle-slash']=57753,['circle-star']=57756,['rotate-cw-square']=58692,
+atom=57442,['package-x']=58522,['bed-double']=57496,['layout-dashboard']=58275,['circle-dot']=57733,[
+'file-exclamation-point']=57999,['hand-fist']=58165,['message-circle-code']=58388,['folder-git-2']=58070,[
+'message-square-code']=58401,plus=58608,['towel-rack']=59033,['playing-cards']=58603,['arrow-big-left-dash']=57399,[
+'play-off']=58601,dumbbell=57937,play=58600,['plane-landing']=58597,houses=58216,scale=58715,pin=58592,flashlight=58049,
+['panel-top-open']=58546,pill=58590,mailbox=58356,notebook=58497,['redo-2']=58658,pickaxe=58583,['square-menu']=58885,[
+'chevrons-left-right']=57704,['monitor-smartphone']=58446,laptop=58260,['scan-line']=58724,['clock-4']=57786,[
+'square-arrow-up']=58850,['book-minus']=57549,['file-question-mark']=58015,['phone-forwarded']=58576,phone=58574,[
+'save-pen']=58713,['arrow-down-to-line']=57413,phi=58572,['refresh-ccw']=58660,['venetian-mask']=59122,[
+'calendar-check-2']=57614,['pencil-off']=58566,spline=58829,['banknote-x']=57480,['git-pull-request-create-arrow']=58135
+,['pen-off']=58562,['circle-check']=57723,['pen-line']=58561,hand=58163,['pc-case']=58559,['paw-print']=58558,[
+'bed-single']=57497,parasol=58552,['timer-off']=59020,['arrow-big-right-dash']=57401,['calendar-minus']=57621,[
+'panels-left-bottom']=58547,['panel-top']=58542,backpack=57451,['panel-right-open']=58541,['panel-right-close']=58539,[
+'panel-left-right-dashed']=58537,['panel-left-open']=58536,['mic-signal']=58422,['arrow-down-right']=57411,[
+'panel-left-dashed']=58535,letters=58287,['wifi-zero']=59173,eject=57946,['panel-bottom-close']=58530,['panel-bottom']=
+58529,['layout-grid-circles']=59204,['image-off']=58224,panda=58528,['move-right']=58479,['paintbrush-vertical']=58526,[
+'package-search']=58521,['square-chevron-right']=58863,['mail-search']=58353,['package-open']=58519,['bone-fracture']=
+57534,crop=57872,['package-2']=58516,package=58515,origami=58514,lambda=58250,ampersand=57381,ad=57349,['shopping-cart']
+=58784,['align-vertical-justify-end']=57376,omega=58511,['alarm-smoke']=57357,dock=57916,['file-input']=58003,['clock-8'
+]=57790,['hand-grab']=58166,['cloud-cog']=57805,blend=57522,hd=58180,['radio-tower']=58636,['list-tree']=58325,droplet=
+57932,['octagon-minus']=58508,eye=57961,['cloud-sync']=57819,['square-dashed-x']=58874,banana=57473,gpu=58146,nut=58504,
+['notepad-text-dashed']=58503,['circle-equal']=57736,['face-slightly-frowning']=57969,['notepad-text']=58502,[
+'library-big']=58289,['file-chart-column-increasing']=57987,['text-initial']=58998,['arrow-up-right']=57434,network=
+58493,['leafy-green']=58283,['message-square-dot']=58404,['file-chart-line']=57988,['columns-3-cog']=57831,[
+'nepali-rupee']=58492,['navigation-2']=58489,['minimize-2']=58432,navigation=58488,['music-2']=58485,cone=57839,engine=
+57950,['file-image']=58002,['move-up-right']=58482,palette=58527,barrel=57482,['gallery-thumbnails']=58104,['move-left']
+=58478,cpu=57863,['move-down-right']=58476,['thumbs-down']=59006,merge=58385,hamburger=58161,['move-3d']=58471,[
+'hat-glasses']=58178,code=57824,mail=58344,['mouse-pointer']=58462,['mouse-off']=58461,['list-clock']=58309,carton=57650
+,['circle-arrow-out-down-left']=57717,kanban=58242,bone=57533,apple=57391,['rocking-chair']=58681,['bot-off']=57570,
+flower=58054,mop=58453,moon=58451,['circle-arrow-out-up-left']=57719,['message-square-plus']=58409,['cable-car']=57605,[
+'arrow-down-left']=57409,['square-activity']=58838,['monitor-stop']=58448,['cigarette-off']=57712,['monitor-speaker']=
+58447,['message-circle']=58386,['circle-arrow-out-up-right']=57720,['car-battery']=57644,['monitor-play']=58445,[
+'fold-horizontal']=58057,shovel=58787,['calendar-1']=57610,['cloud-moon']=57811,['square-arrow-out-down-right']=58844,[
+'lock-keyhole']=58335,['clock-plus']=57799,['circle-euro']=57737,['cloud-snow']=57816,anvil=57387,['arrow-big-up-dash']=
+57403,['monitor-dot']=58440,['monitor-cog']=58439,['monitor-check']=58437,['link-2-off']=58303,minus=58433,[
+'list-chevrons-up-down']=58308,['chevrons-down-up']=57702,['clipboard-plus']=57776,['circle-x']=57760,['list-end']=58311
+,milestone=58428,microscope=58425,['chevrons-right']=57706,['audio-lines-off']=57444,['message-square-reply']=58411,[
+'corner-down-right']=57856,['mic-vocal']=58423,summary=58948,['lamp-wall-down']=58255,mic=58419,['layout-arrow-down']=
+58273,['ellipsis-vertical']=57949,['globe-off']=58143,['square-stop']=58910,['arrow-up-1-0']=57427,[
+'align-horizontal-justify-end']=57366,['scan-heart']=58723,['align-vertical-distribute-end']=57373,['heart-crack']=58193
+,airplay=57351,['message-square-warning']=58414,['message-square-text']=58413,['message-square-share']=58412,[
+'monitor-x']=58450,['bell-check']=57503,['database-minus']=57887,['square-pen']=58892,['message-square-heart']=58405,[
+'message-square-diff']=58403,['dice-5']=57905,octagon=58506,ticket=59009,['message-circle-heart']=58391,[
+'message-circle-dashed']=58389,['briefcase-plus']=57588,bookmark=57561,['message-circle-check']=58387,['utility-pole']=
+59115,maximize=58378,['chart-bar-decreasing']=57664,['database-plus']=57888,['calendar-sync']=57628,['funnel-plus']=
+58099,store=58943,['circle-arrow-down']=57715,['notebook-pen']=58499,['egg-fried']=57944,['map-pin-x-inside']=58372,[
+'map-pin-x']=58371,['corner-right-up']=57860,['hand-platter']=58170,['printer-3d']=58620,['user-round-plus']=59104,[
+'panel-left-close']=58534,['map-pin']=58360,['pilcrow-right']=58589,['user-round-minus']=59102,['bell-off']=57507,[
+'mail-pen']=58350,['mail-plus']=58351,['mail-clock']=58347,['mail-check']=58346,['mail-badge']=58345,[
+'mouse-pointer-2-off']=58464,drone=57931,slash=58808,['credit-card-x']=57870,aperture=57388,['arrow-right-left']=57423,[
+'circle-alert']=57714,['vector-square']=59120,['circle-gauge']=57740,['log-in']=58338,check=57684,['text-search']=59000,
+['arrow-down-to-dot']=57412,['monitor-down']=58441,lock=58334,['chef-hat']=57687,calculator=57608,['locate-fixed']=58332
+,['file-archive']=57980,['signal-high']=58797,inbox=58231,['loader-pinwheel']=58330,['loader-circle']=58329,[
+'image-play']=58225,['align-horizontal-space-between']=57369,['corner-right-down']=57859,['calendar-check']=57613,[
+'database-zap']=57891,droplets=57934,['list-video']=58326,broom=57591,bird=57519,['layout-list']=58278,['file-search']=
+58017,['lamp-ceiling']=58252,['alarm-clock-plus']=57356,['circle-dollar-sign']=57732,usb=59085,house=58210,[
+'receipt-pound-sterling']=58646,['house-plug']=58213,['list-collapse']=58310,['id-card']=58219,mouse=58459,minimize=
+58431,['list-chevrons-down-up']=58307,['list-checks']=58306,galaxy=58101,['list-check']=58305,['book-x']=57560,[
+'mirror-rectangular']=58434,link=58301,['line-style']=58300,['line-squiggle']=58299,['headphone-off']=58189,asterisk=
+57439,['line-dot-right-horizontal']=58297,['octagon-x']=58510,languages=58259,lighthouse=58294,['alarm-clock-check']=
+57353,guitar=58159,['calendar-range']=57626,['beer-off']=57501,scooter=58732,['square-parking-off']=58890,[
+'notebook-text']=58501,['arrow-right-to-line']=57424,['clef-treble']=57766,['tally-4']=58981,['zodiac-taurus']=59197,[
+'layout-grid']=58277,['door-open']=57924,['flag-triangle-left']=58045,['grid-3x3']=58154,file=57979,['layout-freeform']=
+58276,['pocket-knife']=58609,['book-copy']=57541,castle=57657,['car-front']=57645,['clock-alert']=57792,['reply-all']=
+58674,['cloud-moon-rain']=57812,['clipboard-type']=57777,lasso=58263,['list-todo']=58324,['printer-x']=58622,[
+'lamp-wall-up']=58256,['list-start']=58323,lamp=58251,['a-large-small']=57346,keyboard=58247,['key-square']=58246,[
+'map-plus']=58374,['kazakh-tenge']=59203,kayak=58243,joystick=58241,['database-arrow-up']=57884,['arrow-right-from-line'
+]=57422,['flame-kindling']=58048,['square-power']=58898,['iteration-cw']=58238,['bring-to-front']=57589,['iteration-ccw'
+]=58237,['inspection-panel']=58235,['bell-plus']=57508,info=58234,infinity=58233,['indian-rupee']=58232,folders=58090,[
+'mail-warning']=58354,['image-minus']=58223,['id-card-lanyard']=58220,['ice-cream-cone']=58218,bridge=57583,[
+'chart-line']=57674,['file-lock']=58005,cast=57656,['circle-fading-plus']=57739,['clock-10']=57781,['undo-dot']=59076,
+target=58984,['list-filter-plus']=58313,['house-heart']=58212,drama=57929,compass=57835,baseline=57483,martini=58377,
+contrast=57844,hospital=58206,['candy-off']=57638,['heart-minus']=58195,['book-check']=57540,highlighter=58203,[
+'book-lock']=57548,helicopter=58201,['briefcase-medical']=57587,calendars=57631,['text-align-start']=58995,['heart-off']
+=58196,['hop-off']=58205,warehouse=59147,['sticky-notes']=58941,['drafting-compass']=57928,['save-all']=58710,[
+'heading-6']=58188,['heading-5']=58187,['heading-3']=58185,['heading-2']=58184,['heading-1']=58183,['fishing-rod']=58042
+,['book-headphones']=57544,['credit-card']=57865,haze=58179,['hard-hat']=58176,['hard-drive-upload']=58175,shredder=
+58789,['panel-bottom-open']=58532,['door-closed-package']=57923,handbag=58171,['credit-card-check']=57866,balloon=57471,
+['map-pin-plus-inside']=58369,['bookmark-x']=57566,['badge-question-mark']=57465,pen=58560,hammer=58162,['candy-cane']=
+57637,grip=58155,['file-symlink']=58023,['gamepad-2']=58108,['grid-2x2-check']=58150,['grid-2x2']=58149,['globe-x']=
+58144,['git-pull-request-draft']=58136,['shield-minus']=58772,['circle-off']=57742,dessert=57895,eclipse=57942,church=
+57710,['columns-3']=57830,cylinder=57880,['badge-japanese-yen']=57460,['file-x']=58032,['receipt-text']=58649,[
+'git-compare']=58125,['git-commit-vertical']=58124,['git-commit-horizontal']=58123,['circle-ellipsis']=57735,[
+'file-output']=58009,['disc-album']=57912,['git-branch']=58120,['arrow-down-0-1']=57405,captions=57641,gift=58119,ghost=
+58118,['philippine-peso']=58573,['badge-alert']=57453,gauge=58112,['folder-pen']=58080,cross=57873,['gap-vertical']=
+58111,['chevron-right']=57699,['sticky-note-minus']=58937,['square-arrow-down-left']=58840,['share-2']=58758,fullscreen=
+58097,fuel=58096,['folder-up']=58088,['folder-search-2']=58084,['folder-root']=58082,['folder-open']=58077,['chess-pawn'
+]=57692,['folder-minus']=58076,['briefcase-business']=57585,['folder-lock']=58075,['message-circle-reply']=58396,[
+'folder-cog']=58066,['triangle-right']=59056,['folder-clock']=58063,folder=58059,['mop-sparkles']=58454,type=59069,
+webhook=59158,['flashlight-off']=58050,['align-horizontal-distribute-start']=57364,['flag-off']=58044,fish=58038,[
+'pointer-off']=58612,turtle=59065,camera=57632,film=58035,['file-x-corner']=58033,['git-pull-request']=58131,[
+'bluetooth-searching']=57529,['arrow-up-to-line']=57435,['squircle-dashed']=58921,['clock-3']=57785,['badge-percent']=
+57462,['face-expressionless']=57966,['file-up']=58028,['file-type-corner']=58027,['grid-2x2-plus']=58151,['file-stack']=
+58022,box=57573,['file-search-corner']=58018,['clock-1']=57780,['file-heart']=58001,['house-cog']=58211,space=58821,[
+'file-minus-corner']=58007,['file-minus']=58006,['file-digit']=57997,['corner-up-left']=57861,['clock-6']=57788,[
+'zodiac-scorpio']=59196,['key-round']=58245,headphones=58190,tv=59066,factory=57972,['face-neutral']=57968,rss=58699,
+expand=57959,['at-sign']=57441,['map-pin-check-inside']=58362,['sticky-note-off']=58938,music=58484,handshake=58172,[
+'earth-lock']=57941,['circle-user']=57758,['copy-plus']=57850,['droplet-off']=57933,['virus-off']=59132,[
+'line-dot-left-horizontal']=58296,disc=57909,diff=57908,['search-check']=58739,['clipboard-check']=57768,['columns-2']=
+57829,['diamond-minus']=57898,clipboard=57767,['align-center-vertical']=57359,diameter=57896,delete=57894,club=57823,[
+'cloud-fog']=57808,mosque=58455,currency=57879,['map-pin-house']=58363,['package-check']=58517,['chevron-first']=57696,
+pencil=58564,boxes=57574,['list-x']=58327,copyright=57854,copyleft=57853,['corner-up-right']=57862,cookie=57845,[
+'clock-arrow-left']=57794,container=57843,contact=57841,['badge-indian-rupee']=57458,construction=57840,['redo-dot']=
+58659,component=57836,['align-start-horizontal']=57370,['chart-column-stacked']=57672,['file-plus']=58013,[
+'git-pull-request-arrow']=58132,coins=57828,['decimals-arrow-right']=57893,['bell-dot']=57504,['folder-down']=58068,[
+'cloud-drizzle']=57807,['cloud-backup']=57803,['align-horizontal-space-around']=57368,['door-closed-locked']=57922,[
+'clock-9']=57791,diamond=57897,blinds=57524,clapperboard=57763,['circle-play']=57748,['book-search']=57554,[
+'git-branch-minus']=58121,['circle-dashed-check']=57730,recycle=58656,['mountain-snow']=58458,luggage=58342,[
+'chevrons-left-right-ellipsis']=57705,['bot-message-square']=57569,['phone-outgoing']=58580,['smartphone-charging']=
+58813,['chevron-left']=57698,['train-track']=59041,cherry=57688,['chart-bar-stacked']=57666,['sticky-note-plus']=58939,[
+'chart-no-axes-column-decreasing']=57677,['chart-network']=57675,['chart-column-big']=57669,['chart-no-axes-combined']=
+57679,metronome=58418,['triangles-centerline-dashed-vertical']=59058,['arrow-down-1-0']=57406,['credit-card-minus']=
+57867,candy=57636,['arrow-left-right']=57419,['lightbulb-off']=58293,['panels-top-left']=58549,['beef-off']=57499,[
+'locate-off']=58333,bug=57596,['test-tube']=58989,['brick-wall']=57580,['cooking-pot']=57846,['boom-box']=57567,[
+'book-up']=57557,['book-plus']=57553,['laptop-minimal-check']=58262,['mail-open']=58349,park=58554,['baggage-claim']=
+57470,variable=59117,['arrow-right']=57421,['archive-restore']=57393}do pcall(function()if not ah.Supported then return
+end local i,j=`{am}/lucide.ttf`,`{am}/lucide.font`ah.EnsureFolder(am)ah.Download(i,`{al}fonts/lucide.ttf`,function(k)
+return k:sub(1,4)=='\0\1\0\0'end)ah.Write(j,game:GetService'HttpService':JSONEncode{name='Lucide',loadStrategy=
+'sameFamilyOnly',faces={{name='Regular',weight=400,style='normal',assetId=ah.GetAsset(i)}}})h=Font.new(ah.GetAsset(j))
+end)end ae.Icons=d function ae.GetAsset(i:string)local j,k=48,table.find(d,i)if not k then return nil end local l,m=math
+.huge,j for n,o in f do local p=math.abs(j-n)if p<l then l=p m=n end end local n,o=f[m][k]if n then o=o or{}ag(o,{
+IconName=i,Url=e[n[1] ],ImageRectSize=Vector2.new(n[2][1],n[2][2]),ImageRectOffset=Vector2.new(n[3][1],n[3][2])})end
+local p=g[i]if p and h then o=o or{}ag(o,{FontFace=h,Text=i})end return o end if h then ae.GetFontAsset=ae.GetAsset end
+return ae end)()end,[59]=function()local aa,ab,ac=a(59)local ad return(function(...)local function ae<T>(af:T):T local
 ag=af::any function ag.MoveTo(ah,ai:number)ah.tab:_moveElement(ah,ai)end function ag.MoveToTop(ah)ah.tab:_moveElement(ah
 ,1)end function ag.MoveToBottom(ah)ah.tab:_moveElement(ah,#ah.tab.elements)end function ag.MoveUp(ah)local ai=table.
 find(ah.tab.elements,ah)if ai then ah.tab:_moveElement(ah,ai-1)end end function ag.MoveDown(ah)local ai=table.find(ah.
-tab.elements,ah)if ai then ah.tab:_moveElement(ah,ai+1)end end return af end return ae end)()end,[59]=function()local aa
-,ab,ac=a(59)local ad return(function(...)local ae={}ae.__index=ae export type RequestFn=(...any)->any function ae.
+tab.elements,ah)if ai then ah.tab:_moveElement(ah,ai+1)end end return af end return ae end)()end,[60]=function()local aa
+,ab,ac=a(60)local ad return(function(...)local ae={}ae.__index=ae export type RequestFn=(...any)->any function ae.
 getRequestFn(af:any?):RequestFn?af=af or getfenv()return af.request or af.http_request or(af.http and af.http.request)or
-(af.syn and af.syn.request)or(af.fluxus and af.fluxus.request)end return ae end)()end,[60]=function()local aa,ab,ac=a(60
+(af.syn and af.syn.request)or(af.fluxus and af.fluxus.request)end return ae end)()end,[61]=function()local aa,ab,ac=a(61
 )local ad return(function(...)local ae=ac(ab.Parent.variables)local af,ag=ae.textService,{}ag.__index=ag local ah=20
 local function ai(aj,ak,al)local am=Instance.new'GetTextBoundsParams'am.Text=al am.Font=aj am.Size=ak am.Width=math.huge
 local b,c=pcall(af.GetTextBoundsAsync,af,am)return if b then c else Vector2.new(ak*0.6,ak)end local aj={}local function 
@@ -2902,10 +3848,10 @@ slots[g]=am.slots[g]or{}if g<f then local h=e[f-g]if h:match'%d'then am:_putDigi
 ,h)end else am:_hide(g)end end am.length=f end function ag.to(am,b,c)am:_render(b,true,c)end function ag.snap(am,b)am:
 _render(b,false,true)end function ag.reveal(am,b,c,d)am.transparency=b for e,f in am.slots do if f.static and f.static.
 Visible then am.window:_reveal(f.static,{TextTransparency=b},c,d)end if f.reel then for g,h in f.reel.strip:GetChildren(
-)do if h:IsA'TextLabel'then am.window:_reveal(h,{TextTransparency=b},c,d)end end end end end return ag end)()end,[61]=
-function()local aa,ab,ac=a(61)local ad return(function(...)type OrderedElement={main:GuiObject,descriptor:{main:
+)do if h:IsA'TextLabel'then am.window:_reveal(h,{TextTransparency=b},c,d)end end end end end return ag end)()end,[62]=
+function()local aa,ab,ac=a(62)local ad return(function(...)type OrderedElement={main:GuiObject,descriptor:{main:
 GuiObject}?}local function ae(af:OrderedElement,ag:number)af.main.LayoutOrder=ag if af.descriptor then af.descriptor.
-main.LayoutOrder=ag+1 end end return ae end)()end,[62]=function()local aa,ab,ac=a(62)local ad return(function(...)local
+main.LayoutOrder=ag+1 end end return ae end)()end,[63]=function()local aa,ab,ac=a(63)local ad return(function(...)local
 ae={}local function af(ag)while ag and ag.__type=='Group'do ag=ag.tab end return ag end local function ag(ah)return
 string.lower((tostring(ah or''):match'^%s*(.-)%s*$'))end function ae.matches(ah,ai)local aj=af(ah)if not aj or not aj.
 window or aj.window.layout.mode~='sidebar'then return false end local ak=ag(if aj.pageTitle then aj.pageTitle.Text else
@@ -2914,18 +3860,18 @@ __type=='Text'end local al,am=ag(ai.name),ag(ai.text)if ai.__type=='Section'then
 then return(al==ak and(am==''or am==ak))or(al==''and am==ak)end return false end function ae.collapse(ah,ai)if not ae.
 matches(ah,ai)then return false end ai._isTabHeading=true if ai.main then ai.main.Visible=false local aj=ai.main.Size ai
 .main.Size=UDim2.new(aj.X.Scale,aj.X.Offset,0,0)ai.main.AutomaticSize=Enum.AutomaticSize.None end return true end return
-ae end)()end,[63]=function()local aa,ab,ac=a(63)local ad return(function(...)local ae={}function ae.join(af:string,ag:
+ae end)()end,[64]=function()local aa,ab,ac=a(64)local ad return(function(...)local ae={}function ae.join(af:string,ag:
 string?):string if not ag or ag==''then return af end return af..'/'..ag end local function af(ag:string):string local
 ah repeat ah=ag ag=ag:gsub('%.%.','')until ag==ah return ag end function ae.sanitizeFolder(ag:unknown):string local ah=
 tostring(ag):gsub('\\','/'):gsub('[:<>"|?*%c]','')ah=af(ah):gsub('/+','/')return(ah:gsub('^/+',''))end function ae.
 sanitizeFile(ag:unknown):string local ah=tostring(ag):gsub('[/\\]',''):gsub('[:<>"|?*%c]','')return af(ah)end function
 ae.basename(ag:unknown):string return tostring(ag):match'[^/\\]+$'or tostring(ag)end function ae.stripExtension(ag:
 unknown,ah:string?):string if ah and ah~=''then local ai=tostring(ag)if ai:sub(-#ah)==ah then return ai:sub(1,-#ah-1)end
-return ai end local ai=tostring(ag):match'^(.+)%.%w+$'return ai or tostring(ag)end return ae end)()end,[64]=function()
-local aa,ab,ac=a(64)local ad return(function(...)local ae,af,ag={},ac(ab.Parent.persistenceConfig),ac(ab.Parent.
+return ai end local ai=tostring(ag):match'^(.+)%.%w+$'return ai or tostring(ag)end return ae end)()end,[65]=function()
+local aa,ab,ac=a(65)local ad return(function(...)local ae,af,ag={},ac(ab.Parent.persistenceConfig),ac(ab.Parent.
 persistenceSettings)ae.getPath=af.getPath ae.save=af.save ae.load=af.load ae.applyTo=af.applyTo ae.list=af.list ae.
 delete=af.delete ae.getSettingsPath=ag.getSettingsPath ae.saveSettings=ag.saveSettings ae.loadSettings=ag.loadSettings
-return ae end)()end,[65]=function()local aa,ab,ac=a(65)local ad return(function(...)local ae,af,ag,ah,ai,aj,ak=ac(ab.
+return ae end)()end,[66]=function()local aa,ab,ac=a(66)local ad return(function(...)local ae,af,ag,ah,ai,aj,ak=ac(ab.
 Parent.variables),ac(ab.Parent.filesystem),ac(ab.Parent.log),ac(ab.Parent.path),ac(ab.Parent.persistencePaths),ac(ab.
 Parent.persistenceWrite),{}type PersistedControl={value:unknown,flag:string?,_canBeNil:boolean?,_serialize:((
 PersistedControl)->unknown)?,_deserialize:((PersistedControl,unknown)->())?,Set:(PersistedControl,unknown)->()}type
@@ -2962,7 +3908,7 @@ do local i=ah.basename(h)if i:sub(-5)=='.rfld'then local j=ah.stripExtension(i,'
 ' %(Incorrect Format[^%)]*%)$'then table.insert(d,j)end end end table.sort(d)return d end function ak.delete(b:
 ConfigWindow,c:unknown):boolean if type(c)~='string'or c==''then return false end local d,e=ak.getPath(b,c)if not e then
 return false end if typeof(af.isfile)~='function'or not af.isfile(e)then return false end pcall(af.delfile,aj.
-tempPathFor(e))return(pcall(af.delfile,e))end return ak end)()end,[66]=function()local aa,ab,ac=a(66)local ad return(
+tempPathFor(e))return(pcall(af.delfile,e))end return ak end)()end,[67]=function()local aa,ab,ac=a(67)local ad return(
 function(...)local ae,af,ag=ac(ab.Parent.variables),ac(ab.Parent.path),{}type ConfigWindow={configuration:{fileName:
 string?,customFolder:string?},name:string}function ag.getConfigPath(ah:ConfigWindow,ai:unknown?):(string?,string?)local
 aj=ae.fileSystemManager:getPath'Configurations'if ah.configuration.customFolder then aj=af.join(aj,af.sanitizeFolder(ah.
@@ -2970,7 +3916,7 @@ configuration.customFolder))end if ai~=nil then local ak=af.sanitizeFile(ai)if a
 af.join(aj,ak..'.rfld')end local ak=af.sanitizeFile(ah.configuration.fileName or ah.name)if ak==''then ak=af.
 sanitizeFile(ah.name)end if ak==''then ak='Configuration'end return aj,af.join(aj,ak..'.rfld')end function ag.
 getSettingsPath():(string,string)local ah=ae.fileSystemManager:getPath'Settings'return ah,af.join(ah,'rayfield.rfld')end
-return ag end)()end,[67]=function()local aa,ab,ac=a(67)local ad return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent
+return ag end)()end,[68]=function()local aa,ab,ac=a(68)local ad return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent
 .variables),ac(ab.Parent.filesystem),ac(ab.Parent.persistencePaths),ac(ab.Parent.persistenceWrite),ac(ab.Parent.enums),{
 }type SettingsWindow={layout:{mode:string},settings:{toggleKeybind:EnumItem,mouseOverride:boolean,keepOnScreen:boolean,
 welcomeToast:boolean,haptics:boolean,showProfile:boolean,usageAnalytics:boolean}}type DecodedSettings={toggleKeybind:{[
@@ -2994,11 +3940,11 @@ settings.keepOnScreen=c.keepOnScreen end if type(c.welcomeToast)=='boolean'then 
 end if type(c.haptics)=='boolean'then al.settings.haptics=c.haptics end if type(c.showProfile)=='boolean'then al.
 settings.showProfile=c.showProfile end if al.layout.mode=='sidebar'and c.sidebarStyle~='apollo-reference-v1'then al.
 settings.showProfile=false end if type(c.usageAnalytics)=='boolean'then al.settings.usageAnalytics=c.usageAnalytics end
-return true end return aj end)()end,[68]=function()local aa,ab,ac=a(68)local ad return(function(...)local ae,af,ag=ac(ab
+return true end return aj end)()end,[69]=function()local aa,ab,ac=a(69)local ad return(function(...)local ae,af,ag=ac(ab
 .Parent.filesystem),{},'.saving'function af.tempPathFor(ah:string):string return ah..ag end function af.write(ah:string,
 ai:string,aj:string)local ak=af.tempPathFor(ai)ae.ensureDir(ah)ae.writefile(ak,aj)if ae.readfile(ak)~=aj then error
-'parked copy did not write cleanly'end ae.writefile(ai,aj)pcall(ae.delfile,ak)end return af end)()end,[69]=function()
-local aa,ab,ac=a(69)local ad return(function(...)local ae=ac(ab.Parent.services)export type RuntimeState={secureMode:
+'parked copy did not write cleanly'end ae.writefile(ai,aj)pcall(ae.delfile,ak)end return af end)()end,[70]=function()
+local aa,ab,ac=a(70)local ad return(function(...)local ae=ac(ab.Parent.services)export type RuntimeState={secureMode:
 boolean,coreGui:CoreGui,workspace:Workspace,runService:RunService,userInputService:UserInputService,guiService:
 GuiService,localPlayer:Player?,tweenService:TweenService,httpService:HttpService,textService:TextService,
 replicatedStorage:ReplicatedStorage,localizationService:LocalizationService,guiContainer:Instance}local af={}::
@@ -3011,9 +3957,9 @@ getService'HttpService'::HttpService af.textService=ae.getService'TextService'::
 getService'ReplicatedStorage'::ReplicatedStorage af.localizationService=ae.getService'LocalizationService'::
 LocalizationService af.guiContainer=(function():Instance if af.runService:IsStudio()then local ag=af.localPlayer if ag
 then return ag.PlayerGui end return af.coreGui end if typeof(gethui)=='function'then local ag,ah=pcall(gethui)if ag and
-ah then return ah end end return af.coreGui end)()return af end)()end,[70]=function()local aa,ab,ac=a(70)local ad return
+ah then return ah end end return af.coreGui end)()return af end)()end,[71]=function()local aa,ab,ac=a(71)local ad return
 (function(...)local ae={}function ae.getService(af)local ag=game:GetService(af)return if cloneref then cloneref(ag)else
-ag end return ae end)()end,[71]=function()local aa,ab,ac=a(71)local ad return(function(...)local ae,af,ag=
+ag end return ae end)()end,[72]=function()local aa,ab,ac=a(72)local ad return(function(...)local ae,af,ag=
 'https://sia.sirius.menu',1,50 local function ah(ai)local aj=game:GetService(ai)return if cloneref then cloneref(aj)else
 aj end local ai,aj,ak,al,am,b=ah'Players',ah'UserInputService',ah'GuiService',ah'HttpService',ah'RunService',ah
 'Workspace'local function c(d)return if cloneref and d then cloneref(d)else d end local function d()return c(ai.
@@ -3121,8 +4067,8 @@ else nil,h={r._errors,r._fps or 0},ev=if#C>0 then C else nil,lb=if#z>0 then z el
 ._seq==0 then r._theme else nil,sb=if r._seq==0 and r._subtitle then n(r._subtitle)else nil,ex=if#B>0 then B else nil}r.
 _seq+=1 r._ordered={}r._errors=0 r._kick=nil local I=al:JSONEncode(H)task.spawn(function()pcall(function()local J=r.
 _request{Url=ae..'/v1/batch',Method='POST',Headers={['Content-Type']='application/json'},Body=I}if J and J.StatusCode==
-403 then r._disabled=true end end)end)end)end p._kickTemplate=o p._categoryOf=k return p end)()end,[72]=function()local
-aa,ab,ac=a(72)local ad return(function(...)local ae=ac(ab.Parent.variables)local af,ag,ah:{[string]:number},ai,aj=ae.
+403 then r._disabled=true end end)end)end)end p._kickTemplate=o p._categoryOf=k return p end)()end,[73]=function()local
+aa,ab,ac=a(73)local ad return(function(...)local ae=ac(ab.Parent.variables)local af,ag,ah:{[string]:number},ai,aj=ae.
 textService,{},{},0,1024 local function ak(al:GetTextBoundsParams):unknown local am,b=pcall(function()return af:
 GetTextBoundsAsync(al)end)return if am then b else nil end local function al(am:unknown,b:'X'|'Y'):number?if typeof(am)
 =='Vector2'then return if b=='X'then am.X else am.Y end if type(am)=='table'and type((am::any)[b])=='number'then return(
@@ -3132,7 +4078,7 @@ local f=Instance.new'GetTextBoundsParams'f.Text=c f.Font=am f.Size=b f.Width=mat
 then local h=utf8.len(c)or#c return math.ceil(b*0.55*h)end local h=math.ceil(g)if ai>=aj then ah={}ai=0 end ah[d]=h ai+=
 1 return h end function ag.textHeight(am:Font,b:number,c:any,d:number):number local e=Instance.new'GetTextBoundsParams'e
 .Text=tostring(c)e.Font=am e.Size=b e.Width=d local f=al(ak(e),'Y')return if f then math.ceil(f)else b end return ag end
-)()end,[73]=function()local aa,ab,ac=a(73)local ad return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent.runtime),ac(
+)()end,[74]=function()local aa,ab,ac=a(74)local ad return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent.runtime),ac(
 ab.Parent.constants),ac(ab.Parent.log),ac(ab.Parent.filesystemManager),ac(ab.Parent.assetResolver),ac(ab.Parent.
 fontManager)type RuntimeState=ae.RuntimeState type FileSystemManager=ah.FileSystemManager type AssetResolver=ai.
 AssetResolver type FontManager=aj.FontManager export type VariablesState=RuntimeState&{fallbackFont:Font,
@@ -3144,7 +4090,7 @@ fileSystemManager:getAssetsFolder'fonts',false,true,ai.Enum.AssetDownloadUrl.RoP
 skipCache=false,fallbackFont=ak.fallbackFont})::FontManager function ak.setFallbackFont(al:Enum.Font|Font)if typeof(al)
 =='EnumItem'then al=Font.fromEnum(al)end if typeof(al)=='Font'then ak.fallbackFont=al ak.fontManager.defaultOptions.
 fallbackFont=al end end function ak.brandFont(al:Enum.FontWeight?):Font if ak.secureMode then return Font.new(ak.
-fallbackFont.Family,al)end return Font.new(af.fontAsset,al)end return ak end)()end,[74]=function()local aa,ab,ac=a(74)
+fallbackFont.Family,al)end return Font.new(af.fontAsset,al)end return ak end)()end,[75]=function()local aa,ab,ac=a(75)
 local ad return(function(...)local ae,af=ac(ab.Parent.layouts),{}export type Profile={defaultSize:Vector2,minSize:
 Vector2,maxOccupancyX:number,maxOccupancyY:number?,marginFloorX:number,marginFloorY:number,topbarClearance:number?,
 maxAspectRatio:number,minAspectRatio:number?,widthCompensation:number?,chromeHeight:number}local ag,ah=200,{top={
@@ -3166,46 +4112,47 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{32,1,{'themes'},
-{{37,2,{'frost'}},{34,2,{'cobalt'}},{36,2,{'ember'}},{33,2,{'amethyst'}},{38,2,{'rose'}},{35,2,{'default'}}}},{39,2,{
-'types'}},{3,1,{'components'},{{9,2,{'descriptor'}},{23,2,{'stat'}},{26,2,{'tabSelector'}},{5,2,{'button'}},{20,2,{
-'section'}},{13,2,{'group'}},{6,2,{'chrome'}},{15,2,{'keybind'}},{4,2,{'action'}},{14,2,{'input'}},{25,2,{'tabSection'}}
-,{31,2,{'window'}},{7,2,{'colorpicker'}},{29,2,{'toast'}},{21,2,{'sidebar'}},{17,2,{'popup'}},{19,2,{'search'}},{12,2,{
-'dropdown'}},{10,2,{'divider'}},{11,2,{'drag'}},{22,2,{'slider'}},{24,2,{'tab'}},{28,2,{'text'}},{18,2,{'progress'}},{16
-,2,{'notification'}},{27,2,{'tag'}},{8,2,{'console'}},{30,2,{'toggle'}}}},{40,1,{'utility'},{{55,2,{'locale'}},{56,2,{
-'lockable'}},{53,2,{'imageCache'}},{57,2,{'log'}},{47,2,{'filesystemManager'}},{60,2,{'odometer'}},{70,2,{'services'}},{
-46,2,{'filesystem'}},{63,2,{'path'}},{64,2,{'persistence'}},{74,2,{'windowSizing'}},{69,2,{'runtime'}},{62,2,{
-'pageHeading'}},{49,2,{'fontManager'}},{41,2,{'HapticEngine'}},{61,2,{'ordering'}},{44,2,{'constants'}},{42,2,{
-'assetResolver'}},{48,2,{'flagNames'}},{66,2,{'persistencePaths'}},{58,2,{'moveable'}},{71,2,{'sia'}},{68,2,{
-'persistenceWrite'}},{51,2,{'heartbeat'}},{73,2,{'variables'}},{50,2,{'functions'}},{52,2,{'image'}},{54,2,{'layouts'}},
-{65,2,{'persistenceConfig'}},{45,2,{'enums'}},{72,2,{'textMetrics'}},{59,2,{'network'}},{43,2,{'colors'}},{67,2,{
-'persistenceSettings'}}}},{2,2,{'apollo'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,
-coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
-function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p
-and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[
-2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},
-function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z
-)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)
-for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)
-local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,
-true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end
-B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do
-local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]
-then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N
-=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'
-and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B
-(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"',3
-)end local function I(J)ah('Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.
-__metatable=false K.__index=function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'
-then return E elseif C=='StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai
-,F do if N.Name==M then return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'
-then D=N elseif M=='Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true
-end elseif C=='StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if
-E~=nil then y[E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H
-and j(H,1)or J local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end
-end return L end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[
-G]=E local H=G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[
-F]if H and G=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{39,2,{'types'}},
+{40,1,{'utility'},{{64,2,{'path'}},{55,2,{'locale'}},{62,2,{'ordering'}},{42,2,{'assetResolver'}},{66,2,{
+'persistenceConfig'}},{56,2,{'lockable'}},{43,2,{'colors'}},{61,2,{'odometer'}},{49,2,{'fontManager'}},{65,2,{
+'persistence'}},{68,2,{'persistenceSettings'}},{53,2,{'imageCache'}},{52,2,{'image'}},{54,2,{'layouts'}},{72,2,{'sia'}},
+{51,2,{'heartbeat'}},{59,2,{'moveable'}},{69,2,{'persistenceWrite'}},{71,2,{'services'}},{74,2,{'variables'}},{75,2,{
+'windowSizing'}},{67,2,{'persistencePaths'}},{60,2,{'network'}},{58,2,{'lucide'}},{44,2,{'constants'}},{50,2,{
+'functions'}},{70,2,{'runtime'}},{46,2,{'filesystem'}},{73,2,{'textMetrics'}},{41,2,{'HapticEngine'}},{63,2,{
+'pageHeading'}},{47,2,{'filesystemManager'}},{57,2,{'log'}},{48,2,{'flagNames'}},{45,2,{'enums'}}}},{32,1,{'themes'},{{
+35,2,{'default'}},{34,2,{'cobalt'}},{33,2,{'amethyst'}},{38,2,{'rose'}},{36,2,{'ember'}},{37,2,{'frost'}}}},{3,1,{
+'components'},{{27,2,{'tag'}},{16,2,{'notification'}},{14,2,{'input'}},{26,2,{'tabSelector'}},{20,2,{'section'}},{13,2,{
+'group'}},{10,2,{'divider'}},{30,2,{'toggle'}},{12,2,{'dropdown'}},{31,2,{'window'}},{29,2,{'toast'}},{23,2,{'stat'}},{8
+,2,{'console'}},{18,2,{'progress'}},{28,2,{'text'}},{21,2,{'sidebar'}},{19,2,{'search'}},{5,2,{'button'}},{4,2,{'action'
+}},{9,2,{'descriptor'}},{11,2,{'drag'}},{25,2,{'tabSection'}},{7,2,{'colorpicker'}},{17,2,{'popup'}},{22,2,{'slider'}},{
+15,2,{'keybind'}},{24,2,{'tab'}},{6,2,{'chrome'}}}},{2,2,{'apollo'}}}}},'0.4.2','Rayfield',string,task,setmetatable,
+error,next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.
+remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(
+c,'@lune/task')if p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...
+)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={
+GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},
+GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}
+for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string',
+'boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do
+return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.
+Name==A then return B end B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)
+end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=
+function(G,...)if not y[G]then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F
+do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'
+and L~=M and not(L=='nil'and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...
+)end end local function B(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..
+' is not a valid (virtual) member of '..C..' "'..D..'"',3)end local function I(J)ah(
+'Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.__metatable=false K.__index=
+function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'then return E elseif C==
+'StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai,F do if N.Name==M then
+return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'then D=N elseif M==
+'Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true end elseif C==
+'StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if E~=nil then y[
+E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H and j(H,1)or J
+local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end end return L
+end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[G]=E local H=
+G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[F]if H and G
+=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
 '[^:]+:(%d+): (.+)')if not M or not h then return L..':*: '..(N or K)end M=f(M)local O=u[F]local P=h[O]local Q=M-P+1 if
 Q<0 then Q='?'end return L..':'..Q..': '..N end if G=='LocalScript'or G=='Script'then local K,L=d(I)if not K then ah(J(L
 ),0)end else local K={d(I)}local L=j(K,1)if not L then local M=j(K,1)ah(J(M),0)end v[F]=K return ak(K)end end function a
