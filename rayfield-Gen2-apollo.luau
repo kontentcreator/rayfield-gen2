@@ -1960,23 +1960,24 @@ Offset+12),TweenInfo.new(0.2,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),32
 'UICorner'x.TopLeftRadius=UDim.new(0,1)x:Destroy()end))end)()local function z(A)return if A then b.sidebar else b.top
 end local A={WindowColor=true,SidebarGradient=true,ElementGradient=true,ElementStrokeGradient=true,TabBackground=true,
 TabStroke=true,SliderProgress=true}local function B(C)local D=math.clamp(tonumber(C)or 0,0,1)return NumberSequence.new{
-NumberSequenceKeypoint.new(0,1-D),NumberSequenceKeypoint.new(0.52,1-D*0.55),NumberSequenceKeypoint.new(1,1)}end local 
-function C(D,E)if A[D]and typeof(E)=='Color3'then return ColorSequence.new(E)end return E end local function D(E)return
-if typeof(E)=='ColorSequence'then E.Keypoints[1].Value else E end local function E(F,G)local H=F._toastsTop if not H
-then return end local I=if F._collapsedShown then n else m if not G or H.Position==I then H.Position=I return end f.
-tweenService:Create(H,o,{Position=I}):Play()end local function F(G,H)local I=0.299*G.R+0.587*G.G+0.114*G.B local J=if I>
-0.5 then Color3.new(0,0,0)else Color3.new(1,1,1)return G:Lerp(J,H)end local function G(H,I)if I.ElementGradient then
-local J=D(H.ElementGradient)if I.ElementStroke==nil then H.ElementStroke=F(J,0.28)end if I.ElementStrokeGradient==nil
-then H.ElementStrokeGradient=ColorSequence.new(F(J,0.4))end if I.ElementStrokeHover==nil then H.ElementStrokeHover=F(J,
-0.52)end end if I.TabBackground and I.TabStroke==nil then H.TabStroke=ColorSequence.new(F(D(H.TabBackground),0.4))end
-end local function H(I)if typeof(I)=='table'then return I elseif typeof(I)=='string'then local J=g:FindFirstChild(string
-.lower(I))if J then return ac(J)end ak.warn("Rayfield: unknown theme '"..I.."', using default")elseif I~=nil then ak.
-warn[[Rayfield: invalid theme (expected a built-in name or a theme table), using default]]end return ac(g.default)end
-local function I(J)local K,L=table.clone(ac(g.default)),H(J)for M,N in L do K[M]=C(M,N)end if typeof(J)=='table'then G(K
-,L)end local M=if typeof(J)=='table'then J else nil if not(M and(M.Font or M.font))then K.Font=f.brandFont(Enum.
-FontWeight.Medium)end if not(M and(M.TitleFont or M.titleFont))then K.TitleFont=f.brandFont(Enum.FontWeight.SemiBold)end
-return K end function h.new(J)J=if typeof(J)=='table'then J else{}if J.translations or J.Translations then aj.register(J
-.translations or J.Translations)end if J.translator or J.Translator then aj.translator=J.translator or J.Translator end
+NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.42,1),NumberSequenceKeypoint.new(0.78,1-D*0.28),
+NumberSequenceKeypoint.new(1,1-D)}end local function C(D,E)if A[D]and typeof(E)=='Color3'then return ColorSequence.new(E
+)end return E end local function D(E)return if typeof(E)=='ColorSequence'then E.Keypoints[1].Value else E end local 
+function E(F,G)local H=F._toastsTop if not H then return end local I=if F._collapsedShown then n else m if not G or H.
+Position==I then H.Position=I return end f.tweenService:Create(H,o,{Position=I}):Play()end local function F(G,H)local I=
+0.299*G.R+0.587*G.G+0.114*G.B local J=if I>0.5 then Color3.new(0,0,0)else Color3.new(1,1,1)return G:Lerp(J,H)end local 
+function G(H,I)if I.ElementGradient then local J=D(H.ElementGradient)if I.ElementStroke==nil then H.ElementStroke=F(J,
+0.28)end if I.ElementStrokeGradient==nil then H.ElementStrokeGradient=ColorSequence.new(F(J,0.4))end if I.
+ElementStrokeHover==nil then H.ElementStrokeHover=F(J,0.52)end end if I.TabBackground and I.TabStroke==nil then H.
+TabStroke=ColorSequence.new(F(D(H.TabBackground),0.4))end end local function H(I)if typeof(I)=='table'then return I
+elseif typeof(I)=='string'then local J=g:FindFirstChild(string.lower(I))if J then return ac(J)end ak.warn(
+"Rayfield: unknown theme '"..I.."', using default")elseif I~=nil then ak.warn
+[[Rayfield: invalid theme (expected a built-in name or a theme table), using default]]end return ac(g.default)end local 
+function I(J)local K,L=table.clone(ac(g.default)),H(J)for M,N in L do K[M]=C(M,N)end if typeof(J)=='table'then G(K,L)end
+local M=if typeof(J)=='table'then J else nil if not(M and(M.Font or M.font))then K.Font=f.brandFont(Enum.FontWeight.
+Medium)end if not(M and(M.TitleFont or M.titleFont))then K.TitleFont=f.brandFont(Enum.FontWeight.SemiBold)end return K
+end function h.new(J)J=if typeof(J)=='table'then J else{}if J.translations or J.Translations then aj.register(J.
+translations or J.Translations)end if J.translator or J.Translator then aj.translator=J.translator or J.Translator end
 aj.setActive(J.locale or J.Locale or aj.detect())local K=J.fallbackFont or J.FallbackFont if K then f.setFallbackFont(K)
 end local L,M=z(J.sidebarLayout or J.SidebarLayout or J.sidebarlayout),J.size or J.Size if typeof(M)=='UDim2'then M=
 Vector2.new(M.X.Offset,M.Y.Offset)else local N,O=tonumber(J.width or J.Width),tonumber(J.height or J.Height)if N or O
@@ -1999,55 +2000,50 @@ Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.fromOffset((N.si
 BackgroundTransparency=1,Visible=false,Parent=N.screenGui})N.drag=ac(ab.Parent.drag).new(N)N.windowCorner=N:Create(
 'UICorner',{Parent=N.main},{CornerRadius='CornerRoundness'})N.windowStroke=N:Create('UIStroke',{Transparency=1,Parent=N.
 main},{Color='SurfaceStroke'})N.windowGradient=N:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,-0.1),Parent=N.
-main},{Color={'WindowColor',ag.toColorSequence}})N.vignette=N:Create('Frame',{Name='WindowVignette',Size=UDim2.
-fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true,ZIndex=1,Parent=N.main})N:Create(
-'UICorner',{Parent=N.vignette},{CornerRadius='CornerRoundness'})N.vignetteEdges={}local O={{name='VignetteLeft',position
-=UDim2.fromScale(0,0),size=UDim2.new(0.32,0,1,0),rotation=0},{name='VignetteRight',position=UDim2.fromScale(0.68,0),size
-=UDim2.new(0.32,0,1,0),rotation=180},{name='VignetteTop',position=UDim2.fromScale(0,0),size=UDim2.new(1,0,0.24,0),
-rotation=90},{name='VignetteBottom',position=UDim2.fromScale(0,0.76),size=UDim2.new(1,0,0.24,0),rotation=270}}for P,Q in
-O do local R=N:Create('Frame',{Name=Q.name,Position=Q.position,Size=Q.size,BackgroundTransparency=1,BorderSizePixel=0,
-ZIndex=1,Parent=N.vignette},{BackgroundColor3='VignetteColor'})N:Create('UIGradient',{Rotation=Q.rotation,Parent=R},{
-Transparency={'VignetteOpacity',B}})table.insert(N.vignetteEdges,R)end N.bottomFade=N:Create('Frame',{BackgroundColor3=
-Color3.fromRGB(255,255,255),BorderSizePixel=0,AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1),Size=N.layout.
-fadeSize,ZIndex=ai.zIndex.bottomFade,BackgroundTransparency=1,Parent=N.main})N.bottomFadeCorner=N:_roundCorners(N.
-bottomFade,N.layout.fadeCorners)N.bottomFadeGradient=N:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,0.2),
-Transparency=N.layout.fadeTransparency,Parent=N.bottomFade},{Color={'WindowColor',function(P)return ColorSequence.new(ag
-.toColorSequence(P).Keypoints[1].Value)end}})N.topbar=N:Create('Frame',{BackgroundTransparency=1,Size=UDim2.new(1,0,0,N.
-layout.topbarHeight),Active=true,Parent=N.main})N.topContainer=N:Create('Frame',{Size=UDim2.new(0,300,0,24),Position=
-UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.Y,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,Parent=
-N.topbar})N.topContainerLayout=N:Create('UIListLayout',{Padding=UDim.new(0,8),FillDirection=Enum.FillDirection.
-Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=
-Enum.SortOrder.LayoutOrder,Parent=N.topContainer})N.titleContainer=N:Create('Frame',{Size=UDim2.fromOffset(50,24),
-Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.XY,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency
-=1,LayoutOrder=1,Parent=N.topContainer})N.titleContainerLayout=N:Create('UIListLayout',{Padding=UDim.new(0,3),
-FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=N.titleContainer})if N.name then N.title=N:Create('TextLabel',{Text=aj.t(N.name),FontFace=f.
-brandFont(Enum.FontWeight.Medium),Size=UDim2.fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency
-=1,TextSize=20,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=N.titleContainer},{
-FontFace='Font',TextColor3='TitlingColor'})end if N.icon then N.topbarIcon=N:Create('ImageLabel',{Image=N.icon,
-BackgroundTransparency=1,Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent=N.topContainer},{ImageColor3=
-'TitlingColor'})end if N.subheading then N.subtitle=N:Create('TextLabel',{Text=aj.t(N.subheading),Size=UDim2.fromOffset(
-50,12),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,
-TextWrapped=true,TextTransparency=1,Parent=N.titleContainer},{TextColor3='TitlingColor',FontFace='Font'})end N.
-tagContainer=N:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,25,0.5,0),Size=UDim2.fromOffset(50,24
-),AutomaticSize=Enum.AutomaticSize.XY,BackgroundTransparency=1,LayoutOrder=2,Visible=false,Parent=N.topContainer})N.
-tagContainerLayout=N:Create('UIListLayout',{Padding=UDim.new(0,5),FillDirection=Enum.FillDirection.Horizontal,
-VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=N.tagContainer})N.
-windowShadow=N:CreateGlow(N.main,'ShadowColor',20,1)N.elements=N:Create('Frame',{Size=UDim2.new(1,0,1,-N.layout.
-chromeHeight),Position=UDim2.fromScale(1,1),AnchorPoint=Vector2.new(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),
-BorderSizePixel=0,BackgroundTransparency=1,ClipsDescendants=true,Parent=N.main})N.elementsLayout=N:Create('UIPageLayout'
-,{Padding=UDim.new(0,0),FillDirection=N.layout.pageDirection,VerticalAlignment=Enum.VerticalAlignment.Center,
-HorizontalAlignment=Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,ScrollWheelInputEnabled=false,
-GamepadInputEnabled=false,TouchInputEnabled=false,EasingStyle=Enum.EasingStyle.Exponential,TweenTime=0.4,Parent=N.
-elements})if N.layout.mode=='sidebar'then e.build(N,N.layout)e.applyWidth(N,b.railWidthFor(N.layout,N.size.X.Offset))
-else N.tabList=N:Create('ScrollingFrame',{Name='Tabs',Active=true,Size=UDim2.new(1,0,0,N.layout.tabStripHeight),Position
-=UDim2.new(0.5,0,0,N.layout.tabStripTop),AnchorPoint=Vector2.new(0.5,0),BackgroundTransparency=1,AutomaticCanvasSize=
-Enum.AutomaticSize.X,CanvasSize=UDim2.new(0,0,0,0),ScrollBarThickness=0,ScrollBarImageTransparency=1,ScrollingDirection=
-Enum.ScrollingDirection.X,Parent=N.main})N.tabListLayout=N:Create('UIListLayout',{Padding=UDim.new(0,7),FillDirection=
-Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
-HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Parent=N.tabList})N:Create('UIPadding',{PaddingLeft=UDim.
-new(0,22),PaddingRight=UDim.new(0,10),Parent=N.tabList})end N.actionContainer=N:Create('Frame',{AnchorPoint=Vector2.new(
-1,0.5),AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.fromOffset(0,24),Position=UDim2.new(1,-20,0.5,0),
+main},{Color={'WindowColor',ag.toColorSequence}})N.closeVignette=N:Create('Frame',{Name='CloseVignette',AnchorPoint=
+Vector2.new(1,0),Position=UDim2.new(1,-12,0,10),Size=UDim2.fromOffset(270,128),BackgroundTransparency=1,BorderSizePixel=
+0,ZIndex=1,Parent=N.main},{BackgroundColor3='VignetteColor'})N:Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=N.
+closeVignette})N:Create('UIGradient',{Rotation=0,Parent=N.closeVignette},{Transparency={'VignetteOpacity',B}})N.
+bottomFade=N:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,AnchorPoint=Vector2.new(1,1)
+,Position=UDim2.fromScale(1,1),Size=N.layout.fadeSize,ZIndex=ai.zIndex.bottomFade,BackgroundTransparency=1,Parent=N.main
+})N.bottomFadeCorner=N:_roundCorners(N.bottomFade,N.layout.fadeCorners)N.bottomFadeGradient=N:Create('UIGradient',{
+Rotation=270,Offset=Vector2.new(0,0.2),Transparency=N.layout.fadeTransparency,Parent=N.bottomFade},{Color={'WindowColor'
+,function(O)return ColorSequence.new(ag.toColorSequence(O).Keypoints[1].Value)end}})N.topbar=N:Create('Frame',{
+BackgroundTransparency=1,Size=UDim2.new(1,0,0,N.layout.topbarHeight),Active=true,Parent=N.main})N.topContainer=N:Create(
+'Frame',{Size=UDim2.new(0,300,0,24),Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.Y,AnchorPoint=
+Vector2.new(0,0.5),BackgroundTransparency=1,Parent=N.topbar})N.topContainerLayout=N:Create('UIListLayout',{Padding=UDim.
+new(0,8),FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment
+=Enum.HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Parent=N.topContainer})N.titleContainer=N:Create(
+'Frame',{Size=UDim2.fromOffset(50,24),Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.XY,AnchorPoint=
+Vector2.new(0,0.5),BackgroundTransparency=1,LayoutOrder=1,Parent=N.topContainer})N.titleContainerLayout=N:Create(
+'UIListLayout',{Padding=UDim.new(0,3),FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment
+.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=N.titleContainer})if N.name then N.title=N:Create('TextLabel',{Text=
+aj.t(N.name),FontFace=f.brandFont(Enum.FontWeight.Medium),Size=UDim2.fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.
+X,BackgroundTransparency=1,TextSize=20,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,
+Parent=N.titleContainer},{FontFace='Font',TextColor3='TitlingColor'})end if N.icon then N.topbarIcon=N:Create(
+'ImageLabel',{Image=N.icon,BackgroundTransparency=1,Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent=N.
+topContainer},{ImageColor3='TitlingColor'})end if N.subheading then N.subtitle=N:Create('TextLabel',{Text=aj.t(N.
+subheading),Size=UDim2.fromOffset(50,12),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=12,
+TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=N.titleContainer},{TextColor3=
+'TitlingColor',FontFace='Font'})end N.tagContainer=N:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0
+,25,0.5,0),Size=UDim2.fromOffset(50,24),AutomaticSize=Enum.AutomaticSize.XY,BackgroundTransparency=1,LayoutOrder=2,
+Visible=false,Parent=N.topContainer})N.tagContainerLayout=N:Create('UIListLayout',{Padding=UDim.new(0,5),FillDirection=
+Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,
+Parent=N.tagContainer})N.windowShadow=N:CreateGlow(N.main,'ShadowColor',20,1)N.elements=N:Create('Frame',{Size=UDim2.
+new(1,0,1,-N.layout.chromeHeight),Position=UDim2.fromScale(1,1),AnchorPoint=Vector2.new(1,1),BackgroundColor3=Color3.
+fromRGB(255,255,255),BorderSizePixel=0,BackgroundTransparency=1,ClipsDescendants=true,Parent=N.main})N.elementsLayout=N:
+Create('UIPageLayout',{Padding=UDim.new(0,0),FillDirection=N.layout.pageDirection,VerticalAlignment=Enum.
+VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,
+ScrollWheelInputEnabled=false,GamepadInputEnabled=false,TouchInputEnabled=false,EasingStyle=Enum.EasingStyle.Exponential
+,TweenTime=0.4,Parent=N.elements})if N.layout.mode=='sidebar'then e.build(N,N.layout)e.applyWidth(N,b.railWidthFor(N.
+layout,N.size.X.Offset))else N.tabList=N:Create('ScrollingFrame',{Name='Tabs',Active=true,Size=UDim2.new(1,0,0,N.layout.
+tabStripHeight),Position=UDim2.new(0.5,0,0,N.layout.tabStripTop),AnchorPoint=Vector2.new(0.5,0),BackgroundTransparency=1
+,AutomaticCanvasSize=Enum.AutomaticSize.X,CanvasSize=UDim2.new(0,0,0,0),ScrollBarThickness=0,ScrollBarImageTransparency=
+1,ScrollingDirection=Enum.ScrollingDirection.X,Parent=N.main})N.tabListLayout=N:Create('UIListLayout',{Padding=UDim.new(
+0,7),FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=
+Enum.HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Parent=N.tabList})N:Create('UIPadding',{PaddingLeft=
+UDim.new(0,22),PaddingRight=UDim.new(0,10),Parent=N.tabList})end N.actionContainer=N:Create('Frame',{AnchorPoint=Vector2
+.new(1,0.5),AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.fromOffset(0,24),Position=UDim2.new(1,-20,0.5,0),
 BackgroundTransparency=1,Parent=N.topbar})N.actionsListLayout=N:Create('UIListLayout',{Padding=UDim.new(0,5),
 FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
 HorizontalAlignment.Right,SortOrder=Enum.SortOrder.LayoutOrder,Parent=N.actionContainer})N.rfSettings=N:CreateTab{name=
@@ -2058,8 +2054,8 @@ HorizontalAlignment.Right,SortOrder=Enum.SortOrder.LayoutOrder,Parent=N.actionCo
 end})d.build(N)N:_applyRailWidth()if N.layout.mode=='sidebar'and not N.sidebarActions then N.minimiseAction.action.
 Visible=false N.settingsAction.action.Visible=false N.searchAction.action.Visible=false end N.unloaded=false N.minimised
 =false N.hidden=true N.animating=false N._revealing=false N.hasShownOnce=false N._collapsedShown=false N:LoadSettings()
-if N.layout.mode=='sidebar'then local P=J.showProfile if P==nil then P=J.ShowProfile end if type(P)=='boolean'then N.
-settings.showProfile=P end if N.hideHintKey then N.hideHintKey.Text=N.settings.toggleKeybind.Name end e.reflowProfile(N)
+if N.layout.mode=='sidebar'then local O=J.showProfile if O==nil then O=J.ShowProfile end if type(O)=='boolean'then N.
+settings.showProfile=O end if N.hideHintKey then N.hideHintKey.Text=N.settings.toggleKeybind.Name end e.reflowProfile(N)
 e.setSubtitle(N,N.profileText)end al.setContainer(N.screenGui)al.setEnabled(N.settings.haptics)N:_siaStart(J)c.
 buildCollapsedFace(N)N:_bindKeybind()N:_bindMouseOverride()N:_bindTopbarDrag()N:_watchViewport()N:_buildSettingsUI()N:
 _syncLiveAnimation()return N end function h._syncLiveAnimation(J)if not J.theme.LiveAnimation then J._liveAnimating=
@@ -2251,8 +2247,8 @@ elementLock,Visible=false,BackgroundTransparency=1,Parent=L.main},{BackgroundCol
 'UICorner',{Parent=L.lockScrim},{CornerRadius='ElementCornerRadius'})end function h._setContentVisible(K,L)K.elements.
 Visible=L K.tabList.Visible=L if K.sidebar then K.sidebar.Visible=L end end function h._fadeSurfaces(K,L,M)local N={[K.
 windowShadow]={Transparency=if L then 0.6 else 1},[K.windowStroke]={Transparency=if L then(K.theme.
-WindowStrokeTransparency or 0.95)else 1},[K.bottomFade]={BackgroundTransparency=if L then 0 else 1}}for O,P in ipairs(K.
-vignetteEdges or{})do N[P]={BackgroundTransparency=if L then 0 else 1}end if K.elementsStroke then N[K.elements]={
+WindowStrokeTransparency or 0.95)else 1},[K.bottomFade]={BackgroundTransparency=if L then 0 else 1}}if K.closeVignette
+then N[K.closeVignette]={BackgroundTransparency=if L then 0 else 1}end if K.elementsStroke then N[K.elements]={
 BackgroundTransparency=if L then K.layout.cardTransparency else 1}N[K.elementsStroke]={Transparency=if L then 0 else 1}
 end if K.sidebarPanel and K.sidebarPanelStroke then N[K.sidebarPanel]={BackgroundTransparency=if L then 0.08 else 1}N[K.
 sidebarPanelStroke]={Transparency=if L then 0.78 else 1}end for O,P in N do if M then f.tweenService:Create(O,M,P):Play(
@@ -2413,11 +2409,11 @@ ColorSequence.new(Color3.fromRGB(64,132,248),Color3.fromRGB(42,104,224)),AccentC
 AccentStroke=Color3.fromRGB(96,164,255),ToggleKnobOff=Color3.fromRGB(196,206,232),StatBackground=Color3.fromRGB(20,26,48
 ),DropdownHighlight=Color3.fromRGB(48,120,240),NeutralButton=Color3.fromRGB(40,48,78),NeutralButtonHover=Color3.fromRGB(
 54,64,100),NeutralButtonStroke=Color3.fromRGB(120,138,195)}end)()end,[35]=function()local aa,ab,ac=a(35)local ad return(
-function(...)local ae=ac(ab.Parent.Parent.utility.variables)return{CornerRoundness=UDim.new(0,20),WindowColor=
+function(...)local ae=ac(ab.Parent.Parent.utility.variables)return{CornerRoundness=UDim.new(0,26),WindowColor=
 ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(25,28,31)),ColorSequenceKeypoint.new(1,Color3.fromRGB(43,46
 ,49))},ShadowColor=Color3.fromRGB(5,7,9),WindowStrokeTransparency=0.84,VignetteColor=Color3.fromRGB(4,5,7),
-VignetteOpacity=0.42,SidebarBackground=Color3.fromRGB(22,25,28),SidebarGradient=ColorSequence.new{ColorSequenceKeypoint.
-new(0,Color3.fromRGB(31,34,37)),ColorSequenceKeypoint.new(1,Color3.fromRGB(20,22,25))},SidebarStroke=Color3.fromRGB(64,
+VignetteOpacity=0.34,SidebarBackground=Color3.fromRGB(25,28,31),SidebarGradient=ColorSequence.new{ColorSequenceKeypoint.
+new(0,Color3.fromRGB(33,36,39)),ColorSequenceKeypoint.new(1,Color3.fromRGB(22,25,28))},SidebarStroke=Color3.fromRGB(64,
 68,73),ElementStroke=Color3.fromRGB(37,40,44),ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.
 fromRGB(19,21,24)),ColorSequenceKeypoint.new(1,Color3.fromRGB(23,25,28))},ElementStrokeGradient=ColorSequence.new{
 ColorSequenceKeypoint.new(0,Color3.fromRGB(42,45,49)),ColorSequenceKeypoint.new(1,Color3.fromRGB(53,57,61))},TabColor=
@@ -3169,31 +3165,31 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
-{40,1,{'utility'},{{56,2,{'lockable'}},{48,2,{'flagNames'}},{63,2,{'path'}},{73,2,{'variables'}},{57,2,{'log'}},{66,2,{
-'persistencePaths'}},{61,2,{'ordering'}},{53,2,{'imageCache'}},{51,2,{'heartbeat'}},{50,2,{'functions'}},{58,2,{
-'moveable'}},{68,2,{'persistenceWrite'}},{41,2,{'HapticEngine'}},{71,2,{'sia'}},{44,2,{'constants'}},{46,2,{'filesystem'
-}},{47,2,{'filesystemManager'}},{59,2,{'network'}},{74,2,{'windowSizing'}},{72,2,{'textMetrics'}},{43,2,{'colors'}},{70,
-2,{'services'}},{49,2,{'fontManager'}},{65,2,{'persistenceConfig'}},{60,2,{'odometer'}},{69,2,{'runtime'}},{67,2,{
-'persistenceSettings'}},{55,2,{'locale'}},{42,2,{'assetResolver'}},{64,2,{'persistence'}},{45,2,{'enums'}},{54,2,{
-'layouts'}},{52,2,{'image'}},{62,2,{'pageHeading'}}}},{32,1,{'themes'},{{36,2,{'ember'}},{34,2,{'cobalt'}},{38,2,{'rose'
-}},{35,2,{'default'}},{37,2,{'frost'}},{33,2,{'amethyst'}}}},{3,1,{'components'},{{13,2,{'group'}},{23,2,{'stat'}},{19,2
-,{'search'}},{6,2,{'chrome'}},{21,2,{'sidebar'}},{11,2,{'drag'}},{20,2,{'section'}},{14,2,{'input'}},{16,2,{
-'notification'}},{30,2,{'toggle'}},{31,2,{'window'}},{24,2,{'tab'}},{29,2,{'toast'}},{28,2,{'text'}},{5,2,{'button'}},{
-22,2,{'slider'}},{12,2,{'dropdown'}},{26,2,{'tabSelector'}},{10,2,{'divider'}},{18,2,{'progress'}},{9,2,{'descriptor'}},
-{17,2,{'popup'}},{7,2,{'colorpicker'}},{8,2,{'console'}},{27,2,{'tag'}},{4,2,{'action'}},{15,2,{'keybind'}},{25,2,{
-'tabSection'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,
-script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)
-return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then
-af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]=
-'ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function
-(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A
-={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D
-in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]
-for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end
-end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent
-end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,
-F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{32,1,{'themes'},
+{{38,2,{'rose'}},{34,2,{'cobalt'}},{33,2,{'amethyst'}},{36,2,{'ember'}},{35,2,{'default'}},{37,2,{'frost'}}}},{2,2,{
+'apollo'}},{3,1,{'components'},{{20,2,{'section'}},{15,2,{'keybind'}},{10,2,{'divider'}},{26,2,{'tabSelector'}},{4,2,{
+'action'}},{6,2,{'chrome'}},{29,2,{'toast'}},{24,2,{'tab'}},{8,2,{'console'}},{30,2,{'toggle'}},{12,2,{'dropdown'}},{21,
+2,{'sidebar'}},{16,2,{'notification'}},{28,2,{'text'}},{27,2,{'tag'}},{25,2,{'tabSection'}},{31,2,{'window'}},{13,2,{
+'group'}},{17,2,{'popup'}},{23,2,{'stat'}},{11,2,{'drag'}},{22,2,{'slider'}},{19,2,{'search'}},{5,2,{'button'}},{9,2,{
+'descriptor'}},{14,2,{'input'}},{18,2,{'progress'}},{7,2,{'colorpicker'}}}},{40,1,{'utility'},{{64,2,{'persistence'}},{
+43,2,{'colors'}},{62,2,{'pageHeading'}},{52,2,{'image'}},{74,2,{'windowSizing'}},{53,2,{'imageCache'}},{61,2,{'ordering'
+}},{68,2,{'persistenceWrite'}},{50,2,{'functions'}},{67,2,{'persistenceSettings'}},{55,2,{'locale'}},{56,2,{'lockable'}}
+,{44,2,{'constants'}},{60,2,{'odometer'}},{66,2,{'persistencePaths'}},{63,2,{'path'}},{59,2,{'network'}},{73,2,{
+'variables'}},{54,2,{'layouts'}},{72,2,{'textMetrics'}},{71,2,{'sia'}},{70,2,{'services'}},{58,2,{'moveable'}},{47,2,{
+'filesystemManager'}},{57,2,{'log'}},{69,2,{'runtime'}},{65,2,{'persistenceConfig'}},{42,2,{'assetResolver'}},{48,2,{
+'flagNames'}},{41,2,{'HapticEngine'}},{49,2,{'fontManager'}},{46,2,{'filesystem'}},{45,2,{'enums'}},{51,2,{'heartbeat'}}
+}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require
+,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,
+ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=
+af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[
+4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.Parent
+while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)
+end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(
+A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A
+then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{
+'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{
+'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in
+ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
 "Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[
 1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and N)
 then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B(C,D,E
