@@ -56,70 +56,71 @@ X.Offset,0,0)s.AutomaticSize=Enum.AutomaticSize.None s.Visible=false end end loc
 window,r._apolloSubtabBar local z=x:Create('TextButton',{Name='SubTab_'..tostring(s),Text='',Size=UDim2.fromOffset(0,38)
 ,AutomaticSize=Enum.AutomaticSize.X,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
 BorderSizePixel=0,AutoButtonColor=false,LayoutOrder=#r._apolloSubtabs+1,ZIndex=4,Parent=y})x:Create('UICorner',{
-CornerRadius=UDim.new(0,9),Parent=z})local A=x:Create('UIStroke',{Thickness=1,Transparency=1,Parent=z})x:Create(
-'UIGradient',{Rotation=90,Parent=z},{Color={'TabBackground',i.toColorSequence}})x:Create('UIGradient',{Rotation=90,
-Parent=A},{Color={'TabStroke',i.toColorSequence}})local B=x:Create('Frame',{Name='ActiveAccent',AnchorPoint=Vector2.new(
-0,0.5),Position=UDim2.new(0,7,0.5,0),Size=UDim2.fromOffset(3,20),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=7,
-Parent=z},{BackgroundColor3='AccentColor'})x:Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=B})local C,D=x:Create(
-'UIShadow',{BlurRadius=UDim.new(0,20),Color=Color3.fromRGB(255,255,255),Offset=UDim2.new(0,0,0,-15),Spread=UDim2.new(0,
-10,0,-30),ZIndex=-1,Transparency=1,Parent=z}),x:Create('Frame',{Name='Content',Size=UDim2.new(0,0,1,0),AutomaticSize=
-Enum.AutomaticSize.X,BackgroundTransparency=1,ZIndex=5,Parent=z})x:Create('UIListLayout',{FillDirection=Enum.
-FillDirection.Horizontal,Padding=UDim.new(0,7),VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=D})x:Create('UIPadding',{PaddingLeft=UDim.new(0,17),PaddingRight=UDim.new(0,14),Parent=z})local E,F=
-false if t then local G=g.lucideText(t)if G then E=true F=x:Create('TextLabel',{Name='Icon',Text=G.Text,FontFace=G.
-FontFace,TextSize=15,Size=UDim2.fromOffset(15,15),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=1,ZIndex=6,
-Parent=D},{TextColor3='TabColor'})else F=x:Create('ImageLabel',{Name='Icon',Image=t,Size=UDim2.fromOffset(15,15),
-BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=1,ZIndex=6,Parent=D},{ImageColor3='TabColor'})end end local G=x:
-Create('TextLabel',{Name='Title',Text=tostring(s),Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.AutomaticSize.X,
-BackgroundTransparency=1,BorderSizePixel=0,TextSize=14,TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.
-TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,LayoutOrder=2,ZIndex=6,Parent=D},{TextColor3='TabColor',
-FontFace='Font'})local H={name=tostring(s),description=u,icon=t,group=v,isOverview=w==true,button=z,stroke=A,accent=B,
-shadow=C,iconControl=F,iconIsText=E,title=G}table.insert(r._apolloSubtabs,H)local function I()local J=r.
-_apolloSelectedSubtab==H local K=H.hovered==true and not J z.BackgroundTransparency=if J then 0.4 elseif K then 0.7 else
-1 A.Transparency=if J then 0.18 elseif K then 0.8 else 1 B.BackgroundTransparency=if J then 0 elseif K then 0.7 else 1 G
-.TextTransparency=if J then 0 elseif K then 0.3 else 0.5 C.Transparency=if J then 0.8 else 1 if F then local L=if J then
-x.theme.AccentColor else x.theme.TabColor if E then F.TextColor3=L else F.ImageColor3=L end end end H.applyVisual=I x:
-ConnectFor(r,z.Activated,function()r._apolloSelectSubtab(H)end)x:ConnectFor(r,z.MouseEnter,function()H.hovered=true I()
-end)x:ConnectFor(r,z.MouseLeave,function()H.hovered=false I()end)I()return H end local function r(s)if s.
-_apolloSubtabBar then return end local t,u=s.window,{}for v,w in ipairs(s.elements or{})do if not w._apolloSubTab and w.
-main then table.insert(u,{element=w,visible=w.main.Visible})end end s._apolloRootSubtabElements=u s._apolloSubtabs={}s.
-_apolloSubtabBar=t:Create('ScrollingFrame',{Name='ApolloSubTabBar',Size=UDim2.new(1,-20,0,38),CanvasSize=UDim2.new(0,0,0
-,0),AutomaticCanvasSize=Enum.AutomaticSize.X,ScrollingDirection=Enum.ScrollingDirection.X,ScrollBarThickness=0,
-ElasticBehavior=Enum.ElasticBehavior.Never,BackgroundTransparency=1,BorderSizePixel=0,Active=true,LayoutOrder=0,Parent=s
-.tabPage})t:Create('UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,7),VerticalAlignment=
-Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=s._apolloSubtabBar})s._apolloSelectSubtab=
-function(v)s._apolloSelectedSubtab=v for w,x in ipairs(s._apolloRootSubtabElements)do p(x.element,v.isOverview and x.
-visible)end for w,x in ipairs(s._apolloSubtabs)do local y=x==v if x.group then p(x.group,y)end x.applyVisual()end end if
-#u>0 then local v=q(s,'Overview',nil,"Show the tab's existing controls",nil,true)s._apolloSelectSubtab(v)end end local 
-function s(t)if t._apolloV2Decorated then return t end t._apolloV2Decorated=true function t.AddGroupbox(u,v)local w=
-type(v)=='table'and j(v,'name','Name','Text')or v u:CreateSection{name=tostring(w or'Options')}return u end local 
-function u(v,w)local x,y=type(w)=='table'and j(w,'name','Name','Text')or w,v._apolloGroupboxRow if not y then y=v:
-CreateGroup{direction='row'}v._apolloGroupboxRow=y end local z=s(y:CreateGroup{direction='column'})z:CreateSection{name=
-tostring(x or'Options')}return z end function t.AddLeftGroupbox(v,w)return u(v,w)end function t.AddRightGroupbox(v,w)
-return u(v,w)end function t.AddLabel(v,w,x)local y=type(w)=='table'and table.clone(w)or table.clone(x or{})if type(w)~=
-'table'then y.text=tostring(w or'')end y.text=y.text or y.Text or''y.name=y.name or y.Name return n(v,'Text',y)end t.
-AddText=t.AddLabel function t.AddDivider(v,w)if type(w)=='string'then w={text=w}end w=w or{}return n(v,'Divider',{text=
-j(w,'text','Text'),spacing=w.Spacing,line=w.Line})end function t.AddButton(v,w,x)return o(v,'Button',w,x,function(y)
-return{callback=j(y,'callback','Callback','Func')}end)end function t.AddToggle(v,w,x)return o(v,'Toggle',w,x,function(y)
-return{value=j(y,'value','Value','Default')==true,callback=j(y,'callback','Callback','Func')}end)end t.AddCheckbox=t.
-AddToggle function t.AddSlider(v,w,x)return o(v,'Slider',w,x,function(y)return{range={j(y,'Min','min')or 0,j(y,'Max',
-'max')or 100},increment=j(y,'increment','Increment','Step')or 1,value=j(y,'value','Value','Default')or j(y,'Min','min')
-or 0,suffix=j(y,'suffix','Suffix'),callback=j(y,'callback','Callback','Func')}end)end local function v(w,x,y,z,A)local B
-=o(w,x,y,z,function(B)local C=j(B,'value','Value','Default')return{options=j(B,'options','Options','Values')or{},value=C
-,multiSelect=A or j(B,'multiSelect','MultiSelect','Multi')==true,placeholder=j(B,'placeholder','Placeholder','Text'),
-callback=j(B,'callback','Callback','Func')}end)return B end function t.AddDropdown(w,x,y)return v(w,'Dropdown',x,y,false
-)end function t.AddSearchDropdown(w,x,y)return v(w,'Dropdown',x,y,false)end function t.AddMultiDropdown(w,x,y)return v(w
-,'Dropdown',x,y,true)end function t.AddDisabledDropdown(w,x,y)local z=v(w,'Dropdown',x,y,false)if z and z.Lock then z:
-Lock'Disabled'end return z end function t.AddInput(w,x,y)return o(w,'Input',x,y,function(z)return{value=tostring(j(z,
-'value','Value','Default')or''),placeholder=j(z,'placeholder','Placeholder'),numeric=j(z,'numeric','Numeric'),
-clearOnFocus=j(z,'clearOnFocus','ClearOnFocus'),callback=j(z,'callback','Callback','Func')}end)end function t.
-AddKeyPicker(w,x,y)return o(w,'Keybind',x,y,function(z)return{value=j(z,'value','Value','Default'),hold=j(z,'hold',
-'Hold'),callback=j(z,'callback','Callback','OnKey')}end)end function t.AddColorPicker(w,x,y)return o(w,'ColorPicker',x,y
-,function(z)return{color=j(z,'color','Color','Default'),alpha=j(z,'alpha','Alpha','Transparency'),callback=j(z,
-'callback','Callback','Func')}end)end t.AddColorPickerAlpha=t.AddColorPicker function t.AddTabbox(w,x)local y,z=type(x)
-=='table'and j(x,'Side','side')or nil,w:CreateGroup{direction='row'}local A={Tabs={},Row=z,Side=y}function A.AddTab(B,C)
-local D=s(B.Row:CreateGroup{direction='column'})D:CreateSection{name=tostring(C or'Options')}table.insert(B.Tabs,D)
-return D end return A end function t.AddSubTab(w,x,y,z)if not w.window or not w.tabPage then error(
+CornerRadius=UDim.new(0,9),Parent=z})local A=x:Create('UIStroke',{Color=Color3.fromRGB(255,255,255),Thickness=1,
+Transparency=1,Parent=z})x:Create('UIGradient',{Rotation=90,Parent=z},{Color={'TabBackground',i.toColorSequence}})x:
+Create('UIGradient',{Rotation=90,Parent=A},{Color={'TabStroke',i.toColorSequence}})local B=x:Create('Frame',{Name=
+'ActiveUnderline',AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,-3),Size=UDim2.new(1,-22,0,3),
+BackgroundTransparency=1,BorderSizePixel=0,ZIndex=7,Parent=z},{BackgroundColor3='AccentColor'})x:Create('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=B})local C,D=x:Create('UIShadow',{BlurRadius=UDim.new(0,20),Color=Color3.fromRGB(255,
+255,255),Offset=UDim2.new(0,0,0,-15),Spread=UDim2.new(0,10,0,-30),ZIndex=-1,Transparency=1,Parent=z}),x:Create('Frame',{
+Name='Content',Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,ZIndex=5,Parent=z})x:
+Create('UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,7),VerticalAlignment=Enum.
+VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=D})x:Create('UIPadding',{PaddingLeft=UDim.new(0,17)
+,PaddingRight=UDim.new(0,14),Parent=z})local E,F=false if t then local G=g.lucideText(t)if G then E=true F=x:Create(
+'TextLabel',{Name='Icon',Text=G.Text,FontFace=G.FontFace,TextSize=15,Size=UDim2.fromOffset(15,15),BackgroundTransparency
+=1,BorderSizePixel=0,LayoutOrder=1,ZIndex=6,Parent=D},{TextColor3='TabColor'})else F=x:Create('ImageLabel',{Name='Icon',
+Image=t,Size=UDim2.fromOffset(15,15),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=1,ZIndex=6,Parent=D},{
+ImageColor3='TabColor'})end end local G=x:Create('TextLabel',{Name='Title',Text=tostring(s),Size=UDim2.new(0,0,1,0),
+AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,BorderSizePixel=0,TextSize=14,TextXAlignment=Enum.
+TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,LayoutOrder=2,
+ZIndex=6,Parent=D},{TextColor3='TabColor',FontFace='Font'})local H={name=tostring(s),description=u,icon=t,group=v,
+isOverview=w==true,button=z,stroke=A,accent=B,shadow=C,iconControl=F,iconIsText=E,title=G}table.insert(r._apolloSubtabs,
+H)local function I()local J=r._apolloSelectedSubtab==H local K=H.hovered==true and not J z.BackgroundTransparency=if J
+then 0.4 elseif K then 0.7 else 1 A.Transparency=if J then 0.1 elseif K then 0.8 else 1 B.BackgroundTransparency=if J
+then 0 elseif K then 0.7 else 1 G.TextTransparency=if J then 0 elseif K then 0.3 else 0.5 C.Transparency=if J then 0.8
+else 1 if F then local L=if J then x.theme.AccentColor else x.theme.TabColor if E then F.TextColor3=L else F.ImageColor3
+=L end end end H.applyVisual=I x:ConnectFor(r,z.Activated,function()r._apolloSelectSubtab(H)end)x:ConnectFor(r,z.
+MouseEnter,function()H.hovered=true I()end)x:ConnectFor(r,z.MouseLeave,function()H.hovered=false I()end)I()return H end
+local function r(s)if s._apolloSubtabBar then return end local t,u=s.window,{}for v,w in ipairs(s.elements or{})do if
+not w._apolloSubTab and w.main then table.insert(u,{element=w,visible=w.main.Visible})end end s.
+_apolloRootSubtabElements=u s._apolloSubtabs={}s._apolloSubtabBar=t:Create('ScrollingFrame',{Name='ApolloSubTabBar',Size
+=UDim2.new(1,-20,0,38),CanvasSize=UDim2.new(0,0,0,0),AutomaticCanvasSize=Enum.AutomaticSize.X,ScrollingDirection=Enum.
+ScrollingDirection.X,ScrollBarThickness=0,ElasticBehavior=Enum.ElasticBehavior.Never,BackgroundTransparency=1,
+BorderSizePixel=0,Active=true,LayoutOrder=0,Parent=s.tabPage})t:Create('UIListLayout',{FillDirection=Enum.FillDirection.
+Horizontal,Padding=UDim.new(0,7),VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,
+Parent=s._apolloSubtabBar})s._apolloSelectSubtab=function(v)s._apolloSelectedSubtab=v for w,x in ipairs(s.
+_apolloRootSubtabElements)do p(x.element,v.isOverview and x.visible)end for w,x in ipairs(s._apolloSubtabs)do local y=x
+==v if x.group then p(x.group,y)end x.applyVisual()end end if#u>0 then local v=q(s,'Overview',nil,
+"Show the tab's existing controls",nil,true)s._apolloSelectSubtab(v)end end local function s(t)if t._apolloV2Decorated
+then return t end t._apolloV2Decorated=true function t.AddGroupbox(u,v)local w=type(v)=='table'and j(v,'name','Name',
+'Text')or v u:CreateSection{name=tostring(w or'Options')}return u end local function u(v,w)local x,y=type(w)=='table'and
+j(w,'name','Name','Text')or w,v._apolloGroupboxRow if not y then y=v:CreateGroup{direction='row'}v._apolloGroupboxRow=y
+end local z=s(y:CreateGroup{direction='column'})z:CreateSection{name=tostring(x or'Options')}return z end function t.
+AddLeftGroupbox(v,w)return u(v,w)end function t.AddRightGroupbox(v,w)return u(v,w)end function t.AddLabel(v,w,x)local y=
+type(w)=='table'and table.clone(w)or table.clone(x or{})if type(w)~='table'then y.text=tostring(w or'')end y.text=y.text
+or y.Text or''y.name=y.name or y.Name return n(v,'Text',y)end t.AddText=t.AddLabel function t.AddDivider(v,w)if type(w)
+=='string'then w={text=w}end w=w or{}return n(v,'Divider',{text=j(w,'text','Text'),spacing=w.Spacing,line=w.Line})end
+function t.AddButton(v,w,x)return o(v,'Button',w,x,function(y)return{callback=j(y,'callback','Callback','Func')}end)end
+function t.AddToggle(v,w,x)return o(v,'Toggle',w,x,function(y)return{value=j(y,'value','Value','Default')==true,callback
+=j(y,'callback','Callback','Func')}end)end t.AddCheckbox=t.AddToggle function t.AddSlider(v,w,x)return o(v,'Slider',w,x,
+function(y)return{range={j(y,'Min','min')or 0,j(y,'Max','max')or 100},increment=j(y,'increment','Increment','Step')or 1,
+value=j(y,'value','Value','Default')or j(y,'Min','min')or 0,suffix=j(y,'suffix','Suffix'),callback=j(y,'callback',
+'Callback','Func')}end)end local function v(w,x,y,z,A)local B=o(w,x,y,z,function(B)local C=j(B,'value','Value','Default'
+)return{options=j(B,'options','Options','Values')or{},value=C,multiSelect=A or j(B,'multiSelect','MultiSelect','Multi')
+==true,placeholder=j(B,'placeholder','Placeholder','Text'),callback=j(B,'callback','Callback','Func')}end)return B end
+function t.AddDropdown(w,x,y)return v(w,'Dropdown',x,y,false)end function t.AddSearchDropdown(w,x,y)return v(w,
+'Dropdown',x,y,false)end function t.AddMultiDropdown(w,x,y)return v(w,'Dropdown',x,y,true)end function t.
+AddDisabledDropdown(w,x,y)local z=v(w,'Dropdown',x,y,false)if z and z.Lock then z:Lock'Disabled'end return z end
+function t.AddInput(w,x,y)return o(w,'Input',x,y,function(z)return{value=tostring(j(z,'value','Value','Default')or''),
+placeholder=j(z,'placeholder','Placeholder'),numeric=j(z,'numeric','Numeric'),clearOnFocus=j(z,'clearOnFocus',
+'ClearOnFocus'),callback=j(z,'callback','Callback','Func')}end)end function t.AddKeyPicker(w,x,y)return o(w,'Keybind',x,
+y,function(z)return{value=j(z,'value','Value','Default'),hold=j(z,'hold','Hold'),callback=j(z,'callback','Callback',
+'OnKey')}end)end function t.AddColorPicker(w,x,y)return o(w,'ColorPicker',x,y,function(z)return{color=j(z,'color',
+'Color','Default'),alpha=j(z,'alpha','Alpha','Transparency'),callback=j(z,'callback','Callback','Func')}end)end t.
+AddColorPickerAlpha=t.AddColorPicker function t.AddTabbox(w,x)local y,z=type(x)=='table'and j(x,'Side','side')or nil,w:
+CreateGroup{direction='row'}local A={Tabs={},Row=z,Side=y}function A.AddTab(B,C)local D=s(B.Row:CreateGroup{direction=
+'column'})D:CreateSection{name=tostring(C or'Options')}table.insert(B.Tabs,D)return D end return A end function t.
+AddSubTab(w,x,y,z)if not w.window or not w.tabPage then error(
 [[AddSubTab requires a tab or group created by an Apollo V2 window]],2)end r(w)local A=w:CreateGroup{direction='column'}
 A.name=tostring(x or'Subtab')A.icon=y A.description=z A._apolloWindow=w.window A._apolloSubTab=true A.main.Name=
 'SubTab_'..A.name p(A,false)s(A)local B=q(w,A.name,y,z,A,false)A.Select=function()w._apolloSelectSubtab(B)return A end
@@ -4185,47 +4186,46 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{3,1,{
-'components'},{{14,2,{'input'}},{16,2,{'notification'}},{19,2,{'search'}},{11,2,{'drag'}},{17,2,{'popup'}},{31,2,{
-'window'}},{24,2,{'tab'}},{30,2,{'toggle'}},{9,2,{'descriptor'}},{7,2,{'colorpicker'}},{10,2,{'divider'}},{29,2,{'toast'
-}},{21,2,{'sidebar'}},{12,2,{'dropdown'}},{15,2,{'keybind'}},{23,2,{'stat'}},{27,2,{'tag'}},{13,2,{'group'}},{22,2,{
-'slider'}},{6,2,{'chrome'}},{26,2,{'tabSelector'}},{25,2,{'tabSection'}},{18,2,{'progress'}},{28,2,{'text'}},{4,2,{
-'action'}},{5,2,{'button'}},{20,2,{'section'}},{8,2,{'console'}}}},{2,2,{'apollo'}},{32,1,{'themes'},{{33,2,{'amethyst'}
-},{35,2,{'default'}},{34,2,{'cobalt'}},{38,2,{'rose'}},{37,2,{'frost'}},{36,2,{'ember'}}}},{40,1,{'utility'},{{44,2,{
-'constants'}},{47,2,{'filesystemManager'}},{52,2,{'image'}},{72,2,{'sia'}},{60,2,{'network'}},{41,2,{'HapticEngine'}},{
-50,2,{'functions'}},{54,2,{'layouts'}},{59,2,{'moveable'}},{51,2,{'heartbeat'}},{63,2,{'pageHeading'}},{55,2,{'locale'}}
-,{70,2,{'runtime'}},{49,2,{'fontManager'}},{48,2,{'flagNames'}},{45,2,{'enums'}},{69,2,{'persistenceWrite'}},{42,2,{
-'assetResolver'}},{62,2,{'ordering'}},{65,2,{'persistence'}},{53,2,{'imageCache'}},{66,2,{'persistenceConfig'}},{57,2,{
-'log'}},{75,2,{'windowSizing'}},{74,2,{'variables'}},{61,2,{'odometer'}},{73,2,{'textMetrics'}},{68,2,{
-'persistenceSettings'}},{71,2,{'services'}},{58,2,{'lucide'}},{67,2,{'persistencePaths'}},{64,2,{'path'}},{56,2,{
-'lockable'}},{43,2,{'colors'}},{46,2,{'filesystem'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,
-error,next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.
-remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(
-c,'@lune/task')if p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...
-)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={
-GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},
-GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}
-for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string',
-'boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do
-return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.
-Name==A then return B end B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)
-end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=
-function(G,...)if not y[G]then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F
-do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'
-and L~=M and not(L=='nil'and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...
-)end end local function B(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..
-' is not a valid (virtual) member of '..C..' "'..D..'"',3)end local function I(J)ah(
-'Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.__metatable=false K.__index=
-function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'then return E elseif C==
-'StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai,F do if N.Name==M then
-return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'then D=N elseif M==
-'Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true end elseif C==
-'StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if E~=nil then y[
-E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H and j(H,1)or J
-local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end end return L
-end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[G]=E local H=
-G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[F]if H and G
-=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
+{32,1,{'themes'},{{33,2,{'amethyst'}},{36,2,{'ember'}},{37,2,{'frost'}},{35,2,{'default'}},{34,2,{'cobalt'}},{38,2,{
+'rose'}}}},{40,1,{'utility'},{{63,2,{'pageHeading'}},{59,2,{'moveable'}},{42,2,{'assetResolver'}},{41,2,{'HapticEngine'}
+},{54,2,{'layouts'}},{69,2,{'persistenceWrite'}},{52,2,{'image'}},{64,2,{'path'}},{60,2,{'network'}},{45,2,{'enums'}},{
+49,2,{'fontManager'}},{44,2,{'constants'}},{51,2,{'heartbeat'}},{57,2,{'log'}},{58,2,{'lucide'}},{66,2,{
+'persistenceConfig'}},{61,2,{'odometer'}},{65,2,{'persistence'}},{74,2,{'variables'}},{56,2,{'lockable'}},{53,2,{
+'imageCache'}},{75,2,{'windowSizing'}},{55,2,{'locale'}},{43,2,{'colors'}},{73,2,{'textMetrics'}},{72,2,{'sia'}},{62,2,{
+'ordering'}},{71,2,{'services'}},{50,2,{'functions'}},{67,2,{'persistencePaths'}},{68,2,{'persistenceSettings'}},{70,2,{
+'runtime'}},{46,2,{'filesystem'}},{48,2,{'flagNames'}},{47,2,{'filesystemManager'}}}},{3,1,{'components'},{{23,2,{'stat'
+}},{17,2,{'popup'}},{10,2,{'divider'}},{24,2,{'tab'}},{18,2,{'progress'}},{14,2,{'input'}},{29,2,{'toast'}},{25,2,{
+'tabSection'}},{9,2,{'descriptor'}},{30,2,{'toggle'}},{13,2,{'group'}},{28,2,{'text'}},{5,2,{'button'}},{27,2,{'tag'}},{
+31,2,{'window'}},{26,2,{'tabSelector'}},{19,2,{'search'}},{6,2,{'chrome'}},{11,2,{'drag'}},{16,2,{'notification'}},{22,2
+,{'slider'}},{21,2,{'sidebar'}},{12,2,{'dropdown'}},{8,2,{'console'}},{20,2,{'section'}},{15,2,{'keybind'}},{7,2,{
+'colorpicker'}},{4,2,{'action'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,
+unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze
+or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if
+p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder'
+,[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},
+function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z
+)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)
+for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)
+local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,
+true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end
+B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do
+local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]
+then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N
+=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'
+and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B
+(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"',3
+)end local function I(J)ah('Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.
+__metatable=false K.__index=function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'
+then return E elseif C=='StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai
+,F do if N.Name==M then return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'
+then D=N elseif M=='Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true
+end elseif C=='StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if
+E~=nil then y[E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H
+and j(H,1)or J local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end
+end return L end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[
+G]=E local H=G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[
+F]if H and G=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
 '[^:]+:(%d+): (.+)')if not M or not h then return L..':*: '..(N or K)end M=f(M)local O=u[F]local P=h[O]local Q=M-P+1 if
 Q<0 then Q='?'end return L..':'..Q..': '..N end if G=='LocalScript'or G=='Script'then local K,L=d(I)if not K then ah(J(L
 ),0)end else local K={d(I)}local L=j(K,1)if not L then local M=j(K,1)ah(J(M),0)end v[F]=K return ak(K)end end function a
