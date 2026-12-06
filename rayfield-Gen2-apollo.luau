@@ -2404,8 +2404,8 @@ AccentStroke=Color3.fromRGB(96,164,255),ToggleKnobOff=Color3.fromRGB(196,206,232
 ),DropdownHighlight=Color3.fromRGB(48,120,240),NeutralButton=Color3.fromRGB(40,48,78),NeutralButtonHover=Color3.fromRGB(
 54,64,100),NeutralButtonStroke=Color3.fromRGB(120,138,195)}end)()end,[35]=function()local aa,ab,ac=a(35)local ad return(
 function(...)local ae=ac(ab.Parent.Parent.utility.variables)return{CornerRoundness=UDim.new(0,26),WindowColor=
-ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(42,44,46)),ColorSequenceKeypoint.new(1,Color3.fromRGB(13,15
-,17))},ShadowColor=Color3.fromRGB(5,7,9),WindowStrokeTransparency=0.84,SidebarBackground=Color3.fromRGB(20,22,24),
+ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(36,38,40)),ColorSequenceKeypoint.new(1,Color3.fromRGB(25,27
+,29))},ShadowColor=Color3.fromRGB(5,7,9),WindowStrokeTransparency=0.84,SidebarBackground=Color3.fromRGB(20,22,24),
 SidebarGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(27,29,31)),ColorSequenceKeypoint.new(1,
 Color3.fromRGB(16,18,20))},SidebarStroke=Color3.fromRGB(64,68,73),ElementStroke=Color3.fromRGB(37,40,44),ElementGradient
 =ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(19,21,24)),ColorSequenceKeypoint.new(1,Color3.fromRGB(23,
@@ -4114,45 +4114,46 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
 d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
-{40,1,{'utility'},{{57,2,{'log'}},{49,2,{'fontManager'}},{52,2,{'image'}},{73,2,{'textMetrics'}},{66,2,{
-'persistenceConfig'}},{67,2,{'persistencePaths'}},{47,2,{'filesystemManager'}},{69,2,{'persistenceWrite'}},{71,2,{
-'services'}},{72,2,{'sia'}},{46,2,{'filesystem'}},{42,2,{'assetResolver'}},{43,2,{'colors'}},{75,2,{'windowSizing'}},{62
-,2,{'ordering'}},{64,2,{'path'}},{74,2,{'variables'}},{44,2,{'constants'}},{54,2,{'layouts'}},{51,2,{'heartbeat'}},{70,2
-,{'runtime'}},{55,2,{'locale'}},{41,2,{'HapticEngine'}},{65,2,{'persistence'}},{48,2,{'flagNames'}},{63,2,{'pageHeading'
-}},{61,2,{'odometer'}},{60,2,{'network'}},{59,2,{'moveable'}},{45,2,{'enums'}},{53,2,{'imageCache'}},{56,2,{'lockable'}}
-,{50,2,{'functions'}},{58,2,{'lucide'}},{68,2,{'persistenceSettings'}}}},{32,1,{'themes'},{{34,2,{'cobalt'}},{38,2,{
-'rose'}},{33,2,{'amethyst'}},{36,2,{'ember'}},{37,2,{'frost'}},{35,2,{'default'}}}},{3,1,{'components'},{{8,2,{'console'
-}},{18,2,{'progress'}},{13,2,{'group'}},{14,2,{'input'}},{30,2,{'toggle'}},{20,2,{'section'}},{10,2,{'divider'}},{31,2,{
-'window'}},{29,2,{'toast'}},{12,2,{'dropdown'}},{25,2,{'tabSection'}},{7,2,{'colorpicker'}},{5,2,{'button'}},{17,2,{
-'popup'}},{19,2,{'search'}},{28,2,{'text'}},{11,2,{'drag'}},{27,2,{'tag'}},{9,2,{'descriptor'}},{22,2,{'slider'}},{24,2,
-{'tab'}},{23,2,{'stat'}},{26,2,{'tabSelector'}},{21,2,{'sidebar'}},{6,2,{'chrome'}},{16,2,{'notification'}},{15,2,{
-'keybind'}},{4,2,{'action'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,
-coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
-function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p
-and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[
-2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},
-function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z
-)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)
-for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)
-local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,
-true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end
-B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do
-local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]
-then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N
-=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'
-and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B
-(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"',3
-)end local function I(J)ah('Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.
-__metatable=false K.__index=function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'
-then return E elseif C=='StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai
-,F do if N.Name==M then return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'
-then D=N elseif M=='Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true
-end elseif C=='StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if
-E~=nil then y[E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H
-and j(H,1)or J local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end
-end return L end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[
-G]=E local H=G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[
-F]if H and G=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
+{32,1,{'themes'},{{35,2,{'default'}},{37,2,{'frost'}},{38,2,{'rose'}},{36,2,{'ember'}},{34,2,{'cobalt'}},{33,2,{
+'amethyst'}}}},{3,1,{'components'},{{27,2,{'tag'}},{20,2,{'section'}},{15,2,{'keybind'}},{9,2,{'descriptor'}},{25,2,{
+'tabSection'}},{22,2,{'slider'}},{29,2,{'toast'}},{17,2,{'popup'}},{8,2,{'console'}},{30,2,{'toggle'}},{31,2,{'window'}}
+,{6,2,{'chrome'}},{12,2,{'dropdown'}},{10,2,{'divider'}},{7,2,{'colorpicker'}},{26,2,{'tabSelector'}},{14,2,{'input'}},{
+24,2,{'tab'}},{19,2,{'search'}},{23,2,{'stat'}},{21,2,{'sidebar'}},{18,2,{'progress'}},{5,2,{'button'}},{4,2,{'action'}}
+,{11,2,{'drag'}},{16,2,{'notification'}},{28,2,{'text'}},{13,2,{'group'}}}},{40,1,{'utility'},{{64,2,{'path'}},{71,2,{
+'services'}},{59,2,{'moveable'}},{48,2,{'flagNames'}},{55,2,{'locale'}},{61,2,{'odometer'}},{57,2,{'log'}},{56,2,{
+'lockable'}},{74,2,{'variables'}},{52,2,{'image'}},{46,2,{'filesystem'}},{72,2,{'sia'}},{49,2,{'fontManager'}},{43,2,{
+'colors'}},{51,2,{'heartbeat'}},{62,2,{'ordering'}},{47,2,{'filesystemManager'}},{70,2,{'runtime'}},{69,2,{
+'persistenceWrite'}},{50,2,{'functions'}},{58,2,{'lucide'}},{75,2,{'windowSizing'}},{73,2,{'textMetrics'}},{63,2,{
+'pageHeading'}},{54,2,{'layouts'}},{44,2,{'constants'}},{66,2,{'persistenceConfig'}},{41,2,{'HapticEngine'}},{68,2,{
+'persistenceSettings'}},{45,2,{'enums'}},{60,2,{'network'}},{53,2,{'imageCache'}},{65,2,{'persistence'}},{67,2,{
+'persistencePaths'}},{42,2,{'assetResolver'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,
+next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove
+,aj.freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,
+'@lune/task')if p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)
+end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={
+GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},
+GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}
+for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string',
+'boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do
+return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.
+Name==A then return B end B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)
+end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=
+function(G,...)if not y[G]then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F
+do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'
+and L~=M and not(L=='nil'and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...
+)end end local function B(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..
+' is not a valid (virtual) member of '..C..' "'..D..'"',3)end local function I(J)ah(
+'Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.__metatable=false K.__index=
+function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'then return E elseif C==
+'StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai,F do if N.Name==M then
+return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'then D=N elseif M==
+'Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true end elseif C==
+'StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if E~=nil then y[
+E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H and j(H,1)or J
+local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end end return L
+end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[G]=E local H=
+G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[F]if H and G
+=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
 '[^:]+:(%d+): (.+)')if not M or not h then return L..':*: '..(N or K)end M=f(M)local O=u[F]local P=h[O]local Q=M-P+1 if
 Q<0 then Q='?'end return L..':'..Q..': '..N end if G=='LocalScript'or G=='Script'then local K,L=d(I)if not K then ah(J(L
 ),0)end else local K={d(I)}local L=j(K,1)if not L then local M=j(K,1)ah(J(M),0)end v[F]=K return ak(K)end end function a
