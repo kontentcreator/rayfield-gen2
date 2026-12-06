@@ -1262,33 +1262,36 @@ _searching end end return aj end)()end,[20]=function()local aa,ab,ac=a(20)local 
 __index=ae ae.__type='Section'local af,ag=ac(ab.Parent.Parent.utility.moveable),ac(ab.Parent.Parent.utility.locale)
 function ae.new(ah,ai)ai=if typeof(ai)=='table'then ai else{}local aj=setmetatable({tab=assert(ah,
 'Missing argument #1 (Tab expected)'),window=ah.window,name=ai.name or ai.Name or'Section',icon=ai.icon or ai.Icon},ae)
-local ak,al=if#aj.tab.elements==0 then 0 else 13,aj.window.layout.elementSectionInset or 40 aj.main=aj.window:Create(
-'Frame',{Size=UDim2.new(1,-al,0,20+ak),BorderSizePixel=0,Name=aj.name,BackgroundTransparency=1,Parent=aj.tab.tabPage})if
-ak>0 then aj.window:Create('UIPadding',{PaddingTop=UDim.new(0,ak),Parent=aj.main})end aj.window:Create('UIListLayout',{
-FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment
-=Enum.VerticalAlignment.Top,Parent=aj.main})if aj.icon then aj.iconLabel=aj.window:Create('ImageLabel',{Image=aj.icon,
-Size=UDim2.fromOffset(16,16),BorderSizePixel=0,BackgroundTransparency=1,ImageTransparency=1,Parent=aj.main},{ImageColor3
-='ContentColor'})end aj.title=aj.window:Create('TextLabel',{Text=ag.t(aj.name),Size=UDim2.fromOffset(0,16),
-BorderSizePixel=0,BackgroundTransparency=1,TextSize=15,AutomaticSize=Enum.AutomaticSize.X,TextXAlignment=Enum.
-TextXAlignment.Left,TextWrapped=true,LayoutOrder=1,TextTransparency=1,Parent=aj.main},{TextColor3='ContentColor',
-FontFace='Font'})return aj end function ae._setShown(ah,ai,aj)local ak=ah.window ak:_reveal(ah.title,{TextTransparency=
-if ai then 0.6 else 1},aj)if ah.iconLabel then ak:_reveal(ah.iconLabel,{ImageTransparency=if ai then 0.65 else 1},aj)end
-end af(ae)return ae end)()end,[21]=function()local aa,ab,ac=a(21)local ad return(function(...)local ae=ab.Parent.Parent.
-utility local af,ag,ah,ai,aj,ak,al,am,b,c,d,e,f,g,h,i,j=ac(ae.variables),ac(ae.image),ac(ae.locale),ac(ae.constants),ac(
-ab.Parent.tabSelector),ac(ab.Parent.search),{},0,0.7,0.95,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.EasingDirection
-.Out),36,8,78,8,25,24 function al.filterTabs(k,l)l=string.lower(l or'')local m,n=0,{}for o,p in k.tabs do if p.
-neglectSelector or not p.topbarItem then continue end local q,r,s=string.lower(tostring(p.name or'')),string.lower(
-tostring(p._apolloSubTabParent or'')),string.lower(tostring(p._apolloDescription or''))local t=r~=''and string.find(r,l,
-1,true)~=nil local u=l==''or t or string.find(q,l,1,true)~=nil or string.find(s,l,1,true)~=nil p.topbarItem.Visible=u
-and not k.hidden and not k.minimised if u and r~=''then n[r]=true end if u then m+=1 end end for o,p in k.tabSections do
-if p.main then local q=string.lower(tostring(p._apolloParentTabName or p.name or''))local r=l==''or string.find(q,l,1,
-true)~=nil or n[q]p.main.Visible=r and not k.hidden and not k.minimised end end if k.tabSearchEmpty then k.
-tabSearchEmpty.Visible=l~=''and m==0 end end local function k(l)return l.layout.mode=='sidebar'and l.profile~=nil and l.
-settings.showProfile and af.localPlayer~=nil end local function l(m,n)local o=af.localPlayer if not o then return end m.
-profile=m:Create('Frame',{Name='Profile',AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,-h),Size=UDim2.new(1,
-0,0,n.footerHeight),BackgroundTransparency=1,Parent=m.sidebar})m.profileContainer=m:Create('Frame',{AnchorPoint=Vector2.
-new(0,0.5),Position=UDim2.new(0,n.rowInset,0.5,0),Size=UDim2.new(1,-n.rowInset,1,0),BackgroundTransparency=1,Parent=m.
-profile})m.profileLayout=m:Create('UIListLayout',{Padding=UDim.new(0,10),FillDirection=Enum.FillDirection.Horizontal,
+local ak,al=if#aj.tab.elements==0 then 0 else 13,aj.window.layout.elementSectionInset or 40 local am=aj.window.layout.
+mode=='sidebar'and ak==0 and string.lower(tostring(aj.name))==string.lower(tostring(aj.tab.name))if am then aj.main=aj.
+window:Create('Frame',{Size=UDim2.new(1,-al,0,0),BorderSizePixel=0,Name=aj.name,BackgroundTransparency=1,Visible=false,
+Parent=aj.tab.tabPage})return aj end aj.main=aj.window:Create('Frame',{Size=UDim2.new(1,-al,0,20+ak),BorderSizePixel=0,
+Name=aj.name,BackgroundTransparency=1,Parent=aj.tab.tabPage})if ak>0 then aj.window:Create('UIPadding',{PaddingTop=UDim.
+new(0,ak),Parent=aj.main})end aj.window:Create('UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.
+new(0,6),SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Top,Parent=aj.main})if aj.icon
+then aj.iconLabel=aj.window:Create('ImageLabel',{Image=aj.icon,Size=UDim2.fromOffset(16,16),BorderSizePixel=0,
+BackgroundTransparency=1,ImageTransparency=1,Parent=aj.main},{ImageColor3='ContentColor'})end aj.title=aj.window:Create(
+'TextLabel',{Text=ag.t(aj.name),Size=UDim2.fromOffset(0,16),BorderSizePixel=0,BackgroundTransparency=1,TextSize=15,
+AutomaticSize=Enum.AutomaticSize.X,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,LayoutOrder=1,
+TextTransparency=1,Parent=aj.main},{TextColor3='ContentColor',FontFace='Font'})return aj end function ae._setShown(ah,ai
+,aj)local ak=ah.window ak:_reveal(ah.title,{TextTransparency=if ai then 0.6 else 1},aj)if ah.iconLabel then ak:_reveal(
+ah.iconLabel,{ImageTransparency=if ai then 0.65 else 1},aj)end end af(ae)return ae end)()end,[21]=function()local aa,ab,
+ac=a(21)local ad return(function(...)local ae=ab.Parent.Parent.utility local af,ag,ah,ai,aj,ak,al,am,b,c,d,e,f,g,h,i,j=
+ac(ae.variables),ac(ae.image),ac(ae.locale),ac(ae.constants),ac(ab.Parent.tabSelector),ac(ab.Parent.search),{},0,0.7,
+0.95,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),36,8,78,8,25,24 function al.filterTabs(k,l)l=
+string.lower(l or'')local m,n=0,{}for o,p in k.tabs do if p.neglectSelector or not p.topbarItem then continue end local
+q,r,s=string.lower(tostring(p.name or'')),string.lower(tostring(p._apolloSubTabParent or'')),string.lower(tostring(p.
+_apolloDescription or''))local t=r~=''and string.find(r,l,1,true)~=nil local u=l==''or t or string.find(q,l,1,true)~=nil
+or string.find(s,l,1,true)~=nil p.topbarItem.Visible=u and not k.hidden and not k.minimised if u and r~=''then n[r]=true
+end if u then m+=1 end end for o,p in k.tabSections do if p.main then local q=string.lower(tostring(p.
+_apolloParentTabName or p.name or''))local r=l==''or string.find(q,l,1,true)~=nil or n[q]p.main.Visible=r and not k.
+hidden and not k.minimised end end if k.tabSearchEmpty then k.tabSearchEmpty.Visible=l~=''and m==0 end end local 
+function k(l)return l.layout.mode=='sidebar'and l.profile~=nil and l.settings.showProfile and af.localPlayer~=nil end
+local function l(m,n)local o=af.localPlayer if not o then return end m.profile=m:Create('Frame',{Name='Profile',
+AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,-h),Size=UDim2.new(1,0,0,n.footerHeight),
+BackgroundTransparency=1,Parent=m.sidebar})m.profileContainer=m:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=
+UDim2.new(0,n.rowInset,0.5,0),Size=UDim2.new(1,-n.rowInset,1,0),BackgroundTransparency=1,Parent=m.profile})m.
+profileLayout=m:Create('UIListLayout',{Padding=UDim.new(0,10),FillDirection=Enum.FillDirection.Horizontal,
 VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=Enum.
 SortOrder.LayoutOrder,Parent=m.profileContainer})m.profileAvatar=m:Create('ImageLabel',{Name='Avatar',Image=ag.avatar(o.
 UserId,function(p)if m.profileAvatar and not m.unloaded then ag.assign(m.profileAvatar,'Image',p)end end),Size=UDim2.
@@ -1360,56 +1363,57 @@ k(m)if m.profile then m.profile.Visible=o end if m.hideHint then m.hideHint.Visi
 footerHeight,if m._sidebarCollapsed then 0 else i m.tabList.Position=UDim2.new(0,0,0,p)m.tabList.Size=UDim2.new(1,-r,1,-
 p-q)end function al.applyWidth(m,n)local o=m.layout m.sidebar.Size=UDim2.new(0,n,1,0)if m.sidebarPanel then m.
 sidebarPanel.Size=UDim2.new(1,-(h+i),1,-h*2)end m.elements.Size=UDim2.new(1,-n,1,-o.chromeHeight)m.bottomFade.Size=UDim2
-.new(1,-n,o.fadeSize.Y.Scale,o.fadeSize.Y.Offset)ak.railWidth(m,n)local p=n<(o.railWidth::number)m._sidebarCollapsed=p
-local q=if p then 0 else i if m.tabList then m.tabList.Size=UDim2.new(1,-q,1,-g-e-f-o.footerHeight)end if m.topContainer
-then if p then m.topContainer.AnchorPoint=Vector2.new(0.5,0)m.topContainer.Position=UDim2.new(0.5,0,0,19)m.topContainer.
-Size=UDim2.fromOffset(30,34)m.topContainerLayout.HorizontalAlignment=Enum.HorizontalAlignment.Center if m.titleContainer
-then m.titleContainer.Visible=false end if m.tagContainer then m.tagContainer.Visible=false end if m.topbarIcon then m.
-topbarIcon.Size=UDim2.fromOffset(24,24)end else m.topContainer.AnchorPoint=Vector2.zero m.topContainer.Position=UDim2.
-new(0,j,0,19)m.topContainer.Size=UDim2.new(1,-(j+i+15),0,42)m.topContainerLayout.HorizontalAlignment=Enum.
-HorizontalAlignment.Left if m.titleContainer then m.titleContainer.Visible=true end if m.tagContainer then m.
-tagContainer.Visible=true end if m.topbarIcon then m.topbarIcon.Size=UDim2.fromOffset(27,27)end end end if m.tabSearch
-then if p then m.tabSearch.Position=UDim2.new(0,math.max(0,(n-40)/2),0,g)m.tabSearch.Size=UDim2.fromOffset(40,e)m.
-tabSearchInput.Visible=false m.tabSearchClear.Visible=false m.tabSearchIcon.Position=UDim2.new(0.5,-8,0,10)else m.
-tabSearch.Position=UDim2.new(0,o.rowInset,0,g)m.tabSearch.Size=UDim2.new(1,-(o.rowInset*2+i),0,e)m.tabSearchInput.
-Visible=true m.tabSearchClear.Visible=m.tabSearchInput.Text~=''m.tabSearchIcon.Position=UDim2.fromOffset(11,10)end end
-if m.hideHint then if p then m.hideHint.Position=UDim2.new(0,math.max(0,(n-27)/2),1,-h)m.hideHint.Size=UDim2.fromOffset(
-27,27)m.hideHintText.Visible=false else m.hideHint.Position=UDim2.new(0,o.rowInset,1,-h)m.hideHint.Size=UDim2.new(1,-o.
-rowInset*2,0,27)m.hideHintText.Visible=true end end for r,s in m.tabs do if not s.neglectSelector then aj.
-setRowCollapsed(s,p,o)end end if m.profileContainer then m.profileContainer.Position=UDim2.new(0,if p then 0 else o.
-rowInset,0.5,0)m.profileContainer.Size=UDim2.new(1,if p then 0 else-o.rowInset,1,0)m.profileLayout.HorizontalAlignment=
-if p then Enum.HorizontalAlignment.Center else Enum.HorizontalAlignment.Left m.profileLabels.Visible=not p end end
-function al.setProfileShown(m,n,o)if not m.profile or not m.profile.Visible then return end local p={[m.profileAvatar]={
-ImageTransparency=if n then 0 else 1,BackgroundTransparency=if n then c else 1},[m.profileName]={TextTransparency=if n
-then am else 1},[m.profileSubtitle]={TextTransparency=if n then b else 1}}for q,r in p do if o then af.tweenService:
-Create(q,o,r):Play()else for s,t in r do q[s]=t end end end end function al.setProfileEnabled(m,n)if not m.profile then
-m.settings.showProfile=n return end if n then m.settings.showProfile=true al.reflowProfile(m)al.setProfileShown(m,true,d
-)return end al.setProfileShown(m,false,d)task.delay(d.Time,function()if m.unloaded or m.settings.showProfile then return
-end al.reflowProfile(m)end)m.settings.showProfile=false end function al.setSubtitle(m,n)if not m.profileSubtitle then
-return end local o=if type(n)=='string'and n~=''then ah.resolve(n)else nil m.profileSubtitle.Text=o or''m.
-profileSubtitle.Visible=o~=nil end return al end)()end,[22]=function()local aa,ab,ac=a(22)local ad return(function(...)
-local ae={}ae.__index=ae ae.__type='Slider'local af=ab.Parent.Parent.utility local ag,ah,ai,aj,ak,al,am=ac(af.variables)
-,ac(af.functions),ac(af.odometer),ac(af.moveable),ac(af.lockable),ac(af.locale),ac(af.HapticEngine)local function b(c)
-local d=0 while d<6 do local e=c*10^d if math.abs(e-math.round(e))<1e-9 then break end d+=1 end return d end local 
-function c(d,e,f)local g=d[1]+math.round((f-d[1])/e)*e return math.clamp(g,d[1],d[2])end local d,e,f,g,h,i=TweenInfo.
-new(0.45,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.3,Enum.EasingStyle.Exponential,Enum.
-EasingDirection.Out),TweenInfo.new(0.3,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),300,Vector2.new(35,20),Vector2.
-new(41,22)local function j(k:number):UDim2 return UDim2.new(k,0,1,0)end local function k():UDim2 return UDim2.new(1,0,
-0.5,0)end local function l(m:number,n:number,o:number):number return math.clamp((m-n)/o,0,1)end function ae.new(m,n)n=if
-typeof(n)=='table'then n else{}local o=setmetatable({tab=assert(m,'Missing argument #1 (Tab expected)'),window=m.window,
-name=n.name or n.Name or'Slider',icon=n.icon or n.Icon,description=n.description or n.Description,forgetState=n.
-forgetState or n.ForgetState or m.forgetState,range=n.range or n.Range or{0,100},increment=n.increment or n.Increment or
-1,suffix=n.suffix or n.Suffix or'',callback=n.callback or n.Callback or function()end,dragging=false,minimal=n.minimal
-or n.Minimal or false,_handleWidth=h.X},ae)assert(typeof(o.range)=='table'and typeof(o.range[1])=='number'and typeof(o.
-range[2])=='number','A slider range needs two numbers, like { 0, 100 }.')if o.range[1]>o.range[2]then o.range={o.range[2
-],o.range[1]}end if o.increment<=0 then o.increment=1 end o.value=if(n.value or n.Value)~=nil then(n.value or n.Value)
-elseif(n.currentValue or n.CurrentValue)~=nil then(n.currentValue or n.CurrentValue)else o.range[1]o.value=c(o.range,o.
-increment,o.value)o._decimals=b(o.increment)o.flag=n.flag or n.Flag or(not o.forgetState and ah.deriveFlagFromName(o.
-name)or nil)o.window:_registerControl(o)o.main=o.window:Create('Frame',{Size=UDim2.new(1,-20,0,65),BorderSizePixel=0,
-Name=o.name,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,Parent=o.tab.tabPage},{
-BackgroundTransparency='ElementTransparency'})o.stroke=o.window:StyleElementBody(o.main)o._lastValue=o.value if not o.
-minimal then o:_buildLabel()end o.track=o.window:Create('Frame',{AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-15
-,0.5,0),Size=UDim2.fromOffset(222,14),BorderSizePixel=0,BackgroundTransparency=1,Parent=o.main},{BackgroundColor3=
+.new(1,-n,o.fadeSize.Y.Scale,o.fadeSize.Y.Offset)ak.railWidth(m,n)for p,q in m.tabs do if q.pageTitle then local r=n+(o.
+tabPageLeftInset or 0)q.pageTitle.Position=UDim2.new(0,r,0.5,0)q.pageTitle.Size=UDim2.new(1,-(r+80),1,0)end end local p=
+n<(o.railWidth::number)m._sidebarCollapsed=p local q=if p then 0 else i if m.tabList then m.tabList.Size=UDim2.new(1,-q,
+1,-g-e-f-o.footerHeight)end if m.topContainer then if p then m.topContainer.AnchorPoint=Vector2.new(0.5,0)m.topContainer
+.Position=UDim2.new(0.5,0,0,19)m.topContainer.Size=UDim2.fromOffset(30,34)m.topContainerLayout.HorizontalAlignment=Enum.
+HorizontalAlignment.Center if m.titleContainer then m.titleContainer.Visible=false end if m.tagContainer then m.
+tagContainer.Visible=false end if m.topbarIcon then m.topbarIcon.Size=UDim2.fromOffset(24,24)end else m.topContainer.
+AnchorPoint=Vector2.zero m.topContainer.Position=UDim2.new(0,j,0,19)m.topContainer.Size=UDim2.new(1,-(j+i+15),0,42)m.
+topContainerLayout.HorizontalAlignment=Enum.HorizontalAlignment.Left if m.titleContainer then m.titleContainer.Visible=
+true end if m.tagContainer then m.tagContainer.Visible=true end if m.topbarIcon then m.topbarIcon.Size=UDim2.fromOffset(
+27,27)end end end if m.tabSearch then if p then m.tabSearch.Position=UDim2.new(0,math.max(0,(n-40)/2),0,g)m.tabSearch.
+Size=UDim2.fromOffset(40,e)m.tabSearchInput.Visible=false m.tabSearchClear.Visible=false m.tabSearchIcon.Position=UDim2.
+new(0.5,-8,0,10)else m.tabSearch.Position=UDim2.new(0,o.rowInset,0,g)m.tabSearch.Size=UDim2.new(1,-(o.rowInset*2+i),0,e)
+m.tabSearchInput.Visible=true m.tabSearchClear.Visible=m.tabSearchInput.Text~=''m.tabSearchIcon.Position=UDim2.
+fromOffset(11,10)end end if m.hideHint then if p then m.hideHint.Position=UDim2.new(0,math.max(0,(n-27)/2),1,-h)m.
+hideHint.Size=UDim2.fromOffset(27,27)m.hideHintText.Visible=false else m.hideHint.Position=UDim2.new(0,o.rowInset,1,-h)m
+.hideHint.Size=UDim2.new(1,-o.rowInset*2,0,27)m.hideHintText.Visible=true end end for r,s in m.tabs do if not s.
+neglectSelector then aj.setRowCollapsed(s,p,o)end end if m.profileContainer then m.profileContainer.Position=UDim2.new(0
+,if p then 0 else o.rowInset,0.5,0)m.profileContainer.Size=UDim2.new(1,if p then 0 else-o.rowInset,1,0)m.profileLayout.
+HorizontalAlignment=if p then Enum.HorizontalAlignment.Center else Enum.HorizontalAlignment.Left m.profileLabels.Visible
+=not p end end function al.setProfileShown(m,n,o)if not m.profile or not m.profile.Visible then return end local p={[m.
+profileAvatar]={ImageTransparency=if n then 0 else 1,BackgroundTransparency=if n then c else 1},[m.profileName]={
+TextTransparency=if n then am else 1},[m.profileSubtitle]={TextTransparency=if n then b else 1}}for q,r in p do if o
+then af.tweenService:Create(q,o,r):Play()else for s,t in r do q[s]=t end end end end function al.setProfileEnabled(m,n)
+if not m.profile then m.settings.showProfile=n return end if n then m.settings.showProfile=true al.reflowProfile(m)al.
+setProfileShown(m,true,d)return end al.setProfileShown(m,false,d)task.delay(d.Time,function()if m.unloaded or m.settings
+.showProfile then return end al.reflowProfile(m)end)m.settings.showProfile=false end function al.setSubtitle(m,n)if not
+m.profileSubtitle then return end local o=if type(n)=='string'and n~=''then ah.resolve(n)else nil m.profileSubtitle.Text
+=o or''m.profileSubtitle.Visible=o~=nil end return al end)()end,[22]=function()local aa,ab,ac=a(22)local ad return(
+function(...)local ae={}ae.__index=ae ae.__type='Slider'local af=ab.Parent.Parent.utility local ag,ah,ai,aj,ak,al,am=ac(
+af.variables),ac(af.functions),ac(af.odometer),ac(af.moveable),ac(af.lockable),ac(af.locale),ac(af.HapticEngine)local 
+function b(c)local d=0 while d<6 do local e=c*10^d if math.abs(e-math.round(e))<1e-9 then break end d+=1 end return d
+end local function c(d,e,f)local g=d[1]+math.round((f-d[1])/e)*e return math.clamp(g,d[1],d[2])end local d,e,f,g,h,i=
+TweenInfo.new(0.45,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.3,Enum.EasingStyle.Exponential
+,Enum.EasingDirection.Out),TweenInfo.new(0.3,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),300,Vector2.new(35,20),
+Vector2.new(41,22)local function j(k:number):UDim2 return UDim2.new(k,0,1,0)end local function k():UDim2 return UDim2.
+new(1,0,0.5,0)end local function l(m:number,n:number,o:number):number return math.clamp((m-n)/o,0,1)end function ae.new(
+m,n)n=if typeof(n)=='table'then n else{}local o=setmetatable({tab=assert(m,'Missing argument #1 (Tab expected)'),window=
+m.window,name=n.name or n.Name or'Slider',icon=n.icon or n.Icon,description=n.description or n.Description,forgetState=n
+.forgetState or n.ForgetState or m.forgetState,range=n.range or n.Range or{0,100},increment=n.increment or n.Increment
+or 1,suffix=n.suffix or n.Suffix or'',callback=n.callback or n.Callback or function()end,dragging=false,minimal=n.
+minimal or n.Minimal or false,_handleWidth=h.X},ae)assert(typeof(o.range)=='table'and typeof(o.range[1])=='number'and
+typeof(o.range[2])=='number','A slider range needs two numbers, like { 0, 100 }.')if o.range[1]>o.range[2]then o.range={
+o.range[2],o.range[1]}end if o.increment<=0 then o.increment=1 end o.value=if(n.value or n.Value)~=nil then(n.value or n
+.Value)elseif(n.currentValue or n.CurrentValue)~=nil then(n.currentValue or n.CurrentValue)else o.range[1]o.value=c(o.
+range,o.increment,o.value)o._decimals=b(o.increment)o.flag=n.flag or n.Flag or(not o.forgetState and ah.
+deriveFlagFromName(o.name)or nil)o.window:_registerControl(o)o.main=o.window:Create('Frame',{Size=UDim2.new(1,-20,0,65),
+BorderSizePixel=0,Name=o.name,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,Parent=o.tab.tabPage
+},{BackgroundTransparency='ElementTransparency'})o.stroke=o.window:StyleElementBody(o.main)o._lastValue=o.value if not o
+.minimal then o:_buildLabel()end o.track=o.window:Create('Frame',{AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-
+15,0.5,0),Size=UDim2.fromOffset(222,14),BorderSizePixel=0,BackgroundTransparency=1,Parent=o.main},{BackgroundColor3=
 'SliderBackground'})o.window:Create('UICorner',{CornerRadius=UDim.new(0,13),Parent=o.track})o.progress=o.window:Create(
 'Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.fromScale(0,0.5),Size=UDim2.fromScale(0,1),BackgroundColor3=
 Color3.fromRGB(255,255,255),BorderSizePixel=0,ZIndex=2,BackgroundTransparency=1,Parent=o.track})o.window:Create(
@@ -1592,66 +1596,71 @@ Transparency=1},l)j.valueOdo:reveal(1,l)j.changeOdo:reveal(1,l)end end function 
 k+=26 end k+=ah.textWidth(j.window.theme.Font,16,al.resolve(j.name))local l=if j.display=='change'then j:_formatChange(0
 )else j:_formatValue(j.value)k+=ah.textWidth(j.window.theme.Font,17,l)return k end aj(ae)return ae end)()end,[24]=
 function()local aa,ab,ac=a(24)local ad return(function(...)local ae={}ae.__index=ae ae.__type='Tab'local af=ab.Parent.
-Parent.utility local ag,ah,ai,aj,ak=ac(af.variables),ac(af.ordering),ac(af.HapticEngine),ac(ab.Parent.search),ac(ab.
-Parent.tabSelector)local function al(am,b)for c,d in b do if d.__type=='Group'then al(am,d.elements)else am:
-_unregisterControl(d)end if d.connections then for e,f in d.connections do am:Disconnect(f)end d.connections=nil end if
-d._dragConnection then d._dragConnection:Disconnect()d._dragConnection=nil end if am._recordingKeybind==d then am.
-_recordingKeybind=nil end if d._outsideClickConn then am:Disconnect(d._outsideClickConn)d._outsideClickConn=nil end end
-end local am,b=TweenInfo.new(0.4,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),TweenInfo.new(0.25,Enum.EasingStyle.
-Quint,Enum.EasingDirection.Out)function ae.new(c,d)d=if typeof(d)=='table'then d else{}local e=setmetatable({window=
-assert(c,'Missing argument #1 (Window expected)'),name=d.name or d.Name,icon=d.icon or d.Icon,neglectSelector=d.
-neglectSelector or d.NeglectSelector or false,customOrder=d.customOrder or d.CustomOrder or 0,forgetState=d.forgetState
-or d.ForgetState or false,elements={},connections={}},ae)assert(e.name or e.icon,'A tab needs a name or an icon.')if not
-e.neglectSelector then ak.build(e,e.window.layout)end local f,g=c.layout.tabPageLeftInset or 10,c.layout.
-tabPageRightInset or 10 e.tabPage=e.window:Create('ScrollingFrame',{Name=e.name,Size=UDim2.new(1,-(f+g),1,0),Position=
-UDim2.new(0,f,0,68),AnchorPoint=Vector2.new(0,0.5),BorderSizePixel=0,BackgroundTransparency=1,AutomaticCanvasSize=Enum.
+Parent.utility local ag,ah,ai,aj,ak,al=ac(af.variables),ac(af.ordering),ac(af.HapticEngine),ac(af.locale),ac(ab.Parent.
+search),ac(ab.Parent.tabSelector)local function am(b,c)for d,e in c do if e.__type=='Group'then am(b,e.elements)else b:
+_unregisterControl(e)end if e.connections then for f,g in e.connections do b:Disconnect(g)end e.connections=nil end if e
+._dragConnection then e._dragConnection:Disconnect()e._dragConnection=nil end if b._recordingKeybind==e then b.
+_recordingKeybind=nil end if e._outsideClickConn then b:Disconnect(e._outsideClickConn)e._outsideClickConn=nil end end
+end local b,c=TweenInfo.new(0.4,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),TweenInfo.new(0.25,Enum.EasingStyle.
+Quint,Enum.EasingDirection.Out)function ae.new(d,e)e=if typeof(e)=='table'then e else{}local f=setmetatable({window=
+assert(d,'Missing argument #1 (Window expected)'),name=e.name or e.Name,icon=e.icon or e.Icon,neglectSelector=e.
+neglectSelector or e.NeglectSelector or false,customOrder=e.customOrder or e.CustomOrder or 0,forgetState=e.forgetState
+or e.ForgetState or false,elements={},connections={}},ae)assert(f.name or f.icon,'A tab needs a name or an icon.')if not
+f.neglectSelector then al.build(f,f.window.layout)end local g,h=d.layout.tabPageLeftInset or 10,d.layout.
+tabPageRightInset or 10 f.tabPage=f.window:Create('ScrollingFrame',{Name=f.name,Size=UDim2.new(1,-(g+h),1,0),Position=
+UDim2.new(0,g,0,68),AnchorPoint=Vector2.new(0,0.5),BorderSizePixel=0,BackgroundTransparency=1,AutomaticCanvasSize=Enum.
 AutomaticSize.Y,CanvasSize=UDim2.new(0,0,0,0),ScrollBarThickness=0,ScrollingDirection=Enum.ScrollingDirection.Y,
-LayoutOrder=e.customOrder or 0,Parent=e.window.elements})e.tabPageLayout=e.window:Create('UIListLayout',{Padding=UDim.
-new(0,7),FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment.Top,HorizontalAlignment=if c
-.layout.mode=='sidebar'then Enum.HorizontalAlignment.Left else Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=e.tabPage})e.window:Create('UIPadding',{PaddingTop=UDim.new(0,10),PaddingBottom=UDim.new(0,33),Parent
-=e.tabPage})if not e.neglectSelector then table.insert(e.connections,e.window:Connect(e.topbarItemInteract.
-MouseButton1Click,function()ai.click()e:Select()end))table.insert(e.connections,e.window:Connect(e.topbarItemInteract.
-MouseEnter,function()if not e.window:_interactive()then return end if e.window.selectedTab~=e then e:_applyVisual(
-'hover',b)e:_spinGradients()end end))table.insert(e.connections,e.window:Connect(e.topbarItemInteract.MouseLeave,
-function()if e.window.selectedTab~=e then e:_applyVisual('unselected',b)end end))end return e end function ae.
-_applyVisual(c,d,e)if c.neglectSelector or not c.topbarItem then return end local f=ak.states[c.window.layout.mode][d]if
-not f then return end ak.applyVisual(c,f,e)end function ae._spinGradients(c)if c.neglectSelector then return end local d
-=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)for e,f in{c.topbarItemGradient,c.
-topbarItemStrokeGradient}do f.Rotation=-270 ag.tweenService:Create(f,d,{Rotation=90}):Play()end end function ae.Select(c
-,d)if c.window._sia then c.window._sia:tab(table.find(c.window.tabs,c)or 0)end if c.window._searching then aj.close(c.
-window,{showTabs=true,jumpTo=false})end c.window.selectedTab=c c.window:_jumpTo(c.tabPage)local e=d or not c.window:
-_interactive()if not c.neglectSelector and not e then c:_applyVisual('selected',am)end for f,g in c.window.tabs do if g
-~=c.window.selectedTab then g:Deselect(e)end end if c~=c.window.rfSettings and c.window.settingsAction and not e then ag
-.tweenService:Create(c.window.settingsAction.iconLabel,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.EasingDirection.
-Out),{ImageTransparency=0.6}):Play()end end function ae.Deselect(c,d)if not c.neglectSelector and not d then c:
-_applyVisual('unselected',am)end end function ae._register(c,d,e)table.insert(c.elements,d)if e then c.window:
-_siaElement(d,e)end ah(d,#c.elements*10)c.window:_restoreLate(d)if not c.window.hidden then d:_setShown(true,true)end
-return d end function ae.CreateButton(c,d)return c:_register(ac(ab.Parent.button).new(c,d),'button')end function ae.
-CreateToggle(c,d)return c:_register(ac(ab.Parent.toggle).new(c,d),'toggle')end function ae.CreateSwitch(c,d)return c:
-CreateToggle(d)end function ae.CreateSection(c,d)local e=c:_register(ac(ab.Parent.section).new(c,d))if c.window._sia
-then c.window._sia:section(c.window:_siaTab(c),d and(d.name or d.Name))end return e end function ae.CreateText(c,d)
-return c:_register(ac(ab.Parent.text).new(c,d))end function ae.CreateDivider(c,d)return c:_register(ac(ab.Parent.divider
-).new(c,d))end function ae.CreateProgress(c,d)return c:_register(ac(ab.Parent.progress).new(c,d))end function ae.
-CreateConsole(c,d)return c:_register(ac(ab.Parent.console).new(c,d))end function ae.CreateStat(c,d)return c:_register(
-ac(ab.Parent.stat).new(c,d))end function ae.CreateSlider(c,d)return c:_register(ac(ab.Parent.slider).new(c,d),'slider')
-end function ae.CreateDropdown(c,d)return c:_register(ac(ab.Parent.dropdown).new(c,d),'dropdown')end function ae.
-CreateInput(c,d)return c:_register(ac(ab.Parent.input).new(c,d),'input')end function ae.CreateKeybind(c,d)return c:
-_register(ac(ab.Parent.keybind).new(c,d),'keybind')end function ae.CreateColorPicker(c,d)return c:_register(ac(ab.Parent
-.colorpicker).new(c,d),'colorpicker')end function ae.CreateGroup(c,d)return c:_register(ac(ab.Parent.group).new(c,d))end
-function ae._moveElement(c,d,e)local f=table.find(c.elements,d)if not f then return end table.remove(c.elements,f)e=math
-.clamp(e,1,#c.elements+1)table.insert(c.elements,e,d)for g,h in c.elements do ah(h,g*10)end end function ae.Remove(c)
-local d=c.window if d._searching then aj.close(d,{showTabs=true,jumpTo=d.selectedTab and d.selectedTab.tabPage})end
-local e=table.find(d.tabs,c)if e then table.remove(d.tabs,e)end if d.selectedTab==c then d.selectedTab=nil for f,g in
-ipairs(d.tabs)do if not g.neglectSelector then g:Select()break end end end al(d,c.elements)for f,g in c.connections do d
-:Disconnect(g)end c.connections={}if c.topbarItem then d:DestroySubtree(c.topbarItem)end if c.tabPage then d:
-DestroySubtree(c.tabPage)end c.topbarItem=nil c.tabPage=nil c.elements={}end return ae end)()end,[25]=function()local aa
-,ab,ac=a(25)local ad return(function(...)local ae={}ae.__index=ae ae.__type='TabSection'local af,ag,ah,ai,aj=ac(ab.
-Parent.Parent.utility.locale),ac(ab.Parent.Parent.utility.log),20,6,3 local function ak(al)for am,b in al.tabs do if not
-b.neglectSelector then return true end end return#al.tabSections>0 end function ae.new(al,am)am=if typeof(am)=='table'
-then am else{}local b=setmetatable({window=assert(al,'Missing argument #1 (Window expected)'),name=am.name or am.Name or
-'Section',icon=am.icon or am.Icon},ae)if al.layout.mode~='sidebar'then if not al._warnedTabSection then al.
-_warnedTabSection=true ag.warn
+LayoutOrder=f.customOrder or 0,Parent=f.window.elements})if d.layout.mode=='sidebar'then local i=d.sidebar.Size.X.Offset
++g f.pageTitle=d:Create('TextLabel',{Name='PageTitle',Text=aj.t(f.name),Position=UDim2.new(0,i,0.5,0),Size=UDim2.new(1,-
+(i+80),1,0),AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,BorderSizePixel=0,TextSize=20,TextXAlignment=Enum.
+TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,TextWrapped=false,TextTruncate=Enum.TextTruncate.AtEnd,
+Visible=false,ZIndex=3,Parent=d.topbar},{TextColor3='TitlingColor',FontFace='TitleFont'})end f.tabPageLayout=f.window:
+Create('UIListLayout',{Padding=UDim.new(0,7),FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.
+VerticalAlignment.Top,HorizontalAlignment=if d.layout.mode=='sidebar'then Enum.HorizontalAlignment.Left else Enum.
+HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=f.tabPage})f.window:Create('UIPadding',{
+PaddingTop=UDim.new(0,10),PaddingBottom=UDim.new(0,33),Parent=f.tabPage})if not f.neglectSelector then table.insert(f.
+connections,f.window:Connect(f.topbarItemInteract.MouseButton1Click,function()ai.click()f:Select()end))table.insert(f.
+connections,f.window:Connect(f.topbarItemInteract.MouseEnter,function()if not f.window:_interactive()then return end if
+f.window.selectedTab~=f then f:_applyVisual('hover',c)f:_spinGradients()end end))table.insert(f.connections,f.window:
+Connect(f.topbarItemInteract.MouseLeave,function()if f.window.selectedTab~=f then f:_applyVisual('unselected',c)end end)
+)end return f end function ae._applyVisual(d,e,f)if d.neglectSelector or not d.topbarItem then return end local g=al.
+states[d.window.layout.mode][e]if not g then return end al.applyVisual(d,g,f)end function ae._spinGradients(d)if d.
+neglectSelector then return end local e=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)for f,g in{d.
+topbarItemGradient,d.topbarItemStrokeGradient}do g.Rotation=-270 ag.tweenService:Create(g,e,{Rotation=90}):Play()end end
+function ae.Select(d,e)if d.window._sia then d.window._sia:tab(table.find(d.window.tabs,d)or 0)end if d.window.
+_searching then ak.close(d.window,{showTabs=true,jumpTo=false})end d.window.selectedTab=d d.window:_jumpTo(d.tabPage)for
+f,g in d.window.tabs do if g.pageTitle then g.pageTitle.Visible=g==d end end local f=e or not d.window:_interactive()if
+not d.neglectSelector and not f then d:_applyVisual('selected',b)end for g,h in d.window.tabs do if h~=d.window.
+selectedTab then h:Deselect(f)end end if d~=d.window.rfSettings and d.window.settingsAction and not f then ag.
+tweenService:Create(d.window.settingsAction.iconLabel,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.EasingDirection.Out
+),{ImageTransparency=0.6}):Play()end end function ae.Deselect(d,e)if d.pageTitle then d.pageTitle.Visible=false end if
+not d.neglectSelector and not e then d:_applyVisual('unselected',b)end end function ae._register(d,e,f)table.insert(d.
+elements,e)if f then d.window:_siaElement(e,f)end ah(e,#d.elements*10)d.window:_restoreLate(e)if not d.window.hidden
+then e:_setShown(true,true)end return e end function ae.CreateButton(d,e)return d:_register(ac(ab.Parent.button).new(d,e
+),'button')end function ae.CreateToggle(d,e)return d:_register(ac(ab.Parent.toggle).new(d,e),'toggle')end function ae.
+CreateSwitch(d,e)return d:CreateToggle(e)end function ae.CreateSection(d,e)local f=d:_register(ac(ab.Parent.section).
+new(d,e))if d.window._sia then d.window._sia:section(d.window:_siaTab(d),e and(e.name or e.Name))end return f end
+function ae.CreateText(d,e)return d:_register(ac(ab.Parent.text).new(d,e))end function ae.CreateDivider(d,e)return d:
+_register(ac(ab.Parent.divider).new(d,e))end function ae.CreateProgress(d,e)return d:_register(ac(ab.Parent.progress).
+new(d,e))end function ae.CreateConsole(d,e)return d:_register(ac(ab.Parent.console).new(d,e))end function ae.CreateStat(
+d,e)return d:_register(ac(ab.Parent.stat).new(d,e))end function ae.CreateSlider(d,e)return d:_register(ac(ab.Parent.
+slider).new(d,e),'slider')end function ae.CreateDropdown(d,e)return d:_register(ac(ab.Parent.dropdown).new(d,e),
+'dropdown')end function ae.CreateInput(d,e)return d:_register(ac(ab.Parent.input).new(d,e),'input')end function ae.
+CreateKeybind(d,e)return d:_register(ac(ab.Parent.keybind).new(d,e),'keybind')end function ae.CreateColorPicker(d,e)
+return d:_register(ac(ab.Parent.colorpicker).new(d,e),'colorpicker')end function ae.CreateGroup(d,e)return d:_register(
+ac(ab.Parent.group).new(d,e))end function ae._moveElement(d,e,f)local g=table.find(d.elements,e)if not g then return end
+table.remove(d.elements,g)f=math.clamp(f,1,#d.elements+1)table.insert(d.elements,f,e)for h,i in d.elements do ah(i,h*10)
+end end function ae.Remove(d)local e=d.window if e._searching then ak.close(e,{showTabs=true,jumpTo=e.selectedTab and e.
+selectedTab.tabPage})end local f=table.find(e.tabs,d)if f then table.remove(e.tabs,f)end if e.selectedTab==d then e.
+selectedTab=nil for g,h in ipairs(e.tabs)do if not h.neglectSelector then h:Select()break end end end am(e,d.elements)
+for g,h in d.connections do e:Disconnect(h)end d.connections={}if d.topbarItem then e:DestroySubtree(d.topbarItem)end if
+d.pageTitle then e:DestroySubtree(d.pageTitle)d.pageTitle=nil end if d.tabPage then e:DestroySubtree(d.tabPage)end d.
+topbarItem=nil d.tabPage=nil d.elements={}end return ae end)()end,[25]=function()local aa,ab,ac=a(25)local ad return(
+function(...)local ae={}ae.__index=ae ae.__type='TabSection'local af,ag,ah,ai,aj=ac(ab.Parent.Parent.utility.locale),ac(
+ab.Parent.Parent.utility.log),20,6,3 local function ak(al)for am,b in al.tabs do if not b.neglectSelector then return
+true end end return#al.tabSections>0 end function ae.new(al,am)am=if typeof(am)=='table'then am else{}local b=
+setmetatable({window=assert(al,'Missing argument #1 (Window expected)'),name=am.name or am.Name or'Section',icon=am.icon
+or am.Icon},ae)if al.layout.mode~='sidebar'then if not al._warnedTabSection then al._warnedTabSection=true ag.warn
 [[Rayfield: Window:CreateSection needs the sidebar layout; it does nothing on the top strip.]]end b.inert=true return b
 end b.main=al:Create('Frame',{Name=b.name,Size=UDim2.new(1,-ah*2,0,0),AutomaticSize=Enum.AutomaticSize.Y,
 BackgroundTransparency=1,BorderSizePixel=0,Visible=false,Parent=al.tabList})b.padding=al:Create('UIPadding',{PaddingTop=
@@ -3137,30 +3146,30 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
 d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
-{32,1,{'themes'},{{34,2,{'cobalt'}},{38,2,{'rose'}},{37,2,{'frost'}},{35,2,{'default'}},{36,2,{'ember'}},{33,2,{
-'amethyst'}}}},{3,1,{'components'},{{24,2,{'tab'}},{21,2,{'sidebar'}},{26,2,{'tabSelector'}},{16,2,{'notification'}},{6,
-2,{'chrome'}},{5,2,{'button'}},{9,2,{'descriptor'}},{29,2,{'toast'}},{27,2,{'tag'}},{13,2,{'group'}},{14,2,{'input'}},{
-28,2,{'text'}},{11,2,{'drag'}},{12,2,{'dropdown'}},{10,2,{'divider'}},{23,2,{'stat'}},{4,2,{'action'}},{17,2,{'popup'}},
-{20,2,{'section'}},{31,2,{'window'}},{8,2,{'console'}},{25,2,{'tabSection'}},{30,2,{'toggle'}},{22,2,{'slider'}},{15,2,{
-'keybind'}},{18,2,{'progress'}},{19,2,{'search'}},{7,2,{'colorpicker'}}}},{40,1,{'utility'},{{69,2,{'services'}},{64,2,{
-'persistenceConfig'}},{71,2,{'textMetrics'}},{43,2,{'colors'}},{60,2,{'odometer'}},{51,2,{'heartbeat'}},{66,2,{
-'persistenceSettings'}},{48,2,{'flagNames'}},{45,2,{'enums'}},{58,2,{'moveable'}},{55,2,{'locale'}},{46,2,{'filesystem'}
-},{57,2,{'log'}},{49,2,{'fontManager'}},{52,2,{'image'}},{65,2,{'persistencePaths'}},{50,2,{'functions'}},{61,2,{
-'ordering'}},{54,2,{'layouts'}},{73,2,{'windowSizing'}},{72,2,{'variables'}},{41,2,{'HapticEngine'}},{47,2,{
-'filesystemManager'}},{56,2,{'lockable'}},{70,2,{'sia'}},{62,2,{'path'}},{68,2,{'runtime'}},{63,2,{'persistence'}},{67,2
-,{'persistenceWrite'}},{53,2,{'imageCache'}},{42,2,{'assetResolver'}},{44,2,{'constants'}},{59,2,{'network'}}}},{39,2,{
-'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,
-tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,
-ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af and
-af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]=
-'LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.Parent
-while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)
-end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(
-A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A
-then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{
-'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{
-'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in
-ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
+{40,1,{'utility'},{{69,2,{'services'}},{44,2,{'constants'}},{70,2,{'sia'}},{41,2,{'HapticEngine'}},{68,2,{'runtime'}},{
+45,2,{'enums'}},{60,2,{'odometer'}},{42,2,{'assetResolver'}},{65,2,{'persistencePaths'}},{46,2,{'filesystem'}},{43,2,{
+'colors'}},{64,2,{'persistenceConfig'}},{56,2,{'lockable'}},{73,2,{'windowSizing'}},{66,2,{'persistenceSettings'}},{59,2
+,{'network'}},{51,2,{'heartbeat'}},{61,2,{'ordering'}},{72,2,{'variables'}},{52,2,{'image'}},{53,2,{'imageCache'}},{48,2
+,{'flagNames'}},{62,2,{'path'}},{63,2,{'persistence'}},{54,2,{'layouts'}},{57,2,{'log'}},{49,2,{'fontManager'}},{67,2,{
+'persistenceWrite'}},{71,2,{'textMetrics'}},{55,2,{'locale'}},{58,2,{'moveable'}},{50,2,{'functions'}},{47,2,{
+'filesystemManager'}}}},{39,2,{'types'}},{3,1,{'components'},{{27,2,{'tag'}},{7,2,{'colorpicker'}},{18,2,{'progress'}},{
+14,2,{'input'}},{11,2,{'drag'}},{29,2,{'toast'}},{8,2,{'console'}},{13,2,{'group'}},{15,2,{'keybind'}},{31,2,{'window'}}
+,{30,2,{'toggle'}},{6,2,{'chrome'}},{5,2,{'button'}},{21,2,{'sidebar'}},{4,2,{'action'}},{22,2,{'slider'}},{28,2,{'text'
+}},{17,2,{'popup'}},{12,2,{'dropdown'}},{26,2,{'tabSelector'}},{20,2,{'section'}},{16,2,{'notification'}},{19,2,{
+'search'}},{10,2,{'divider'}},{9,2,{'descriptor'}},{23,2,{'stat'}},{25,2,{'tabSection'}},{24,2,{'tab'}}}},{32,1,{
+'themes'},{{34,2,{'cobalt'}},{35,2,{'default'}},{38,2,{'rose'}},{36,2,{'ember'}},{33,2,{'amethyst'}},{37,2,{'frost'}}}}}
+}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,tostring,
+tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,ae.match,
+ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af and af.defer
+local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript'
+,[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.
+Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end return A end
+},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end
+return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A then return
+D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(
+z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{'string','number?'},
+function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=
+n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
 "Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[
 1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and N)
 then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B(C,D,E
