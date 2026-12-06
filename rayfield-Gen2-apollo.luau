@@ -1607,50 +1607,51 @@ tabPageRightInset or 10 e.tabPage=e.window:Create('ScrollingFrame',{Name=e.name,
 UDim2.new(0,f,0,68),AnchorPoint=Vector2.new(0,0.5),BorderSizePixel=0,BackgroundTransparency=1,AutomaticCanvasSize=Enum.
 AutomaticSize.Y,CanvasSize=UDim2.new(0,0,0,0),ScrollBarThickness=0,ScrollingDirection=Enum.ScrollingDirection.Y,
 LayoutOrder=e.customOrder or 0,Parent=e.window.elements})e.tabPageLayout=e.window:Create('UIListLayout',{Padding=UDim.
-new(0,7),FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment.Top,HorizontalAlignment=Enum
-.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=e.tabPage})e.window:Create('UIPadding',{
-PaddingTop=UDim.new(0,10),PaddingBottom=UDim.new(0,33),Parent=e.tabPage})if not e.neglectSelector then table.insert(e.
-connections,e.window:Connect(e.topbarItemInteract.MouseButton1Click,function()ai.click()e:Select()end))table.insert(e.
-connections,e.window:Connect(e.topbarItemInteract.MouseEnter,function()if not e.window:_interactive()then return end if
-e.window.selectedTab~=e then e:_applyVisual('hover',b)e:_spinGradients()end end))table.insert(e.connections,e.window:
-Connect(e.topbarItemInteract.MouseLeave,function()if e.window.selectedTab~=e then e:_applyVisual('unselected',b)end end)
-)end return e end function ae._applyVisual(c,d,e)if c.neglectSelector or not c.topbarItem then return end local f=ak.
-states[c.window.layout.mode][d]if not f then return end ak.applyVisual(c,f,e)end function ae._spinGradients(c)if c.
-neglectSelector then return end local d=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)for e,f in{c.
-topbarItemGradient,c.topbarItemStrokeGradient}do f.Rotation=-270 ag.tweenService:Create(f,d,{Rotation=90}):Play()end end
-function ae.Select(c,d)if c.window._sia then c.window._sia:tab(table.find(c.window.tabs,c)or 0)end if c.window.
-_searching then aj.close(c.window,{showTabs=true,jumpTo=false})end c.window.selectedTab=c c.window:_jumpTo(c.tabPage)
-local e=d or not c.window:_interactive()if not c.neglectSelector and not e then c:_applyVisual('selected',am)end for f,g
-in c.window.tabs do if g~=c.window.selectedTab then g:Deselect(e)end end if c~=c.window.rfSettings and c.window.
-settingsAction and not e then ag.tweenService:Create(c.window.settingsAction.iconLabel,TweenInfo.new(0.25,Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out),{ImageTransparency=0.6}):Play()end end function ae.Deselect(c,d)if not c.
-neglectSelector and not d then c:_applyVisual('unselected',am)end end function ae._register(c,d,e)table.insert(c.
-elements,d)if e then c.window:_siaElement(d,e)end ah(d,#c.elements*10)c.window:_restoreLate(d)if not c.window.hidden
-then d:_setShown(true,true)end return d end function ae.CreateButton(c,d)return c:_register(ac(ab.Parent.button).new(c,d
-),'button')end function ae.CreateToggle(c,d)return c:_register(ac(ab.Parent.toggle).new(c,d),'toggle')end function ae.
-CreateSwitch(c,d)return c:CreateToggle(d)end function ae.CreateSection(c,d)local e=c:_register(ac(ab.Parent.section).
-new(c,d))if c.window._sia then c.window._sia:section(c.window:_siaTab(c),d and(d.name or d.Name))end return e end
-function ae.CreateText(c,d)return c:_register(ac(ab.Parent.text).new(c,d))end function ae.CreateDivider(c,d)return c:
-_register(ac(ab.Parent.divider).new(c,d))end function ae.CreateProgress(c,d)return c:_register(ac(ab.Parent.progress).
-new(c,d))end function ae.CreateConsole(c,d)return c:_register(ac(ab.Parent.console).new(c,d))end function ae.CreateStat(
-c,d)return c:_register(ac(ab.Parent.stat).new(c,d))end function ae.CreateSlider(c,d)return c:_register(ac(ab.Parent.
-slider).new(c,d),'slider')end function ae.CreateDropdown(c,d)return c:_register(ac(ab.Parent.dropdown).new(c,d),
-'dropdown')end function ae.CreateInput(c,d)return c:_register(ac(ab.Parent.input).new(c,d),'input')end function ae.
-CreateKeybind(c,d)return c:_register(ac(ab.Parent.keybind).new(c,d),'keybind')end function ae.CreateColorPicker(c,d)
-return c:_register(ac(ab.Parent.colorpicker).new(c,d),'colorpicker')end function ae.CreateGroup(c,d)return c:_register(
-ac(ab.Parent.group).new(c,d))end function ae._moveElement(c,d,e)local f=table.find(c.elements,d)if not f then return end
-table.remove(c.elements,f)e=math.clamp(e,1,#c.elements+1)table.insert(c.elements,e,d)for g,h in c.elements do ah(h,g*10)
-end end function ae.Remove(c)local d=c.window if d._searching then aj.close(d,{showTabs=true,jumpTo=d.selectedTab and d.
-selectedTab.tabPage})end local e=table.find(d.tabs,c)if e then table.remove(d.tabs,e)end if d.selectedTab==c then d.
-selectedTab=nil for f,g in ipairs(d.tabs)do if not g.neglectSelector then g:Select()break end end end al(d,c.elements)
-for f,g in c.connections do d:Disconnect(g)end c.connections={}if c.topbarItem then d:DestroySubtree(c.topbarItem)end if
-c.tabPage then d:DestroySubtree(c.tabPage)end c.topbarItem=nil c.tabPage=nil c.elements={}end return ae end)()end,[25]=
-function()local aa,ab,ac=a(25)local ad return(function(...)local ae={}ae.__index=ae ae.__type='TabSection'local af,ag,ah
-,ai,aj=ac(ab.Parent.Parent.utility.locale),ac(ab.Parent.Parent.utility.log),20,6,3 local function ak(al)for am,b in al.
-tabs do if not b.neglectSelector then return true end end return#al.tabSections>0 end function ae.new(al,am)am=if
-typeof(am)=='table'then am else{}local b=setmetatable({window=assert(al,'Missing argument #1 (Window expected)'),name=am
-.name or am.Name or'Section',icon=am.icon or am.Icon},ae)if al.layout.mode~='sidebar'then if not al._warnedTabSection
-then al._warnedTabSection=true ag.warn
+new(0,7),FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment.Top,HorizontalAlignment=if c
+.layout.mode=='sidebar'then Enum.HorizontalAlignment.Left else Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.
+LayoutOrder,Parent=e.tabPage})e.window:Create('UIPadding',{PaddingTop=UDim.new(0,10),PaddingBottom=UDim.new(0,33),Parent
+=e.tabPage})if not e.neglectSelector then table.insert(e.connections,e.window:Connect(e.topbarItemInteract.
+MouseButton1Click,function()ai.click()e:Select()end))table.insert(e.connections,e.window:Connect(e.topbarItemInteract.
+MouseEnter,function()if not e.window:_interactive()then return end if e.window.selectedTab~=e then e:_applyVisual(
+'hover',b)e:_spinGradients()end end))table.insert(e.connections,e.window:Connect(e.topbarItemInteract.MouseLeave,
+function()if e.window.selectedTab~=e then e:_applyVisual('unselected',b)end end))end return e end function ae.
+_applyVisual(c,d,e)if c.neglectSelector or not c.topbarItem then return end local f=ak.states[c.window.layout.mode][d]if
+not f then return end ak.applyVisual(c,f,e)end function ae._spinGradients(c)if c.neglectSelector then return end local d
+=TweenInfo.new(0.7,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)for e,f in{c.topbarItemGradient,c.
+topbarItemStrokeGradient}do f.Rotation=-270 ag.tweenService:Create(f,d,{Rotation=90}):Play()end end function ae.Select(c
+,d)if c.window._sia then c.window._sia:tab(table.find(c.window.tabs,c)or 0)end if c.window._searching then aj.close(c.
+window,{showTabs=true,jumpTo=false})end c.window.selectedTab=c c.window:_jumpTo(c.tabPage)local e=d or not c.window:
+_interactive()if not c.neglectSelector and not e then c:_applyVisual('selected',am)end for f,g in c.window.tabs do if g
+~=c.window.selectedTab then g:Deselect(e)end end if c~=c.window.rfSettings and c.window.settingsAction and not e then ag
+.tweenService:Create(c.window.settingsAction.iconLabel,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.EasingDirection.
+Out),{ImageTransparency=0.6}):Play()end end function ae.Deselect(c,d)if not c.neglectSelector and not d then c:
+_applyVisual('unselected',am)end end function ae._register(c,d,e)table.insert(c.elements,d)if e then c.window:
+_siaElement(d,e)end ah(d,#c.elements*10)c.window:_restoreLate(d)if not c.window.hidden then d:_setShown(true,true)end
+return d end function ae.CreateButton(c,d)return c:_register(ac(ab.Parent.button).new(c,d),'button')end function ae.
+CreateToggle(c,d)return c:_register(ac(ab.Parent.toggle).new(c,d),'toggle')end function ae.CreateSwitch(c,d)return c:
+CreateToggle(d)end function ae.CreateSection(c,d)local e=c:_register(ac(ab.Parent.section).new(c,d))if c.window._sia
+then c.window._sia:section(c.window:_siaTab(c),d and(d.name or d.Name))end return e end function ae.CreateText(c,d)
+return c:_register(ac(ab.Parent.text).new(c,d))end function ae.CreateDivider(c,d)return c:_register(ac(ab.Parent.divider
+).new(c,d))end function ae.CreateProgress(c,d)return c:_register(ac(ab.Parent.progress).new(c,d))end function ae.
+CreateConsole(c,d)return c:_register(ac(ab.Parent.console).new(c,d))end function ae.CreateStat(c,d)return c:_register(
+ac(ab.Parent.stat).new(c,d))end function ae.CreateSlider(c,d)return c:_register(ac(ab.Parent.slider).new(c,d),'slider')
+end function ae.CreateDropdown(c,d)return c:_register(ac(ab.Parent.dropdown).new(c,d),'dropdown')end function ae.
+CreateInput(c,d)return c:_register(ac(ab.Parent.input).new(c,d),'input')end function ae.CreateKeybind(c,d)return c:
+_register(ac(ab.Parent.keybind).new(c,d),'keybind')end function ae.CreateColorPicker(c,d)return c:_register(ac(ab.Parent
+.colorpicker).new(c,d),'colorpicker')end function ae.CreateGroup(c,d)return c:_register(ac(ab.Parent.group).new(c,d))end
+function ae._moveElement(c,d,e)local f=table.find(c.elements,d)if not f then return end table.remove(c.elements,f)e=math
+.clamp(e,1,#c.elements+1)table.insert(c.elements,e,d)for g,h in c.elements do ah(h,g*10)end end function ae.Remove(c)
+local d=c.window if d._searching then aj.close(d,{showTabs=true,jumpTo=d.selectedTab and d.selectedTab.tabPage})end
+local e=table.find(d.tabs,c)if e then table.remove(d.tabs,e)end if d.selectedTab==c then d.selectedTab=nil for f,g in
+ipairs(d.tabs)do if not g.neglectSelector then g:Select()break end end end al(d,c.elements)for f,g in c.connections do d
+:Disconnect(g)end c.connections={}if c.topbarItem then d:DestroySubtree(c.topbarItem)end if c.tabPage then d:
+DestroySubtree(c.tabPage)end c.topbarItem=nil c.tabPage=nil c.elements={}end return ae end)()end,[25]=function()local aa
+,ab,ac=a(25)local ad return(function(...)local ae={}ae.__index=ae ae.__type='TabSection'local af,ag,ah,ai,aj=ac(ab.
+Parent.Parent.utility.locale),ac(ab.Parent.Parent.utility.log),20,6,3 local function ak(al)for am,b in al.tabs do if not
+b.neglectSelector then return true end end return#al.tabSections>0 end function ae.new(al,am)am=if typeof(am)=='table'
+then am else{}local b=setmetatable({window=assert(al,'Missing argument #1 (Window expected)'),name=am.name or am.Name or
+'Section',icon=am.icon or am.Icon},ae)if al.layout.mode~='sidebar'then if not al._warnedTabSection then al.
+_warnedTabSection=true ag.warn
 [[Rayfield: Window:CreateSection needs the sidebar layout; it does nothing on the top strip.]]end b.inert=true return b
 end b.main=al:Create('Frame',{Name=b.name,Size=UDim2.new(1,-ah*2,0,0),AutomaticSize=Enum.AutomaticSize.Y,
 BackgroundTransparency=1,BorderSizePixel=0,Visible=false,Parent=al.tabList})b.padding=al:Create('UIPadding',{PaddingTop=
@@ -3135,31 +3136,31 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{3,1,{
-'components'},{{17,2,{'popup'}},{8,2,{'console'}},{10,2,{'divider'}},{13,2,{'group'}},{31,2,{'window'}},{30,2,{'toggle'}
-},{25,2,{'tabSection'}},{12,2,{'dropdown'}},{9,2,{'descriptor'}},{29,2,{'toast'}},{15,2,{'keybind'}},{20,2,{'section'}},
-{28,2,{'text'}},{27,2,{'tag'}},{21,2,{'sidebar'}},{26,2,{'tabSelector'}},{24,2,{'tab'}},{6,2,{'chrome'}},{5,2,{'button'}
-},{7,2,{'colorpicker'}},{16,2,{'notification'}},{19,2,{'search'}},{18,2,{'progress'}},{4,2,{'action'}},{14,2,{'input'}},
-{23,2,{'stat'}},{22,2,{'slider'}},{11,2,{'drag'}}}},{2,2,{'apollo'}},{40,1,{'utility'},{{61,2,{'ordering'}},{70,2,{'sia'
-}},{55,2,{'locale'}},{44,2,{'constants'}},{68,2,{'runtime'}},{48,2,{'flagNames'}},{56,2,{'lockable'}},{71,2,{
-'textMetrics'}},{52,2,{'image'}},{45,2,{'enums'}},{66,2,{'persistenceSettings'}},{46,2,{'filesystem'}},{69,2,{'services'
-}},{53,2,{'imageCache'}},{47,2,{'filesystemManager'}},{65,2,{'persistencePaths'}},{63,2,{'persistence'}},{42,2,{
-'assetResolver'}},{57,2,{'log'}},{50,2,{'functions'}},{60,2,{'odometer'}},{41,2,{'HapticEngine'}},{62,2,{'path'}},{54,2,
-{'layouts'}},{58,2,{'moveable'}},{72,2,{'variables'}},{73,2,{'windowSizing'}},{59,2,{'network'}},{49,2,{'fontManager'}},
-{51,2,{'heartbeat'}},{64,2,{'persistenceConfig'}},{43,2,{'colors'}},{67,2,{'persistenceWrite'}}}},{32,1,{'themes'},{{36,
-2,{'ember'}},{38,2,{'rose'}},{33,2,{'amethyst'}},{37,2,{'frost'}},{35,2,{'default'}},{34,2,{'cobalt'}}}},{39,2,{'types'}
-}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,tostring,
-tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,ae.match,
-ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af and af.defer
-local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript'
-,[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.
-Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end return A end
-},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end
-return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A then return
-D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(
-z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{'string','number?'},
-function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=
-n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
+{32,1,{'themes'},{{34,2,{'cobalt'}},{38,2,{'rose'}},{37,2,{'frost'}},{35,2,{'default'}},{36,2,{'ember'}},{33,2,{
+'amethyst'}}}},{3,1,{'components'},{{24,2,{'tab'}},{21,2,{'sidebar'}},{26,2,{'tabSelector'}},{16,2,{'notification'}},{6,
+2,{'chrome'}},{5,2,{'button'}},{9,2,{'descriptor'}},{29,2,{'toast'}},{27,2,{'tag'}},{13,2,{'group'}},{14,2,{'input'}},{
+28,2,{'text'}},{11,2,{'drag'}},{12,2,{'dropdown'}},{10,2,{'divider'}},{23,2,{'stat'}},{4,2,{'action'}},{17,2,{'popup'}},
+{20,2,{'section'}},{31,2,{'window'}},{8,2,{'console'}},{25,2,{'tabSection'}},{30,2,{'toggle'}},{22,2,{'slider'}},{15,2,{
+'keybind'}},{18,2,{'progress'}},{19,2,{'search'}},{7,2,{'colorpicker'}}}},{40,1,{'utility'},{{69,2,{'services'}},{64,2,{
+'persistenceConfig'}},{71,2,{'textMetrics'}},{43,2,{'colors'}},{60,2,{'odometer'}},{51,2,{'heartbeat'}},{66,2,{
+'persistenceSettings'}},{48,2,{'flagNames'}},{45,2,{'enums'}},{58,2,{'moveable'}},{55,2,{'locale'}},{46,2,{'filesystem'}
+},{57,2,{'log'}},{49,2,{'fontManager'}},{52,2,{'image'}},{65,2,{'persistencePaths'}},{50,2,{'functions'}},{61,2,{
+'ordering'}},{54,2,{'layouts'}},{73,2,{'windowSizing'}},{72,2,{'variables'}},{41,2,{'HapticEngine'}},{47,2,{
+'filesystemManager'}},{56,2,{'lockable'}},{70,2,{'sia'}},{62,2,{'path'}},{68,2,{'runtime'}},{63,2,{'persistence'}},{67,2
+,{'persistenceWrite'}},{53,2,{'imageCache'}},{42,2,{'assetResolver'}},{44,2,{'constants'}},{59,2,{'network'}}}},{39,2,{
+'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,
+tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,
+ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af and
+af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]=
+'LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.Parent
+while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)
+end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(
+A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A
+then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{
+'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{
+'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in
+ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
 "Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[
 1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and N)
 then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B(C,D,E
