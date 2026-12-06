@@ -2750,29 +2750,30 @@ local l,m=pcall(h,i)k=if l and m==404 then k+1 else 0 if k>=ah.giveUpAfter then 
 [[Rayfield: Sentivel doesn't recognise this heartbeat, so pings have stopped. Check the ping URL.]]break end f.wait(ah.
 period)end if ai[i]==j then ai[i]=nil end end)return true end return ah end)()end,[52]=function()local aa,ab,ac=a(52)
 local ad return(function(...)local ae,af,ag=ac(ab.Parent.imageCache),ac(ab.Parent.lucide),ac(ab.Parent.variables)type
-AvatarCallback=ae.AvatarCallback type PreloadCallback=ae.PreloadCallback local ah={}local function ai(aj:unknown):any if
-type(aj)~='string'then return nil end local ak,al=pcall(af.GetAsset,aj)return if ak and type(al)=='table'and type(al.Url
-)=='string'then al else nil end ah.rewrites=ae.rewrites ah.onBlock=nil::((unknown)->())?type PendingProperties={[string]
-:boolean}ah.pending={}::{[number]:{[Instance]:PendingProperties}}local aj,ak:{[string]:boolean}=false,{Image=true,
-HoverImage=true,PressedImage=true}local function al(am:unknown):number?if type(am)=='number'then return am elseif type(
-am)=='string'then return tonumber(string.match(am,'^rbxassetid://(%d+)$'))end return nil end local function am(b:unknown
-):string if ah.onBlock then ah.onBlock(b)end return''end function ah.preload(b:PreloadCallback?):(boolean,number)aj=
-false return ae.preload(function(c)aj=true table.clear(ah.pending)if b then b(c)end end)end function ah.avatar(b:number,
-c:AvatarCallback?):string if not ag.secureMode then return`rbxthumb://type=AvatarHeadShot&id={b}&w=48&h=48`end return ae
-.avatar(b,c)end function ah.assign(b:Instance,c:string,d:unknown)local e=b::any if not ak[c]then e[c]=d return end if c
-=='Image'then local f=ai(d)if f then e.Image=f.Url e.ImageRectSize=f.ImageRectSize or Vector2.new(0,0)e.ImageRectOffset=
-f.ImageRectOffset or Vector2.new(0,0)return end e.ImageRectSize=Vector2.new(0,0)e.ImageRectOffset=Vector2.new(0,0)end e[
-c]=ah.resolve(d)if ag.secureMode and not aj then local f=al(d)if f and not ah.rewrites[f]then local g=ah.pending[f]if
-not g then g=setmetatable({},{__mode='k'})::any ah.pending[f]=g end local h=g[b]if not h then h={}g[b]=h end h[c]=true
-end end end ae.onCached=function(b:number)local c=ah.pending[b]if not c then return end local d=ah.rewrites[b]if d then
-for e,f in c do if e.Parent then local g=e::any for h in f do g[h]=d end end end end ah.pending[b]=nil end function ah.
-resolve(b:unknown):string if b==nil or b==0 or b==''then return''end if type(b)=='string'then if string.sub(b,1,11)==
-'rbxasset://'then return b end if string.sub(b,1,11)=='rbxthumb://'then return if ag.secureMode then am(b)else b end
-local c=ai(b)if c then return c.Url end end local c:number?if type(b)=='number'then c=b elseif type(b)=='string'then c=
-tonumber(string.match(b,'^rbxassetid://(%d+)$'))end local d=if c then ah.rewrites[c]else nil if d then return d end if
-ag.secureMode then return am(b)end if type(b)=='number'then return'rbxassetid://'..b end if type(b)=='string'then return
-b end return am(b)end return ah end)()end,[53]=function()local aa,ab,ac=a(53)local ad return(function(...)local ae,af,ag
-,ah=ac(ab.Parent.filesystem),ac(ab.Parent.path),ac(ab.Parent.variables),ac(ab.Parent.constants)export type RewriteMap={[
+AvatarCallback=ae.AvatarCallback type PreloadCallback=ae.PreloadCallback local ah,ai={},{['globe-2']='globe',smile=
+'face-slightly-smiling',history='rotate-ccw'}local function aj(ak:unknown):any if type(ak)~='string'then return nil end
+local al=ai[ak]or ak local am,b=pcall(af.GetAsset,al)return if am and type(b)=='table'and type(b.Url)=='string'then b
+else nil end ah.rewrites=ae.rewrites ah.onBlock=nil::((unknown)->())?type PendingProperties={[string]:boolean}ah.pending
+={}::{[number]:{[Instance]:PendingProperties}}local ak,al:{[string]:boolean}=false,{Image=true,HoverImage=true,
+PressedImage=true}local function am(b:unknown):number?if type(b)=='number'then return b elseif type(b)=='string'then
+return tonumber(string.match(b,'^rbxassetid://(%d+)$'))end return nil end local function b(c:unknown):string if ah.
+onBlock then ah.onBlock(c)end return''end function ah.preload(c:PreloadCallback?):(boolean,number)ak=false return ae.
+preload(function(d)ak=true table.clear(ah.pending)if c then c(d)end end)end function ah.avatar(c:number,d:AvatarCallback
+?):string if not ag.secureMode then return`rbxthumb://type=AvatarHeadShot&id={c}&w=48&h=48`end return ae.avatar(c,d)end
+function ah.assign(c:Instance,d:string,e:unknown)local f=c::any if not al[d]then f[d]=e return end if d=='Image'then
+local g=aj(e)if g then f.Image=g.Url f.ImageRectSize=g.ImageRectSize or Vector2.new(0,0)f.ImageRectOffset=g.
+ImageRectOffset or Vector2.new(0,0)return end f.ImageRectSize=Vector2.new(0,0)f.ImageRectOffset=Vector2.new(0,0)end f[d]
+=ah.resolve(e)if ag.secureMode and not ak then local g=am(e)if g and not ah.rewrites[g]then local h=ah.pending[g]if not
+h then h=setmetatable({},{__mode='k'})::any ah.pending[g]=h end local i=h[c]if not i then i={}h[c]=i end i[d]=true end
+end end ae.onCached=function(c:number)local d=ah.pending[c]if not d then return end local e=ah.rewrites[c]if e then for
+f,g in d do if f.Parent then local h=f::any for i in g do h[i]=e end end end end ah.pending[c]=nil end function ah.
+resolve(c:unknown):string if c==nil or c==0 or c==''then return''end if type(c)=='string'then if string.sub(c,1,11)==
+'rbxasset://'then return c end if string.sub(c,1,11)=='rbxthumb://'then return if ag.secureMode then b(c)else c end
+local d=aj(c)if d then return d.Url end end local d:number?if type(c)=='number'then d=c elseif type(c)=='string'then d=
+tonumber(string.match(c,'^rbxassetid://(%d+)$'))end local e=if d then ah.rewrites[d]else nil if e then return e end if
+ag.secureMode then return b(c)end if type(c)=='number'then return'rbxassetid://'..c end if type(c)=='string'then return
+c end return b(c)end return ah end)()end,[53]=function()local aa,ab,ac=a(53)local ad return(function(...)local ae,af,ag,
+ah=ac(ab.Parent.filesystem),ac(ab.Parent.path),ac(ab.Parent.variables),ac(ab.Parent.constants)export type RewriteMap={[
 number]:string}export type CacheSettledCallback=(failed:number)->()export type PreloadCallback=CacheSettledCallback
 export type AvatarCallback=(uri:string)->()export type OnCachedCallback=(id:number)->()export type ThumbnailEntry={state
 :string?,imageUrl:string?}export type ThumbnailResponse={data:{ThumbnailEntry}?}local ai,aj,ak,al,am,b,c,d:{[number]:
@@ -4112,47 +4113,46 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{39,2,{'types'}},
-{40,1,{'utility'},{{64,2,{'path'}},{55,2,{'locale'}},{62,2,{'ordering'}},{42,2,{'assetResolver'}},{66,2,{
-'persistenceConfig'}},{56,2,{'lockable'}},{43,2,{'colors'}},{61,2,{'odometer'}},{49,2,{'fontManager'}},{65,2,{
-'persistence'}},{68,2,{'persistenceSettings'}},{53,2,{'imageCache'}},{52,2,{'image'}},{54,2,{'layouts'}},{72,2,{'sia'}},
-{51,2,{'heartbeat'}},{59,2,{'moveable'}},{69,2,{'persistenceWrite'}},{71,2,{'services'}},{74,2,{'variables'}},{75,2,{
-'windowSizing'}},{67,2,{'persistencePaths'}},{60,2,{'network'}},{58,2,{'lucide'}},{44,2,{'constants'}},{50,2,{
-'functions'}},{70,2,{'runtime'}},{46,2,{'filesystem'}},{73,2,{'textMetrics'}},{41,2,{'HapticEngine'}},{63,2,{
-'pageHeading'}},{47,2,{'filesystemManager'}},{57,2,{'log'}},{48,2,{'flagNames'}},{45,2,{'enums'}}}},{32,1,{'themes'},{{
-35,2,{'default'}},{34,2,{'cobalt'}},{33,2,{'amethyst'}},{38,2,{'rose'}},{36,2,{'ember'}},{37,2,{'frost'}}}},{3,1,{
-'components'},{{27,2,{'tag'}},{16,2,{'notification'}},{14,2,{'input'}},{26,2,{'tabSelector'}},{20,2,{'section'}},{13,2,{
-'group'}},{10,2,{'divider'}},{30,2,{'toggle'}},{12,2,{'dropdown'}},{31,2,{'window'}},{29,2,{'toast'}},{23,2,{'stat'}},{8
-,2,{'console'}},{18,2,{'progress'}},{28,2,{'text'}},{21,2,{'sidebar'}},{19,2,{'search'}},{5,2,{'button'}},{4,2,{'action'
-}},{9,2,{'descriptor'}},{11,2,{'drag'}},{25,2,{'tabSection'}},{7,2,{'colorpicker'}},{17,2,{'popup'}},{22,2,{'slider'}},{
-15,2,{'keybind'}},{24,2,{'tab'}},{6,2,{'chrome'}}}},{2,2,{'apollo'}}}}},'0.4.2','Rayfield',string,task,setmetatable,
-error,next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.
-remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(
-c,'@lune/task')if p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...
-)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={
-GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},
-GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}
-for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string',
-'boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do
-return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.
-Name==A then return B end B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)
-end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=
-function(G,...)if not y[G]then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F
-do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'
-and L~=M and not(L=='nil'and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...
-)end end local function B(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..
-' is not a valid (virtual) member of '..C..' "'..D..'"',3)end local function I(J)ah(
-'Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.__metatable=false K.__index=
-function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'then return E elseif C==
-'StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai,F do if N.Name==M then
-return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'then D=N elseif M==
-'Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true end elseif C==
-'StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if E~=nil then y[
-E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H and j(H,1)or J
-local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end end return L
-end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[G]=E local H=
-G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[F]if H and G
-=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
+{40,1,{'utility'},{{57,2,{'log'}},{49,2,{'fontManager'}},{52,2,{'image'}},{73,2,{'textMetrics'}},{66,2,{
+'persistenceConfig'}},{67,2,{'persistencePaths'}},{47,2,{'filesystemManager'}},{69,2,{'persistenceWrite'}},{71,2,{
+'services'}},{72,2,{'sia'}},{46,2,{'filesystem'}},{42,2,{'assetResolver'}},{43,2,{'colors'}},{75,2,{'windowSizing'}},{62
+,2,{'ordering'}},{64,2,{'path'}},{74,2,{'variables'}},{44,2,{'constants'}},{54,2,{'layouts'}},{51,2,{'heartbeat'}},{70,2
+,{'runtime'}},{55,2,{'locale'}},{41,2,{'HapticEngine'}},{65,2,{'persistence'}},{48,2,{'flagNames'}},{63,2,{'pageHeading'
+}},{61,2,{'odometer'}},{60,2,{'network'}},{59,2,{'moveable'}},{45,2,{'enums'}},{53,2,{'imageCache'}},{56,2,{'lockable'}}
+,{50,2,{'functions'}},{58,2,{'lucide'}},{68,2,{'persistenceSettings'}}}},{32,1,{'themes'},{{34,2,{'cobalt'}},{38,2,{
+'rose'}},{33,2,{'amethyst'}},{36,2,{'ember'}},{37,2,{'frost'}},{35,2,{'default'}}}},{3,1,{'components'},{{8,2,{'console'
+}},{18,2,{'progress'}},{13,2,{'group'}},{14,2,{'input'}},{30,2,{'toggle'}},{20,2,{'section'}},{10,2,{'divider'}},{31,2,{
+'window'}},{29,2,{'toast'}},{12,2,{'dropdown'}},{25,2,{'tabSection'}},{7,2,{'colorpicker'}},{5,2,{'button'}},{17,2,{
+'popup'}},{19,2,{'search'}},{28,2,{'text'}},{11,2,{'drag'}},{27,2,{'tag'}},{9,2,{'descriptor'}},{22,2,{'slider'}},{24,2,
+{'tab'}},{23,2,{'stat'}},{26,2,{'tabSelector'}},{21,2,{'sidebar'}},{6,2,{'chrome'}},{16,2,{'notification'}},{15,2,{
+'keybind'}},{4,2,{'action'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,
+coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
+function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p
+and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[
+2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},
+function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z
+)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)
+for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)
+local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,
+true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end
+B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do
+local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]
+then ah("Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N
+=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'
+and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B
+(C,D,E)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"',3
+)end local function I(J)ah('Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.
+__metatable=false K.__index=function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'
+then return E elseif C=='StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai
+,F do if N.Name==M then return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'
+then D=N elseif M=='Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true
+end elseif C=='StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if
+E~=nil then y[E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H
+and j(H,1)or J local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end
+end return L end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[
+G]=E local H=G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[
+F]if H and G=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
 '[^:]+:(%d+): (.+)')if not M or not h then return L..':*: '..(N or K)end M=f(M)local O=u[F]local P=h[O]local Q=M-P+1 if
 Q<0 then Q='?'end return L..':'..Q..': '..N end if G=='LocalScript'or G=='Script'then local K,L=d(I)if not K then ah(J(L
 ),0)end else local K={d(I)}local L=j(K,1)if not L then local M=j(K,1)ah(J(M),0)end v[F]=K return ak(K)end end function a
