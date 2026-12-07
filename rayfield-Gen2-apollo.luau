@@ -1,4 +1,4 @@
-\-- Apollo V2 bundle of Rayfield Gen2.
+-- Apollo V2 bundle of Rayfield Gen2.
 -- Copyright (c) 2026 Corridon Capital.
 -- Distributed under Mozilla Public License 2.0.
 -- Full license text: RAYFIELD-LICENSE.
