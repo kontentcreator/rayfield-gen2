@@ -2473,8 +2473,8 @@ AccentStroke=Color3.fromRGB(96,164,255),ToggleKnobOff=Color3.fromRGB(196,206,232
 ),DropdownHighlight=Color3.fromRGB(48,120,240),NeutralButton=Color3.fromRGB(40,48,78),NeutralButtonHover=Color3.fromRGB(
 54,64,100),NeutralButtonStroke=Color3.fromRGB(120,138,195)}end)()end,[35]=function()local aa,ab,ac=a(35)local ad return(
 function(...)local ae=ac(ab.Parent.Parent.utility.variables)return{CornerRoundness=UDim.new(0,26),WindowColor=
-ColorSequence.new(Color3.fromRGB(14,16,18)),WindowGradientTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,
-0.8),NumberSequenceKeypoint.new(0.12,0.85),NumberSequenceKeypoint.new(0.27,0.94),NumberSequenceKeypoint.new(0.4,1),
+ColorSequence.new(Color3.fromRGB(0,0,0)),WindowGradientTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.64
+),NumberSequenceKeypoint.new(0.08,0.78),NumberSequenceKeypoint.new(0.2,0.94),NumberSequenceKeypoint.new(0.34,1),
 NumberSequenceKeypoint.new(1,1)},ShadowColor=Color3.fromRGB(5,7,9),WindowStrokeTransparency=0.84,SidebarBackground=
 Color3.fromRGB(20,22,24),SidebarGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(27,29,31)),
 ColorSequenceKeypoint.new(1,Color3.fromRGB(16,18,20))},SidebarStroke=Color3.fromRGB(64,68,73),ElementStroke=Color3.
@@ -4190,31 +4190,31 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{40,1,{'utility'}
-,{{72,2,{'sia'}},{41,2,{'HapticEngine'}},{45,2,{'enums'}},{74,2,{'variables'}},{43,2,{'colors'}},{75,2,{'windowSizing'}}
-,{54,2,{'layouts'}},{61,2,{'odometer'}},{51,2,{'heartbeat'}},{44,2,{'constants'}},{73,2,{'textMetrics'}},{50,2,{
-'functions'}},{56,2,{'lockable'}},{70,2,{'runtime'}},{67,2,{'persistencePaths'}},{55,2,{'locale'}},{49,2,{'fontManager'}
-},{68,2,{'persistenceSettings'}},{60,2,{'network'}},{58,2,{'lucide'}},{53,2,{'imageCache'}},{48,2,{'flagNames'}},{42,2,{
-'assetResolver'}},{71,2,{'services'}},{47,2,{'filesystemManager'}},{59,2,{'moveable'}},{52,2,{'image'}},{57,2,{'log'}},{
-66,2,{'persistenceConfig'}},{65,2,{'persistence'}},{69,2,{'persistenceWrite'}},{62,2,{'ordering'}},{64,2,{'path'}},{46,2
-,{'filesystem'}},{63,2,{'pageHeading'}}}},{32,1,{'themes'},{{35,2,{'default'}},{38,2,{'rose'}},{33,2,{'amethyst'}},{37,2
-,{'frost'}},{34,2,{'cobalt'}},{36,2,{'ember'}}}},{2,2,{'apollo'}},{3,1,{'components'},{{7,2,{'colorpicker'}},{11,2,{
-'drag'}},{26,2,{'tabSelector'}},{12,2,{'dropdown'}},{19,2,{'search'}},{15,2,{'keybind'}},{30,2,{'toggle'}},{25,2,{
-'tabSection'}},{22,2,{'slider'}},{31,2,{'window'}},{8,2,{'console'}},{20,2,{'section'}},{29,2,{'toast'}},{17,2,{'popup'}
-},{18,2,{'progress'}},{13,2,{'group'}},{6,2,{'chrome'}},{27,2,{'tag'}},{24,2,{'tab'}},{23,2,{'stat'}},{21,2,{'sidebar'}}
-,{14,2,{'input'}},{10,2,{'divider'}},{28,2,{'text'}},{9,2,{'descriptor'}},{4,2,{'action'}},{5,2,{'button'}},{16,2,{
-'notification'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,
-script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)
-return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then
-af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]=
-'ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function
-(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A
-={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D
-in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]
-for D in ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end
-end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent
-end end},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,
-F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{32,1,{'themes'},
+{{33,2,{'amethyst'}},{38,2,{'rose'}},{36,2,{'ember'}},{35,2,{'default'}},{37,2,{'frost'}},{34,2,{'cobalt'}}}},{3,1,{
+'components'},{{5,2,{'button'}},{18,2,{'progress'}},{31,2,{'window'}},{28,2,{'text'}},{30,2,{'toggle'}},{29,2,{'toast'}}
+,{21,2,{'sidebar'}},{26,2,{'tabSelector'}},{10,2,{'divider'}},{8,2,{'console'}},{11,2,{'drag'}},{25,2,{'tabSection'}},{9
+,2,{'descriptor'}},{24,2,{'tab'}},{20,2,{'section'}},{6,2,{'chrome'}},{17,2,{'popup'}},{23,2,{'stat'}},{15,2,{'keybind'}
+},{22,2,{'slider'}},{27,2,{'tag'}},{19,2,{'search'}},{16,2,{'notification'}},{14,2,{'input'}},{7,2,{'colorpicker'}},{13,
+2,{'group'}},{12,2,{'dropdown'}},{4,2,{'action'}}}},{40,1,{'utility'},{{73,2,{'textMetrics'}},{59,2,{'moveable'}},{44,2,
+{'constants'}},{55,2,{'locale'}},{46,2,{'filesystem'}},{51,2,{'heartbeat'}},{65,2,{'persistence'}},{43,2,{'colors'}},{49
+,2,{'fontManager'}},{60,2,{'network'}},{47,2,{'filesystemManager'}},{41,2,{'HapticEngine'}},{48,2,{'flagNames'}},{67,2,{
+'persistencePaths'}},{70,2,{'runtime'}},{68,2,{'persistenceSettings'}},{53,2,{'imageCache'}},{56,2,{'lockable'}},{66,2,{
+'persistenceConfig'}},{42,2,{'assetResolver'}},{75,2,{'windowSizing'}},{74,2,{'variables'}},{54,2,{'layouts'}},{58,2,{
+'lucide'}},{57,2,{'log'}},{61,2,{'odometer'}},{71,2,{'services'}},{52,2,{'image'}},{45,2,{'enums'}},{69,2,{
+'persistenceWrite'}},{64,2,{'path'}},{63,2,{'pageHeading'}},{50,2,{'functions'}},{72,2,{'sia'}},{62,2,{'ordering'}}}},{
+39,2,{'types'}},{2,2,{'apollo'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,script
+,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i
+end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end
+end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3
+]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.
+Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,
+y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:
+GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in
+ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end end},
+FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end
+},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],
+C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
 "Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[
 1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and N)
 then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B(C,D,E
