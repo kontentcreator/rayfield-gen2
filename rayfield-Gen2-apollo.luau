@@ -159,94 +159,96 @@ _apolloParentTabName or H.name or''))local J=D==''or string.find(I,D,1,true)~=ni
 hidden and not u.minimised end end u.tabSearchEmpty.Visible=D~=''and E==0 end u:Connect(u.tabSearchInput:
 GetPropertyChangedSignal'Text',function()local D=u.tabSearchInput.Text u.tabSearchClear.Visible=D~=''u.
 _apolloFilterTabNames(D)end)u:Connect(u.tabSearchClear.MouseButton1Click,function()u.tabSearchInput.Text=''u.
-tabSearchInput:CaptureFocus()end)return true end local u={WindowColor=ColorSequence.new(Color3.fromRGB(10,10,12),Color3.
-fromRGB(35,12,16)),ElementGradient=ColorSequence.new(Color3.fromRGB(19,20,23),Color3.fromRGB(25,26,29)),ElementStroke=
-Color3.fromRGB(45,45,50),TabBackground=ColorSequence.new(Color3.fromRGB(42,25,28),Color3.fromRGB(25,20,22)),TabStroke=
-ColorSequence.new(Color3.fromRGB(95,48,54),Color3.fromRGB(52,38,41)),SliderProgress=ColorSequence.new(Color3.fromRGB(238
-,62,72),Color3.fromRGB(190,42,54)),AccentColor=Color3.fromRGB(235,64,72),AccentStroke=Color3.fromRGB(255,106,112),
-DropdownHighlight=Color3.fromRGB(235,64,72)}f.Themes={Default='Default',Crimson=u}function f.new(v)if v==nil and typeof(
-c)=='Instance'then local w,x=pcall(function()local w=c.Parent local x=if w and w:IsA'ModuleScript'then w else w and w:
-FindFirstChild'init'return x and d(x)or nil end)if w then v=x end end if type(v)~='table'or type(v.CreateWindow)~=
-'function'then error('ApolloV2.new expects the Rayfield Gen2 library table',2)end return setmetatable({Rayfield=v,
-Windows={}},f)end function f.CreateWindow(v,w)if type(w)=='string'then w={Name=w}end w=w or{}local x=w.theme or w.Theme
-or'Default'if type(x)=='string'then x=f.Themes[x]or x end local y=typeof(w.Size)=='UDim2'and w.Size or nil y=y or(
-typeof(w.size)=='UDim2'and w.size or nil)local z,A=tonumber(w.Width or w.width)or(y and y.X.Offset)or 620,tonumber(w.
-Height or w.height)or(y and y.Y.Offset)or 480 local B=v.Rayfield:CreateWindow{name=w.name or w.Name or'Oblivion',
-subtitle=w.subtitle or w.Subtitle or'Apollo V2',theme=x,icon=w.icon or w.Icon or'moon-star',showName=w.showName or w.
-ShowName or'Oblivion',showIcon=w.showIcon or w.ShowIcon or'moon-star',profile=w.profile or w.Profile or'Apollo V2',
-sidebarLayout=true,sidebarActions=w.sidebarActions or w.SidebarActions,size=UDim2.fromOffset(z,A),configuration=w.
-configuration or w.Configuration}if type(B.SetSize)=='function'then B:SetSize(z,A)end local C=B.CreateTab function B.
-CreateTab(D,E,F)if type(E)~='table'then E={name=tostring(E),icon=F}end local G=C(D,E)G._apolloWindow=D G.
-_apolloDescription=j(E,'description','Description')local H=G.Select function G.Select(I,J)local K,L=H(I,J),I.
-_apolloSearchSubtab if L and type(L.Select)=='function'then L:Select()end return K end if type(D._apolloFilterTabNames)
-=='function'and D.tabSearchInput.Text~=''then D._apolloFilterTabNames(D.tabSearchInput.Text)end return s(G)end function
-B.AddTab(D,E,F)if type(E)=='table'then return D:CreateTab(E)end return D:CreateTab{name=tostring(E or'Tab'),icon=F}end
-function B.AddSection(D,E,F)local G=type(E)=='table'and E or{name=tostring(E or'Section'),icon=F}return D:CreateSection(
-G)end function B.Toggle(D,E)if E==nil then E=D.hidden end if E then D:Show()else D:Hide()end return E end B.
-_apolloDialogs={}function B.AddDialog(D,E,F)if type(E)=='table'and F==nil then F=E E=j(F,'Id','Name','Title')end if
-type(F)~='table'then F={Title=tostring(F or'Dialog')}end local G=tostring(E or j(F,'Id','Name','Title')or'Dialog')local
-H=D._apolloDialogs[G]if H then H:Destroy()end local I=workspace.CurrentCamera local J=I and I.ViewportSize or Vector2.
-new(1280,720)local K,L,M,N=math.min(420,math.max(280,J.X-32)),D.theme and D.theme.AccentColor or Color3.fromRGB(235,64,
-72),Color3.fromRGB(14,15,18),D:Create('Frame',{Name='ApolloDialog_'..G,Size=UDim2.fromScale(1,1),BackgroundColor3=Color3
-.new(0,0,0),BackgroundTransparency=0.42,Visible=false,ZIndex=50,Parent=D.screenGui})local O,P=D:Create('TextButton',{
-Text='',AutoButtonColor=false,Size=UDim2.fromScale(1,1),BackgroundTransparency=1,ZIndex=50,Parent=N}),D:Create('Frame',{
-AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(K,196),BackgroundColor3=M,
-BorderSizePixel=0,ZIndex=51,Parent=N})D:Create('UICorner',{CornerRadius=UDim.new(0,14),Parent=P})D:Create('UIStroke',{
-Color=Color3.fromRGB(55,58,64),Transparency=0.3,Thickness=1,Parent=P})local Q,R=D:Create('TextLabel',{Text=tostring(j(F,
-'Title','Name')or G),TextSize=17,Font=Enum.Font.BuilderSansBold,TextColor3=Color3.fromRGB(241,242,245),Position=UDim2.
-fromOffset(18,17),Size=UDim2.new(1,-36,0,25),BackgroundTransparency=1,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=52,
-Parent=P}),D:Create('TextLabel',{Text=tostring(j(F,'Content','Description','Message')or''),TextSize=13,Font=Enum.Font.
-BuilderSans,TextColor3=Color3.fromRGB(158,161,168),Position=UDim2.fromOffset(18,52),Size=UDim2.new(1,-36,0,72),
-BackgroundTransparency=1,TextWrapped=true,TextYAlignment=Enum.TextYAlignment.Top,TextXAlignment=Enum.TextXAlignment.Left
-,ZIndex=52,Parent=P})local function S(T,U,V,W)local X=D:Create('TextButton',{Name=T,Text=U,TextSize=12,Font=Enum.Font.
-BuilderSansBold,TextColor3=Color3.fromRGB(245,246,248),Position=UDim2.new(V,0,1,-54),Size=UDim2.new(0.46,-6,0,38),
-BackgroundColor3=W,BorderSizePixel=0,AutoButtonColor=true,ZIndex=52,Parent=P})D:Create('UICorner',{CornerRadius=UDim.
-new(0,9),Parent=X})return X end local T,U,V,W=S('Cancel',tostring(F.CancelText or'Close'),0.04,Color3.fromRGB(31,33,37))
-,S('Confirm',tostring(F.ConfirmText or'Okay'),0.52,L),{Id=G,Instance=N,FooterButtons={},Connections={}},D local function 
-X(Y,Z)table.insert(V.Connections,D:Connect(Y,Z))end local function Y(Z,_)if type(Z)~='function'then return end local aa,
-ab=pcall(Z,V,_)if not aa then warn('Apollo V2 dialog callback failed: '..tostring(ab))end end local function aa()local
-ab={}for Z,_ in pairs(V.FooterButtons)do table.insert(ab,{Id=Z,Button=_})end table.sort(ab,function(Z,_)return Z.Button.
-LayoutOrder<_.Button.LayoutOrder end)local Z=#ab>0 P.Size=UDim2.fromOffset(K,Z and 250 or 196)T.Position=UDim2.new(0.04,
-0,1,Z and-82 or-54)U.Position=UDim2.new(0.52,0,1,Z and-82 or-54)local _=18 for ac,ad in ipairs(ab)do local ae=ad.Button
-ae.AnchorPoint=Vector2.new(1,1)ae.Position=UDim2.new(1,-_,1,-10)_+=ae.Size.X.Offset+8 end end function V.Show(ab)if N.
-Parent then N.Visible=true end return ab end function V.Hide(ab)N.Visible=false return ab end function V.Dismiss(ab,ac)
-ab:Hide()Y(F.OnDismiss,ac)return ab end function V.SetTitle(ab,ac)Q.Text=tostring(ac or'')return ab end function V.
-SetDescription(ab,ac)R.Text=tostring(ac or'')return ab end function V.SetButtonDisabled(ab,ac,ad)local ae=if ac==
-'Cancel'then T elseif ac=='Confirm'then U else ab.FooterButtons[ac]if ae then ae.Active=not ad ae.AutoButtonColor=not ad
-ae.TextTransparency=if ad then 0.5 else 0 end return ab end function V.AddFooterButton(ab,ac,ad)ad=ad or{}local ae=S(
-tostring(ac),tostring(ad.Text or ac),0.52,ad.Color or Color3.fromRGB(31,33,37))ae.Size=UDim2.fromOffset(ad.Width or 100,
-34)local Z=0 for _ in pairs(ab.FooterButtons)do Z+=1 end ae.LayoutOrder=ad.Order or(Z+1)ab.FooterButtons[ac]=ae aa()X(ae
-.Activated,function()Y(ad.Func or ad.Callback,ac)if ad.Dismiss~=false then ab:Dismiss(ac)end end)return ae end function
-V.RemoveFooterButton(ab,ac)local ad=ab.FooterButtons[ac]if ad then ab.FooterButtons[ac]=nil W:DestroySubtree(ad)aa()end
-return ab end function V.SetButtonOrder(ab,ac,ad)local ae=ab.FooterButtons[ac]if ae then ae.LayoutOrder=ad aa()end
-return ab end function V.Destroy(ab)for ac,ad in ab.Connections do if ad.Connected then W:Disconnect(ad)end end table.
-clear(ab.Connections)W:DestroySubtree(N)if W._apolloDialogs[G]==ab then W._apolloDialogs[G]=nil end end X(O.Activated,
-function()if F.OutsideClickDismiss~=false then V:Dismiss'Outside'end end)X(T.Activated,function()Y(F.OnCancel,'Cancel')
-if F.AutoDismiss~=false then V:Dismiss'Cancel'end end)X(U.Activated,function()Y(F.OnConfirm,'Confirm')if F.AutoDismiss~=
-false then V:Dismiss'Confirm'end end)local ab=game:GetService'UserInputService'X(ab.InputBegan,function(ac,ad)if N.
-Visible and not ad and ac.KeyCode==Enum.KeyCode.Escape and F.EscapeDismiss~=false then V:Dismiss'Escape'end end)for ac,
-ad in ipairs(F.FooterButtons or{})do local ae=ad.Id or ad.Name or ad.Text or'Action'V:AddFooterButton(ae,ad)end D.
-_apolloDialogs[G]=V return V end B.CreateDialog=B.AddDialog B.AddDialogue=B.AddDialog function B.SetChatResponder(aa,ab)
-assert(ab==nil or type(ab)=='function','SetChatResponder expects a function')aa._apolloChatResponder=ab return aa end
-function B.SetChatConfigProvider(aa,ab)assert(ab==nil or type(ab)=='table',
-'SetChatConfigProvider expects a provider table')aa._apolloChatConfigProvider=ab return aa end local aa=w.ChatResponder
-or w.chatResponder if aa~=nil then B:SetChatResponder(aa)end local ab=w.ChatConfigProvider or w.chatConfigProvider if ab
-~=nil then B:SetChatConfigProvider(ab)end B.Destroy=B.Unload B.SetTheme=B.ChangeTheme B._apolloV2=true local ac=t(B)if
-not B._apolloFilterTabNames then B._apolloFilterTabNames=function(ad)h.filterTabs(B,ad)end end if ac then local ad=B.
-_applyRailWidth if type(ad)=='function'then function B._applyRailWidth(ae,...)local D=ad(ae,...)if ae.
-_apolloReflowTabSearch then ae._apolloReflowTabSearch()end return D end end end local ad=B.Show function B.Show(ae,...)
-local D=ad(ae,...)task.delay(0.25,function()if not ae.unloaded and ae._apolloFilterTabNames and ae.tabSearchInput then
-ae._apolloFilterTabNames(ae.tabSearchInput.Text)end end)return D end function B.SetWidth(ae,D)D=tonumber(D)assert(D,
-'SetWidth expects a number')local E=ae._preferredSize and ae._preferredSize.Y or ae.size.Y.Offset if type(ae.SetSize)==
-'function'then ae:SetSize(D,E)else ae.size=UDim2.fromOffset(D,E)ae.main.Size=ae.size if type(ae._applyRailWidth)==
-'function'then ae:_applyRailWidth()end end return ae end table.insert(v.Windows,B)return B end return f end)()end,[4]=
-function()local aa,ab,ac=a(4)local ad return(function(...)local ae={}ae.__index=ae ae.__type='Action'local b=ab.Parent.
-Parent.utility local c,d,e=ac(b.variables),ac(b.log),ac(b.HapticEngine)function ae.new(f,g)g=if typeof(g)=='table'then g
-else{}local h=setmetatable({window=assert(f,'Missing argument #1 (Window expected)'),name=g.name or g.Name or'Action',
-icon=assert(g.icon or g.Icon,'Missing argument (Icon expected)'),callback=assert(g.callback or g.Callback,
-'Missing argument (Function expected)'),linkedTab=g.linkedTab or g.LinkedTab},ae)h.action=h.window:Create('Frame',{Name=
-h.name,BorderSizePixel=0,LayoutOrder=-(g.order or 0),Size=UDim2.fromOffset(24,24),BackgroundTransparency=1,Parent=h.
-window.actionContainer})h.iconLabel=h.window:Create('ImageLabel',{Image=h.icon,Size=UDim2.fromOffset(20,20),
+tabSearchInput:CaptureFocus()end)return true end local u={WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),
+WindowGradientColor=ColorSequence.new(Color3.fromRGB(235,64,72)),WindowGradientTransparency=NumberSequence.new{
+NumberSequenceKeypoint.new(0,0.64),NumberSequenceKeypoint.new(0.08,0.78),NumberSequenceKeypoint.new(0.2,0.94),
+NumberSequenceKeypoint.new(0.34,1),NumberSequenceKeypoint.new(1,1)},ElementGradient=ColorSequence.new(Color3.fromRGB(19,
+20,23),Color3.fromRGB(25,26,29)),ElementStroke=Color3.fromRGB(45,45,50),TabBackground=ColorSequence.new(Color3.fromRGB(
+42,25,28),Color3.fromRGB(25,20,22)),TabStroke=ColorSequence.new(Color3.fromRGB(95,48,54),Color3.fromRGB(52,38,41)),
+SliderProgress=ColorSequence.new(Color3.fromRGB(238,62,72),Color3.fromRGB(190,42,54)),AccentColor=Color3.fromRGB(235,64,
+72),AccentStroke=Color3.fromRGB(255,106,112),DropdownHighlight=Color3.fromRGB(235,64,72)}f.Themes={Default='Default',
+Crimson=u}function f.new(v)if v==nil and typeof(c)=='Instance'then local w,x=pcall(function()local w=c.Parent local x=if
+w and w:IsA'ModuleScript'then w else w and w:FindFirstChild'init'return x and d(x)or nil end)if w then v=x end end if
+type(v)~='table'or type(v.CreateWindow)~='function'then error('ApolloV2.new expects the Rayfield Gen2 library table',2)
+end return setmetatable({Rayfield=v,Windows={}},f)end function f.CreateWindow(v,w)if type(w)=='string'then w={Name=w}end
+w=w or{}local x=w.theme or w.Theme or'Default'if type(x)=='string'then x=f.Themes[x]or x end local y=typeof(w.Size)==
+'UDim2'and w.Size or nil y=y or(typeof(w.size)=='UDim2'and w.size or nil)local z,A=tonumber(w.Width or w.width)or(y and
+y.X.Offset)or 620,tonumber(w.Height or w.height)or(y and y.Y.Offset)or 480 local B=v.Rayfield:CreateWindow{name=w.name
+or w.Name or'Oblivion',subtitle=w.subtitle or w.Subtitle or'Apollo V2',theme=x,icon=w.icon or w.Icon or'moon-star',
+showName=w.showName or w.ShowName or'Oblivion',showIcon=w.showIcon or w.ShowIcon or'moon-star',profile=w.profile or w.
+Profile or'Apollo V2',sidebarLayout=true,sidebarActions=w.sidebarActions or w.SidebarActions,size=UDim2.fromOffset(z,A),
+configuration=w.configuration or w.Configuration}if type(B.SetSize)=='function'then B:SetSize(z,A)end local C=B.
+CreateTab function B.CreateTab(D,E,F)if type(E)~='table'then E={name=tostring(E),icon=F}end local G=C(D,E)G.
+_apolloWindow=D G._apolloDescription=j(E,'description','Description')local H=G.Select function G.Select(I,J)local K,L=H(
+I,J),I._apolloSearchSubtab if L and type(L.Select)=='function'then L:Select()end return K end if type(D.
+_apolloFilterTabNames)=='function'and D.tabSearchInput.Text~=''then D._apolloFilterTabNames(D.tabSearchInput.Text)end
+return s(G)end function B.AddTab(D,E,F)if type(E)=='table'then return D:CreateTab(E)end return D:CreateTab{name=
+tostring(E or'Tab'),icon=F}end function B.AddSection(D,E,F)local G=type(E)=='table'and E or{name=tostring(E or'Section')
+,icon=F}return D:CreateSection(G)end function B.Toggle(D,E)if E==nil then E=D.hidden end if E then D:Show()else D:Hide()
+end return E end B._apolloDialogs={}function B.AddDialog(D,E,F)if type(E)=='table'and F==nil then F=E E=j(F,'Id','Name',
+'Title')end if type(F)~='table'then F={Title=tostring(F or'Dialog')}end local G=tostring(E or j(F,'Id','Name','Title')or
+'Dialog')local H=D._apolloDialogs[G]if H then H:Destroy()end local I=workspace.CurrentCamera local J=I and I.
+ViewportSize or Vector2.new(1280,720)local K,L,M,N=math.min(420,math.max(280,J.X-32)),D.theme and D.theme.AccentColor or
+Color3.fromRGB(235,64,72),Color3.fromRGB(14,15,18),D:Create('Frame',{Name='ApolloDialog_'..G,Size=UDim2.fromScale(1,1),
+BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.42,Visible=false,ZIndex=50,Parent=D.screenGui})local O,P=D:
+Create('TextButton',{Text='',AutoButtonColor=false,Size=UDim2.fromScale(1,1),BackgroundTransparency=1,ZIndex=50,Parent=N
+}),D:Create('Frame',{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(K,196),
+BackgroundColor3=M,BorderSizePixel=0,ZIndex=51,Parent=N})D:Create('UICorner',{CornerRadius=UDim.new(0,14),Parent=P})D:
+Create('UIStroke',{Color=Color3.fromRGB(55,58,64),Transparency=0.3,Thickness=1,Parent=P})local Q,R=D:Create('TextLabel',
+{Text=tostring(j(F,'Title','Name')or G),TextSize=17,Font=Enum.Font.BuilderSansBold,TextColor3=Color3.fromRGB(241,242,245
+),Position=UDim2.fromOffset(18,17),Size=UDim2.new(1,-36,0,25),BackgroundTransparency=1,TextXAlignment=Enum.
+TextXAlignment.Left,ZIndex=52,Parent=P}),D:Create('TextLabel',{Text=tostring(j(F,'Content','Description','Message')or'')
+,TextSize=13,Font=Enum.Font.BuilderSans,TextColor3=Color3.fromRGB(158,161,168),Position=UDim2.fromOffset(18,52),Size=
+UDim2.new(1,-36,0,72),BackgroundTransparency=1,TextWrapped=true,TextYAlignment=Enum.TextYAlignment.Top,TextXAlignment=
+Enum.TextXAlignment.Left,ZIndex=52,Parent=P})local function S(T,U,V,W)local X=D:Create('TextButton',{Name=T,Text=U,
+TextSize=12,Font=Enum.Font.BuilderSansBold,TextColor3=Color3.fromRGB(245,246,248),Position=UDim2.new(V,0,1,-54),Size=
+UDim2.new(0.46,-6,0,38),BackgroundColor3=W,BorderSizePixel=0,AutoButtonColor=true,ZIndex=52,Parent=P})D:Create(
+'UICorner',{CornerRadius=UDim.new(0,9),Parent=X})return X end local T,U,V,W=S('Cancel',tostring(F.CancelText or'Close'),
+0.04,Color3.fromRGB(31,33,37)),S('Confirm',tostring(F.ConfirmText or'Okay'),0.52,L),{Id=G,Instance=N,FooterButtons={},
+Connections={}},D local function X(Y,Z)table.insert(V.Connections,D:Connect(Y,Z))end local function Y(Z,_)if type(Z)~=
+'function'then return end local aa,ab=pcall(Z,V,_)if not aa then warn('Apollo V2 dialog callback failed: '..tostring(ab)
+)end end local function aa()local ab={}for Z,_ in pairs(V.FooterButtons)do table.insert(ab,{Id=Z,Button=_})end table.
+sort(ab,function(Z,_)return Z.Button.LayoutOrder<_.Button.LayoutOrder end)local Z=#ab>0 P.Size=UDim2.fromOffset(K,Z and
+250 or 196)T.Position=UDim2.new(0.04,0,1,Z and-82 or-54)U.Position=UDim2.new(0.52,0,1,Z and-82 or-54)local _=18 for ac,
+ad in ipairs(ab)do local ae=ad.Button ae.AnchorPoint=Vector2.new(1,1)ae.Position=UDim2.new(1,-_,1,-10)_+=ae.Size.X.
+Offset+8 end end function V.Show(ab)if N.Parent then N.Visible=true end return ab end function V.Hide(ab)N.Visible=false
+return ab end function V.Dismiss(ab,ac)ab:Hide()Y(F.OnDismiss,ac)return ab end function V.SetTitle(ab,ac)Q.Text=
+tostring(ac or'')return ab end function V.SetDescription(ab,ac)R.Text=tostring(ac or'')return ab end function V.
+SetButtonDisabled(ab,ac,ad)local ae=if ac=='Cancel'then T elseif ac=='Confirm'then U else ab.FooterButtons[ac]if ae then
+ae.Active=not ad ae.AutoButtonColor=not ad ae.TextTransparency=if ad then 0.5 else 0 end return ab end function V.
+AddFooterButton(ab,ac,ad)ad=ad or{}local ae=S(tostring(ac),tostring(ad.Text or ac),0.52,ad.Color or Color3.fromRGB(31,33
+,37))ae.Size=UDim2.fromOffset(ad.Width or 100,34)local Z=0 for _ in pairs(ab.FooterButtons)do Z+=1 end ae.LayoutOrder=ad
+.Order or(Z+1)ab.FooterButtons[ac]=ae aa()X(ae.Activated,function()Y(ad.Func or ad.Callback,ac)if ad.Dismiss~=false then
+ab:Dismiss(ac)end end)return ae end function V.RemoveFooterButton(ab,ac)local ad=ab.FooterButtons[ac]if ad then ab.
+FooterButtons[ac]=nil W:DestroySubtree(ad)aa()end return ab end function V.SetButtonOrder(ab,ac,ad)local ae=ab.
+FooterButtons[ac]if ae then ae.LayoutOrder=ad aa()end return ab end function V.Destroy(ab)for ac,ad in ab.Connections do
+if ad.Connected then W:Disconnect(ad)end end table.clear(ab.Connections)W:DestroySubtree(N)if W._apolloDialogs[G]==ab
+then W._apolloDialogs[G]=nil end end X(O.Activated,function()if F.OutsideClickDismiss~=false then V:Dismiss'Outside'end
+end)X(T.Activated,function()Y(F.OnCancel,'Cancel')if F.AutoDismiss~=false then V:Dismiss'Cancel'end end)X(U.Activated,
+function()Y(F.OnConfirm,'Confirm')if F.AutoDismiss~=false then V:Dismiss'Confirm'end end)local ab=game:GetService
+'UserInputService'X(ab.InputBegan,function(ac,ad)if N.Visible and not ad and ac.KeyCode==Enum.KeyCode.Escape and F.
+EscapeDismiss~=false then V:Dismiss'Escape'end end)for ac,ad in ipairs(F.FooterButtons or{})do local ae=ad.Id or ad.Name
+or ad.Text or'Action'V:AddFooterButton(ae,ad)end D._apolloDialogs[G]=V return V end B.CreateDialog=B.AddDialog B.
+AddDialogue=B.AddDialog function B.SetChatResponder(aa,ab)assert(ab==nil or type(ab)=='function',
+'SetChatResponder expects a function')aa._apolloChatResponder=ab return aa end function B.SetChatConfigProvider(aa,ab)
+assert(ab==nil or type(ab)=='table','SetChatConfigProvider expects a provider table')aa._apolloChatConfigProvider=ab
+return aa end local aa=w.ChatResponder or w.chatResponder if aa~=nil then B:SetChatResponder(aa)end local ab=w.
+ChatConfigProvider or w.chatConfigProvider if ab~=nil then B:SetChatConfigProvider(ab)end B.Destroy=B.Unload B.SetTheme=
+B.ChangeTheme B._apolloV2=true local ac=t(B)if not B._apolloFilterTabNames then B._apolloFilterTabNames=function(ad)h.
+filterTabs(B,ad)end end if ac then local ad=B._applyRailWidth if type(ad)=='function'then function B._applyRailWidth(ae,
+...)local D=ad(ae,...)if ae._apolloReflowTabSearch then ae._apolloReflowTabSearch()end return D end end end local ad=B.
+Show function B.Show(ae,...)local D=ad(ae,...)task.delay(0.25,function()if not ae.unloaded and ae._apolloFilterTabNames
+and ae.tabSearchInput then ae._apolloFilterTabNames(ae.tabSearchInput.Text)end end)return D end function B.SetWidth(ae,D
+)D=tonumber(D)assert(D,'SetWidth expects a number')local E=ae._preferredSize and ae._preferredSize.Y or ae.size.Y.Offset
+if type(ae.SetSize)=='function'then ae:SetSize(D,E)else ae.size=UDim2.fromOffset(D,E)ae.main.Size=ae.size if type(ae.
+_applyRailWidth)=='function'then ae:_applyRailWidth()end end return ae end table.insert(v.Windows,B)return B end return
+f end)()end,[4]=function()local aa,ab,ac=a(4)local ad return(function(...)local ae={}ae.__index=ae ae.__type='Action'
+local b=ab.Parent.Parent.utility local c,d,e=ac(b.variables),ac(b.log),ac(b.HapticEngine)function ae.new(f,g)g=if
+typeof(g)=='table'then g else{}local h=setmetatable({window=assert(f,'Missing argument #1 (Window expected)'),name=g.
+name or g.Name or'Action',icon=assert(g.icon or g.Icon,'Missing argument (Icon expected)'),callback=assert(g.callback or
+g.Callback,'Missing argument (Function expected)'),linkedTab=g.linkedTab or g.LinkedTab},ae)h.action=h.window:Create(
+'Frame',{Name=h.name,BorderSizePixel=0,LayoutOrder=-(g.order or 0),Size=UDim2.fromOffset(24,24),BackgroundTransparency=1
+,Parent=h.window.actionContainer})h.iconLabel=h.window:Create('ImageLabel',{Image=h.icon,Size=UDim2.fromOffset(20,20),
 BorderSizePixel=0,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),BackgroundTransparency=1,
 ImageTransparency=1,Parent=h.action},{ImageColor3='ActionColor'})h.interact=h.window:Create('TextButton',{
 BackgroundTransparency=1,Size=UDim2.fromScale(1,1),BorderSizePixel=0,Position=UDim2.fromScale(0.5,0.5),AnchorPoint=
@@ -2032,103 +2034,104 @@ TabStroke=ColorSequence.new(E(C(G.TabBackground),0.4))end end local function G(H
 elseif typeof(H)=='string'then local I=g:FindFirstChild(string.lower(H))if I then return ac(I)end ak.warn(
 "Rayfield: unknown theme '"..H.."', using default")elseif H~=nil then ak.warn
 [[Rayfield: invalid theme (expected a built-in name or a theme table), using default]]end return ac(g.default)end local 
-function H(I)local J=ac(g.default)local K,L=table.clone(J),G(I)for M,N in L do K[M]=B(M,N)end if L~=J and L.WindowColor
-~=nil and L.WindowGradientColor==nil then K.WindowGradientColor=K.WindowColor K.WindowGradientTransparency=
-NumberSequence.new(0)end if typeof(I)=='table'then F(K,L)end local M=if typeof(I)=='table'then I else nil if not(M and(M
-.Font or M.font))then K.Font=f.brandFont(Enum.FontWeight.Medium)end if not(M and(M.TitleFont or M.titleFont))then K.
-TitleFont=f.brandFont(Enum.FontWeight.SemiBold)end return K end function h.new(I)I=if typeof(I)=='table'then I else{}if
-I.translations or I.Translations then aj.register(I.translations or I.Translations)end if I.translator or I.Translator
-then aj.translator=I.translator or I.Translator end aj.setActive(I.locale or I.Locale or aj.detect())local J=I.
-fallbackFont or I.FallbackFont if J then f.setFallbackFont(J)end local K,L=z(I.sidebarLayout or I.SidebarLayout or I.
-sidebarlayout),I.size or I.Size if typeof(L)=='UDim2'then L=Vector2.new(L.X.Offset,L.Y.Offset)else local M,N=tonumber(I.
-width or I.Width),tonumber(I.height or I.Height)if M or N then local O=am.profile(K.mode).defaultSize L=Vector2.new(M or
-O.X,N or O.Y)else L=nil end end local M=setmetatable({name=I.name or I.Name or'Rayfield Window',subheading=I.subtitle or
-I.Subtitle,layout=K,_preferredSize=L,size=w(K.mode,L),instances={},connections={},icon=I.icon or I.Icon,showName=I.
-showName or I.ShowName or'Rayfield',showIcon=I.showIcon or I.ShowIcon or ai.icons.rayfield,showIconOnly=I.showIconOnly
-or I.ShowIconOnly or false,sidebarActions=I.sidebarActions or I.SidebarActions or false,profileText=I.profile or I.
-Profile,themeProperties={},localeProperties={},tabs={},tabSections={},tags={},selectedTab=nil,theme=H(I.theme or I.Theme
-),controls={},configuration=(function()local M=I.configuration or I.Configuration if not M then return{}end return{
-autoSave=M.autoSave or M.AutoSave,autoLoad=M.autoLoad or M.AutoLoad,fileName=M.fileName or M.FileName,customFolder=M.
-customFolder or M.CustomFolder}end)()},h)M.Flags=setmetatable({},{__index=function(N,O)local P=M.controls[O]return P and
-P.value end,__newindex=function(N,O,P)local Q=M.controls[O]if not Q then ak.warn("Rayfield: no flag '"..tostring(O)..
-"' to set")return end Q:Set(P)end,__iter=function()local N return function()local O N,O=next(M.controls,N)if N then
-return N,O.value end return nil end end})M.settings={toggleKeybind=Enum.KeyCode.K,mouseOverride=true,keepOnScreen=true,
-welcomeToast=true,haptics=true,showProfile=false,usageAnalytics=true}M.screenGui=M:Create('ScreenGui',{Name=f.
-httpService:GenerateGUID(false),IgnoreGuiInset=true,ResetOnSpawn=false,Enabled=true,DisplayOrder=ai.displayOrder.window,
-ZIndexBehavior=Enum.ZIndexBehavior.Global,Parent=f.guiContainer})M.main=M:Create('Frame',{Name=M.name,ZIndex=1,
-AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.fromOffset((M.size.X.Offset-50),0),
-BackgroundTransparency=1,Visible=false,Parent=M.screenGui},{BackgroundColor3={'WindowColor',C}})M.drag=ac(ab.Parent.drag
-).new(M)M.windowCorner=M:Create('UICorner',{Parent=M.main},{CornerRadius='CornerRoundness'})M.windowGradientOverlay=M:
-Create('Frame',{Name='WindowGradientOverlay',Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),BackgroundColor3=
-Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=1,Parent=M.main})M.
-windowGradientOverlayCorner=M:Create('UICorner',{Parent=M.windowGradientOverlay},{CornerRadius='CornerRoundness'})M.
-windowStroke=M:Create('UIStroke',{Transparency=1,Parent=M.main},{Color='SurfaceStroke'})M.windowGradient=M:Create(
-'UIGradient',{Rotation=135,Offset=Vector2.new(0,0),Parent=M.windowGradientOverlay},{Color={'AccentColor',function(N)
-return ag.toColorSequence(M.theme.WindowGradientColor or N)end},Transparency={'WindowColor',function()return M.theme.
-WindowGradientTransparency or NumberSequence.new(0)end}})M.bottomFade=M:Create('Frame',{BackgroundColor3=Color3.fromRGB(
-255,255,255),BorderSizePixel=0,AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1),Size=M.layout.fadeSize,ZIndex=
-ai.zIndex.bottomFade,BackgroundTransparency=1,Parent=M.main})M.bottomFadeCorner=M:_roundCorners(M.bottomFade,M.layout.
-fadeCorners)M.bottomFadeGradient=M:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,0.2),Transparency=M.layout.
-fadeTransparency,Parent=M.bottomFade},{Color={'WindowColor',function(N)return ColorSequence.new(ag.toColorSequence(N).
-Keypoints[1].Value)end}})M.topbar=M:Create('Frame',{BackgroundTransparency=1,Size=UDim2.new(1,0,0,M.layout.topbarHeight)
-,Active=true,Parent=M.main})M.topContainer=M:Create('Frame',{Size=UDim2.new(0,300,0,24),Position=UDim2.new(0,25,0.5,0),
-AutomaticSize=Enum.AutomaticSize.Y,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,Parent=M.topbar})M.
-topContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,8),FillDirection=Enum.FillDirection.Horizontal,
-VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=Enum.
-SortOrder.LayoutOrder,Parent=M.topContainer})M.titleContainer=M:Create('Frame',{Size=UDim2.fromOffset(50,24),Position=
-UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.XY,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,
-LayoutOrder=1,Parent=M.topContainer})M.titleContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,3),FillDirection
-=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent
-=M.titleContainer})if M.name then M.title=M:Create('TextLabel',{Text=aj.t(M.name),FontFace=f.brandFont(Enum.FontWeight.
-Medium),Size=UDim2.fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=20,
-TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=M.titleContainer},{FontFace='Font',
-TextColor3='TitlingColor'})end if M.icon then M.topbarIcon=M:Create('ImageLabel',{Image=M.icon,BackgroundTransparency=1,
-Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent=M.topContainer},{ImageColor3='TitlingColor'})end if M.subheading
-then M.subtitle=M:Create('TextLabel',{Text=aj.t(M.subheading),Size=UDim2.fromOffset(50,12),AutomaticSize=Enum.
-AutomaticSize.X,BackgroundTransparency=1,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,
-TextTransparency=1,Parent=M.titleContainer},{TextColor3='TitlingColor',FontFace='Font'})end M.tagContainer=M:Create(
-'Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,25,0.5,0),Size=UDim2.fromOffset(50,24),AutomaticSize=Enum.
-AutomaticSize.XY,BackgroundTransparency=1,LayoutOrder=2,Visible=false,Parent=M.topContainer})M.tagContainerLayout=M:
-Create('UIListLayout',{Padding=UDim.new(0,5),FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.
-VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.tagContainer})M.windowShadow=M:CreateGlow(M.main,
-'ShadowColor',20,1)M.elements=M:Create('Frame',{Size=UDim2.new(1,0,1,-M.layout.chromeHeight),Position=UDim2.fromScale(1,
-1),AnchorPoint=Vector2.new(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,BackgroundTransparency=1,
-ClipsDescendants=true,Parent=M.main})M.elementsLayout=M:Create('UIPageLayout',{Padding=UDim.new(0,0),FillDirection=M.
-layout.pageDirection,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Center
-,SortOrder=Enum.SortOrder.LayoutOrder,ScrollWheelInputEnabled=false,GamepadInputEnabled=false,TouchInputEnabled=false,
-EasingStyle=Enum.EasingStyle.Exponential,TweenTime=0.4,Parent=M.elements})if M.layout.mode=='sidebar'then e.build(M,M.
-layout)e.applyWidth(M,b.railWidthFor(M.layout,M.size.X.Offset))else M.tabList=M:Create('ScrollingFrame',{Name='Tabs',
-Active=true,Size=UDim2.new(1,0,0,M.layout.tabStripHeight),Position=UDim2.new(0.5,0,0,M.layout.tabStripTop),AnchorPoint=
-Vector2.new(0.5,0),BackgroundTransparency=1,AutomaticCanvasSize=Enum.AutomaticSize.X,CanvasSize=UDim2.new(0,0,0,0),
-ScrollBarThickness=0,ScrollBarImageTransparency=1,ScrollingDirection=Enum.ScrollingDirection.X,Parent=M.main})M.
-tabListLayout=M:Create('UIListLayout',{Padding=UDim.new(0,7),FillDirection=Enum.FillDirection.Horizontal,
-VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=Enum.
-SortOrder.LayoutOrder,Parent=M.tabList})M:Create('UIPadding',{PaddingLeft=UDim.new(0,22),PaddingRight=UDim.new(0,10),
-Parent=M.tabList})end M.actionContainer=M:Create('Frame',{AnchorPoint=Vector2.new(1,0.5),AutomaticSize=Enum.
-AutomaticSize.X,Size=UDim2.fromOffset(0,24),Position=UDim2.new(1,-20,0.5,0),BackgroundTransparency=1,Parent=M.topbar})M.
-actionsListLayout=M:Create('UIListLayout',{Padding=UDim.new(0,5),FillDirection=Enum.FillDirection.Horizontal,
-VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Right,SortOrder=Enum.
-SortOrder.LayoutOrder,Parent=M.actionContainer})M.rfSettings=M:CreateTab{name='Rayfield Settings',customOrder=1000,
-neglectSelector=true,forgetState=true}ac(ab.Parent.action).new(M,{name='Close',icon=ai.icons.close,order=1,callback=
-function()M:ToggleHide()end})M.minimiseAction=ac(ab.Parent.action).new(M,{name='Minimise',icon=ai.icons.minimise,order=2
-,callback=function()M:ToggleMinimise()end})M.settingsAction=ac(ab.Parent.action).new(M,{name='Settings',icon=ai.icons.
-settings,order=3,linkedTab=M.rfSettings,callback=function()M.rfSettings:Select()end})d.build(M)M:_applyRailWidth()if M.
-layout.mode=='sidebar'and not M.sidebarActions then M.minimiseAction.action.Visible=false M.settingsAction.action.
-Visible=false M.searchAction.action.Visible=false end M.unloaded=false M.minimised=false M.hidden=true M.animating=false
-M._revealing=false M.hasShownOnce=false M._collapsedShown=false M:LoadSettings()if M.layout.mode=='sidebar'then local N=
-I.showProfile if N==nil then N=I.ShowProfile end if type(N)=='boolean'then M.settings.showProfile=N end if M.hideHintKey
-then M.hideHintKey.Text=M.settings.toggleKeybind.Name end e.reflowProfile(M)e.setSubtitle(M,M.profileText)end al.
-setContainer(M.screenGui)al.setEnabled(M.settings.haptics)M:_siaStart(I)c.buildCollapsedFace(M)M:_bindKeybind()M:
-_bindMouseOverride()M:_bindTopbarDrag()M:_watchViewport()M:_buildSettingsUI()M:_syncLiveAnimation()return M end function
-h._syncLiveAnimation(I)if not I.theme.LiveAnimation then I._liveAnimating=false return end if I._liveAnimating then
-return end I._liveAnimating=true I._liveGeneration=(I._liveGeneration or 0)+1 local J=I._liveGeneration task.spawn(
-function()local K,L=true,TweenInfo.new(10,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)while I._liveGeneration==J and
-I._liveAnimating and not I.unloaded do local M=f.tweenService:Create(I.windowGradient,L,{Offset=Vector2.new(if K then
-0.4 else-0.2,0),Rotation=(if K then 220 else 280)})I._liveTween=M M:Play()M.Completed:Wait()K=not K end if I.
-_liveGeneration==J then I._liveAnimating=false I._liveTween=nil end end)end function h.ChangeTheme(I,J)local K=if
-typeof(J)=='table'then J else H(J)for L,M in K do I.theme[L]=B(L,M)end if typeof(J)=='table'then F(I.theme,K)end for L,M
-in I.themeProperties do for N,O in M do local P=if typeof(O)=='table'then O[2](I.theme[O[1] ])else I.theme[O]if typeof(P
-)=='Color3'or typeof(P)=='number'then f.tweenService:Create(L,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.
+function H(I)local J=ac(g.default)local K,L=table.clone(J),G(I)for M,N in L do K[M]=B(M,N)end if typeof(I)=='table'and L
+~=J and L.WindowColor~=nil and L.WindowGradientColor==nil then K.WindowGradientColor=K.WindowColor K.
+WindowGradientTransparency=NumberSequence.new(0)end if typeof(I)=='table'then F(K,L)end local M=if typeof(I)=='table'
+then I else nil if not(M and(M.Font or M.font))then K.Font=f.brandFont(Enum.FontWeight.Medium)end if not(M and(M.
+TitleFont or M.titleFont))then K.TitleFont=f.brandFont(Enum.FontWeight.SemiBold)end return K end function h.new(I)I=if
+typeof(I)=='table'then I else{}if I.translations or I.Translations then aj.register(I.translations or I.Translations)end
+if I.translator or I.Translator then aj.translator=I.translator or I.Translator end aj.setActive(I.locale or I.Locale or
+aj.detect())local J=I.fallbackFont or I.FallbackFont if J then f.setFallbackFont(J)end local K,L=z(I.sidebarLayout or I.
+SidebarLayout or I.sidebarlayout),I.size or I.Size if typeof(L)=='UDim2'then L=Vector2.new(L.X.Offset,L.Y.Offset)else
+local M,N=tonumber(I.width or I.Width),tonumber(I.height or I.Height)if M or N then local O=am.profile(K.mode).
+defaultSize L=Vector2.new(M or O.X,N or O.Y)else L=nil end end local M=setmetatable({name=I.name or I.Name or
+'Rayfield Window',subheading=I.subtitle or I.Subtitle,layout=K,_preferredSize=L,size=w(K.mode,L),instances={},
+connections={},icon=I.icon or I.Icon,showName=I.showName or I.ShowName or'Rayfield',showIcon=I.showIcon or I.ShowIcon or
+ai.icons.rayfield,showIconOnly=I.showIconOnly or I.ShowIconOnly or false,sidebarActions=I.sidebarActions or I.
+SidebarActions or false,profileText=I.profile or I.Profile,themeProperties={},localeProperties={},tabs={},tabSections={}
+,tags={},selectedTab=nil,theme=H(I.theme or I.Theme),controls={},configuration=(function()local M=I.configuration or I.
+Configuration if not M then return{}end return{autoSave=M.autoSave or M.AutoSave,autoLoad=M.autoLoad or M.AutoLoad,
+fileName=M.fileName or M.FileName,customFolder=M.customFolder or M.CustomFolder}end)()},h)M.Flags=setmetatable({},{
+__index=function(N,O)local P=M.controls[O]return P and P.value end,__newindex=function(N,O,P)local Q=M.controls[O]if not
+Q then ak.warn("Rayfield: no flag '"..tostring(O).."' to set")return end Q:Set(P)end,__iter=function()local N return
+function()local O N,O=next(M.controls,N)if N then return N,O.value end return nil end end})M.settings={toggleKeybind=
+Enum.KeyCode.K,mouseOverride=true,keepOnScreen=true,welcomeToast=true,haptics=true,showProfile=false,usageAnalytics=true
+}M.screenGui=M:Create('ScreenGui',{Name=f.httpService:GenerateGUID(false),IgnoreGuiInset=true,ResetOnSpawn=false,Enabled
+=true,DisplayOrder=ai.displayOrder.window,ZIndexBehavior=Enum.ZIndexBehavior.Global,Parent=f.guiContainer})M.main=M:
+Create('Frame',{Name=M.name,ZIndex=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.
+fromOffset((M.size.X.Offset-50),0),BackgroundTransparency=1,Visible=false,Parent=M.screenGui},{BackgroundColor3={
+'WindowColor',C}})M.drag=ac(ab.Parent.drag).new(M)M.windowCorner=M:Create('UICorner',{Parent=M.main},{CornerRadius=
+'CornerRoundness'})M.windowGradientOverlay=M:Create('Frame',{Name='WindowGradientOverlay',Position=UDim2.fromScale(0,0),
+Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderSizePixel=0,ZIndex
+=1,Parent=M.main})M.windowGradientOverlayCorner=M:Create('UICorner',{Parent=M.windowGradientOverlay},{CornerRadius=
+'CornerRoundness'})M.windowStroke=M:Create('UIStroke',{Transparency=1,Parent=M.main},{Color='SurfaceStroke'})M.
+windowGradient=M:Create('UIGradient',{Rotation=135,Offset=Vector2.new(0,0),Parent=M.windowGradientOverlay},{Color={
+'AccentColor',function(N)return ag.toColorSequence(M.theme.WindowGradientColor or N)end},Transparency={'WindowColor',
+function()return M.theme.WindowGradientTransparency or NumberSequence.new(0)end}})M.bottomFade=M:Create('Frame',{
+BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1
+),Size=M.layout.fadeSize,ZIndex=ai.zIndex.bottomFade,BackgroundTransparency=1,Parent=M.main})M.bottomFadeCorner=M:
+_roundCorners(M.bottomFade,M.layout.fadeCorners)M.bottomFadeGradient=M:Create('UIGradient',{Rotation=270,Offset=Vector2.
+new(0,0.2),Transparency=M.layout.fadeTransparency,Parent=M.bottomFade},{Color={'WindowColor',function(N)return
+ColorSequence.new(ag.toColorSequence(N).Keypoints[1].Value)end}})M.topbar=M:Create('Frame',{BackgroundTransparency=1,
+Size=UDim2.new(1,0,0,M.layout.topbarHeight),Active=true,Parent=M.main})M.topContainer=M:Create('Frame',{Size=UDim2.new(0
+,300,0,24),Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.Y,AnchorPoint=Vector2.new(0,0.5),
+BackgroundTransparency=1,Parent=M.topbar})M.topContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,8),
+FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
+HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.topContainer})M.titleContainer=M:Create('Frame',{
+Size=UDim2.fromOffset(50,24),Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.XY,AnchorPoint=Vector2.new(
+0,0.5),BackgroundTransparency=1,LayoutOrder=1,Parent=M.topContainer})M.titleContainerLayout=M:Create('UIListLayout',{
+Padding=UDim.new(0,3),FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment.Center,
+SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.titleContainer})if M.name then M.title=M:Create('TextLabel',{Text=aj.t(M.
+name),FontFace=f.brandFont(Enum.FontWeight.Medium),Size=UDim2.fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.X,
+BackgroundTransparency=1,TextSize=20,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=
+M.titleContainer},{FontFace='Font',TextColor3='TitlingColor'})end if M.icon then M.topbarIcon=M:Create('ImageLabel',{
+Image=M.icon,BackgroundTransparency=1,Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent=M.topContainer},{
+ImageColor3='TitlingColor'})end if M.subheading then M.subtitle=M:Create('TextLabel',{Text=aj.t(M.subheading),Size=UDim2
+.fromOffset(50,12),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=12,TextXAlignment=Enum.
+TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=M.titleContainer},{TextColor3='TitlingColor',FontFace=
+'Font'})end M.tagContainer=M:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,25,0.5,0),Size=UDim2.
+fromOffset(50,24),AutomaticSize=Enum.AutomaticSize.XY,BackgroundTransparency=1,LayoutOrder=2,Visible=false,Parent=M.
+topContainer})M.tagContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,5),FillDirection=Enum.FillDirection.
+Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.tagContainer})M
+.windowShadow=M:CreateGlow(M.main,'ShadowColor',20,1)M.elements=M:Create('Frame',{Size=UDim2.new(1,0,1,-M.layout.
+chromeHeight),Position=UDim2.fromScale(1,1),AnchorPoint=Vector2.new(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),
+BorderSizePixel=0,BackgroundTransparency=1,ClipsDescendants=true,Parent=M.main})M.elementsLayout=M:Create('UIPageLayout'
+,{Padding=UDim.new(0,0),FillDirection=M.layout.pageDirection,VerticalAlignment=Enum.VerticalAlignment.Center,
+HorizontalAlignment=Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,ScrollWheelInputEnabled=false,
+GamepadInputEnabled=false,TouchInputEnabled=false,EasingStyle=Enum.EasingStyle.Exponential,TweenTime=0.4,Parent=M.
+elements})if M.layout.mode=='sidebar'then e.build(M,M.layout)e.applyWidth(M,b.railWidthFor(M.layout,M.size.X.Offset))
+else M.tabList=M:Create('ScrollingFrame',{Name='Tabs',Active=true,Size=UDim2.new(1,0,0,M.layout.tabStripHeight),Position
+=UDim2.new(0.5,0,0,M.layout.tabStripTop),AnchorPoint=Vector2.new(0.5,0),BackgroundTransparency=1,AutomaticCanvasSize=
+Enum.AutomaticSize.X,CanvasSize=UDim2.new(0,0,0,0),ScrollBarThickness=0,ScrollBarImageTransparency=1,ScrollingDirection=
+Enum.ScrollingDirection.X,Parent=M.main})M.tabListLayout=M:Create('UIListLayout',{Padding=UDim.new(0,7),FillDirection=
+Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
+HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.tabList})M:Create('UIPadding',{PaddingLeft=UDim.
+new(0,22),PaddingRight=UDim.new(0,10),Parent=M.tabList})end M.actionContainer=M:Create('Frame',{AnchorPoint=Vector2.new(
+1,0.5),AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.fromOffset(0,24),Position=UDim2.new(1,-20,0.5,0),
+BackgroundTransparency=1,Parent=M.topbar})M.actionsListLayout=M:Create('UIListLayout',{Padding=UDim.new(0,5),
+FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
+HorizontalAlignment.Right,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.actionContainer})M.rfSettings=M:CreateTab{name=
+'Rayfield Settings',customOrder=1000,neglectSelector=true,forgetState=true}ac(ab.Parent.action).new(M,{name='Close',icon
+=ai.icons.close,order=1,callback=function()M:ToggleHide()end})M.minimiseAction=ac(ab.Parent.action).new(M,{name=
+'Minimise',icon=ai.icons.minimise,order=2,callback=function()M:ToggleMinimise()end})M.settingsAction=ac(ab.Parent.action
+).new(M,{name='Settings',icon=ai.icons.settings,order=3,linkedTab=M.rfSettings,callback=function()M.rfSettings:Select()
+end})d.build(M)M:_applyRailWidth()if M.layout.mode=='sidebar'and not M.sidebarActions then M.minimiseAction.action.
+Visible=false M.settingsAction.action.Visible=false M.searchAction.action.Visible=false end M.unloaded=false M.minimised
+=false M.hidden=true M.animating=false M._revealing=false M.hasShownOnce=false M._collapsedShown=false M:LoadSettings()
+if M.layout.mode=='sidebar'then local N=I.showProfile if N==nil then N=I.ShowProfile end if type(N)=='boolean'then M.
+settings.showProfile=N end if M.hideHintKey then M.hideHintKey.Text=M.settings.toggleKeybind.Name end e.reflowProfile(M)
+e.setSubtitle(M,M.profileText)end al.setContainer(M.screenGui)al.setEnabled(M.settings.haptics)M:_siaStart(I)c.
+buildCollapsedFace(M)M:_bindKeybind()M:_bindMouseOverride()M:_bindTopbarDrag()M:_watchViewport()M:_buildSettingsUI()M:
+_syncLiveAnimation()return M end function h._syncLiveAnimation(I)if not I.theme.LiveAnimation then I._liveAnimating=
+false return end if I._liveAnimating then return end I._liveAnimating=true I._liveGeneration=(I._liveGeneration or 0)+1
+local J=I._liveGeneration task.spawn(function()local K,L=true,TweenInfo.new(10,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out)while I._liveGeneration==J and I._liveAnimating and not I.unloaded do local M=f.tweenService:Create(
+I.windowGradient,L,{Offset=Vector2.new(if K then 0.4 else-0.2,0),Rotation=(if K then 220 else 280)})I._liveTween=M M:
+Play()M.Completed:Wait()K=not K end if I._liveGeneration==J then I._liveAnimating=false I._liveTween=nil end end)end
+function h.ChangeTheme(I,J)local K=if typeof(J)=='table'then J else H(J)if typeof(J)~='table'then for L in I.theme do if
+K[L]==nil then I.theme[L]=nil end end end for L,M in K do I.theme[L]=B(L,M)end if typeof(J)=='table'then F(I.theme,K)end
+for L,M in I.themeProperties do for N,O in M do local P=if typeof(O)=='table'then O[2](I.theme[O[1] ])else I.theme[O]if
+typeof(P)=='Color3'or typeof(P)=='number'then f.tweenService:Create(L,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.
 EasingDirection.Out),{[N]=P}):Play()else L[N]=P end end end if I.hidden then I._themeRefreshPending=true else I:
 _refreshElementThemes()end I:_syncLiveAnimation()end function h._refreshElementThemes(I)for J,K in I.tabs do for L,M in
 K.elements do if M._refreshTheme then M:_refreshTheme()end end end end function h.CreateTab(I,J)assert(not I.unloaded,
@@ -2449,55 +2452,53 @@ true if J._sia then J._sia:window'close'end al.teardown()al.releaseContainer(J.s
 _liveTween:Cancel()J._liveTween=nil end for K=#J.connections,1,-1 do J.connections[K]:Disconnect()end for K=#J.instances
 ,1,-1 do J.instances[K]:Destroy()end table.clear(J.connections)table.clear(J.instances)table.clear(J.themeProperties)
 table.clear(J.localeProperties)table.clear(J.controls)table.clear(J.tabs)end return h end)()end,[33]=function()local aa,
-ab,ac=a(33)local ad return(function(...)return{WindowColor=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(
-22,16,32)),ColorSequenceKeypoint.new(1,Color3.fromRGB(30,22,46))},ShadowColor=Color3.fromRGB(12,6,22),ElementStroke=
-Color3.fromRGB(54,42,74),ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(32,24,48)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(36,28,54))},ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.
-new(0,Color3.fromRGB(72,58,104)),ColorSequenceKeypoint.new(1,Color3.fromRGB(88,72,124))},ElementStrokeHover=Color3.
-fromRGB(84,68,118),TabBackground=ColorSequence.new(Color3.fromRGB(54,42,80),Color3.fromRGB(34,26,52)),TabStroke=
-ColorSequence.new(Color3.fromRGB(88,70,128),Color3.fromRGB(54,42,80)),SliderBackground=Color3.fromRGB(46,36,68),
-SliderBackgroundHover=Color3.fromRGB(60,48,90),SliderProgress=ColorSequence.new(Color3.fromRGB(170,112,248),Color3.
-fromRGB(138,80,224)),AccentColor=Color3.fromRGB(168,110,246),AccentStroke=Color3.fromRGB(200,154,255),ToggleKnobOff=
-Color3.fromRGB(224,214,236),StatBackground=Color3.fromRGB(24,18,38),DropdownHighlight=Color3.fromRGB(168,110,246),
-NeutralButton=Color3.fromRGB(46,36,68),NeutralButtonHover=Color3.fromRGB(60,48,90),NeutralButtonStroke=Color3.fromRGB(
-140,116,190)}end)()end,[34]=function()local aa,ab,ac=a(34)local ad return(function(...)return{WindowColor=ColorSequence.
-new{ColorSequenceKeypoint.new(0,Color3.fromRGB(12,16,34)),ColorSequenceKeypoint.new(1,Color3.fromRGB(20,26,50))},
-ShadowColor=Color3.fromRGB(6,8,20),ElementStroke=Color3.fromRGB(44,52,82),ElementGradient=ColorSequence.new{
-ColorSequenceKeypoint.new(0,Color3.fromRGB(26,32,58)),ColorSequenceKeypoint.new(1,Color3.fromRGB(30,38,66))},
-ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(56,66,104)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(70,82,124))},ElementStrokeHover=Color3.fromRGB(64,76,116),TabBackground=ColorSequence.new(Color3.
-fromRGB(48,58,92),Color3.fromRGB(30,38,64)),TabStroke=ColorSequence.new(Color3.fromRGB(78,92,140),Color3.fromRGB(48,58,
-92)),SliderBackground=Color3.fromRGB(40,48,78),SliderBackgroundHover=Color3.fromRGB(54,64,100),SliderProgress=
-ColorSequence.new(Color3.fromRGB(64,132,248),Color3.fromRGB(42,104,224)),AccentColor=Color3.fromRGB(48,120,240),
-AccentStroke=Color3.fromRGB(96,164,255),ToggleKnobOff=Color3.fromRGB(196,206,232),StatBackground=Color3.fromRGB(20,26,48
-),DropdownHighlight=Color3.fromRGB(48,120,240),NeutralButton=Color3.fromRGB(40,48,78),NeutralButtonHover=Color3.fromRGB(
-54,64,100),NeutralButtonStroke=Color3.fromRGB(120,138,195)}end)()end,[35]=function()local aa,ab,ac=a(35)local ad return(
-function(...)local ae=ac(ab.Parent.Parent.utility.variables)return{CornerRoundness=UDim.new(0,26),WindowColor=
-ColorSequence.new(Color3.fromRGB(0,0,0)),WindowGradientTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.64
-),NumberSequenceKeypoint.new(0.08,0.78),NumberSequenceKeypoint.new(0.2,0.94),NumberSequenceKeypoint.new(0.34,1),
-NumberSequenceKeypoint.new(1,1)},ShadowColor=Color3.fromRGB(5,7,9),WindowStrokeTransparency=0.84,SidebarBackground=
-Color3.fromRGB(20,22,24),SidebarGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(27,29,31)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(16,18,20))},SidebarStroke=Color3.fromRGB(64,68,73),ElementStroke=Color3.
-fromRGB(37,40,44),ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(19,21,24)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(23,25,28))},ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.
-new(0,Color3.fromRGB(42,45,49)),ColorSequenceKeypoint.new(1,Color3.fromRGB(53,57,61))},TabColor=Color3.fromRGB(255,255,
-255),TabBackground=ColorSequence.new(Color3.fromRGB(52,56,60),Color3.fromRGB(37,40,44)),TabStroke=ColorSequence.new(
-Color3.fromRGB(91,96,102),Color3.fromRGB(57,61,66)),SliderBackground=Color3.fromRGB(43,46,50),SliderBackgroundHover=
-Color3.fromRGB(58,62,67),SliderProgress=ColorSequence.new(Color3.fromRGB(245,247,249),Color3.fromRGB(194,199,204)),
-SliderStroke=Color3.fromRGB(255,255,255),ActionColor=Color3.fromRGB(255,255,255),TitleFont=ae.brandFont(Enum.FontWeight.
-SemiBold),Font=ae.brandFont(Enum.FontWeight.Medium),ContentColor=Color3.fromRGB(255,255,255),LiveAnimation=false,
-DarkToggleOverlay=true,ElementTransparency=0,ElementStrokeTransparency=0,ElementStrokeHoverTransparency=0,
-ElementStrokeHover=Color3.fromRGB(68,73,78),ElementCornerRadius=UDim.new(0,12),ElementTextHoverColor=Color3.fromRGB(255,
-255,255),TitlingColor=Color3.fromRGB(255,255,255),DropdownHighlight=Color3.fromRGB(255,255,255),AccentColor=Color3.
-fromRGB(238,241,244),AccentStroke=Color3.fromRGB(255,255,255),AccentGlow=0.82,StatBackground=Color3.fromRGB(20,22,25),
-SliderHandle=Color3.fromRGB(255,255,255),PillCornerRadius=UDim.new(1,0),ToggleTrack=Color3.fromRGB(0,0,0),
-ToggleTrackTransparency=0.72,ToggleKnobOff=Color3.fromRGB(255,255,255),ToggleKnobOffTransparency=0.8,FieldBackground=
-Color3.fromRGB(255,255,255),FieldTransparency=0.9,FieldGlow=Color3.fromRGB(255,255,255),PlaceholderColor=Color3.fromRGB(
-151,156,163),SurfaceStroke=Color3.fromRGB(112,117,123),NeutralButton=Color3.fromRGB(35,38,42),NeutralButtonHover=Color3.
-fromRGB(51,55,59),NeutralButtonStroke=Color3.fromRGB(126,131,137),ErrorColor=Color3.fromRGB(185,50,50),ErrorStrokeColor=
-Color3.fromRGB(240,75,75)}end)()end,[36]=function()local aa,ab,ac=a(36)local ad return(function(...)return{WindowColor=
-ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(22,18,16)),ColorSequenceKeypoint.new(1,Color3.fromRGB(32,27
-,23))},ShadowColor=Color3.fromRGB(16,12,8),ElementStroke=Color3.fromRGB(54,46,40),ElementGradient=ColorSequence.new{
+ab,ac=a(33)local ad return(function(...)return{WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),ShadowColor=Color3.
+fromRGB(12,6,22),ElementStroke=Color3.fromRGB(54,42,74),ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,
+Color3.fromRGB(32,24,48)),ColorSequenceKeypoint.new(1,Color3.fromRGB(36,28,54))},ElementStrokeGradient=ColorSequence.new
+{ColorSequenceKeypoint.new(0,Color3.fromRGB(72,58,104)),ColorSequenceKeypoint.new(1,Color3.fromRGB(88,72,124))},
+ElementStrokeHover=Color3.fromRGB(84,68,118),TabBackground=ColorSequence.new(Color3.fromRGB(54,42,80),Color3.fromRGB(34,
+26,52)),TabStroke=ColorSequence.new(Color3.fromRGB(88,70,128),Color3.fromRGB(54,42,80)),SliderBackground=Color3.fromRGB(
+46,36,68),SliderBackgroundHover=Color3.fromRGB(60,48,90),SliderProgress=ColorSequence.new(Color3.fromRGB(170,112,248),
+Color3.fromRGB(138,80,224)),AccentColor=Color3.fromRGB(168,110,246),AccentStroke=Color3.fromRGB(200,154,255),
+ToggleKnobOff=Color3.fromRGB(224,214,236),StatBackground=Color3.fromRGB(24,18,38),DropdownHighlight=Color3.fromRGB(168,
+110,246),NeutralButton=Color3.fromRGB(46,36,68),NeutralButtonHover=Color3.fromRGB(60,48,90),NeutralButtonStroke=Color3.
+fromRGB(140,116,190)}end)()end,[34]=function()local aa,ab,ac=a(34)local ad return(function(...)return{WindowColor=
+ColorSequence.new(Color3.fromRGB(0,0,0)),ShadowColor=Color3.fromRGB(6,8,20),ElementStroke=Color3.fromRGB(44,52,82),
+ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(26,32,58)),ColorSequenceKeypoint.new(1,
+Color3.fromRGB(30,38,66))},ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(56,66,104)
+),ColorSequenceKeypoint.new(1,Color3.fromRGB(70,82,124))},ElementStrokeHover=Color3.fromRGB(64,76,116),TabBackground=
+ColorSequence.new(Color3.fromRGB(48,58,92),Color3.fromRGB(30,38,64)),TabStroke=ColorSequence.new(Color3.fromRGB(78,92,
+140),Color3.fromRGB(48,58,92)),SliderBackground=Color3.fromRGB(40,48,78),SliderBackgroundHover=Color3.fromRGB(54,64,100)
+,SliderProgress=ColorSequence.new(Color3.fromRGB(64,132,248),Color3.fromRGB(42,104,224)),AccentColor=Color3.fromRGB(48,
+120,240),AccentStroke=Color3.fromRGB(96,164,255),ToggleKnobOff=Color3.fromRGB(196,206,232),StatBackground=Color3.
+fromRGB(20,26,48),DropdownHighlight=Color3.fromRGB(48,120,240),NeutralButton=Color3.fromRGB(40,48,78),NeutralButtonHover
+=Color3.fromRGB(54,64,100),NeutralButtonStroke=Color3.fromRGB(120,138,195)}end)()end,[35]=function()local aa,ab,ac=a(35)
+local ad return(function(...)local ae=ac(ab.Parent.Parent.utility.variables)return{CornerRoundness=UDim.new(0,26),
+WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),WindowGradientTransparency=NumberSequence.new{
+NumberSequenceKeypoint.new(0,0.64),NumberSequenceKeypoint.new(0.08,0.78),NumberSequenceKeypoint.new(0.2,0.94),
+NumberSequenceKeypoint.new(0.34,1),NumberSequenceKeypoint.new(1,1)},ShadowColor=Color3.fromRGB(5,7,9),
+WindowStrokeTransparency=0.84,SidebarBackground=Color3.fromRGB(20,22,24),SidebarGradient=ColorSequence.new{
+ColorSequenceKeypoint.new(0,Color3.fromRGB(27,29,31)),ColorSequenceKeypoint.new(1,Color3.fromRGB(16,18,20))},
+SidebarStroke=Color3.fromRGB(64,68,73),ElementStroke=Color3.fromRGB(37,40,44),ElementGradient=ColorSequence.new{
+ColorSequenceKeypoint.new(0,Color3.fromRGB(19,21,24)),ColorSequenceKeypoint.new(1,Color3.fromRGB(23,25,28))},
+ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(42,45,49)),ColorSequenceKeypoint.new(
+1,Color3.fromRGB(53,57,61))},TabColor=Color3.fromRGB(255,255,255),TabBackground=ColorSequence.new(Color3.fromRGB(52,56,
+60),Color3.fromRGB(37,40,44)),TabStroke=ColorSequence.new(Color3.fromRGB(91,96,102),Color3.fromRGB(57,61,66)),
+SliderBackground=Color3.fromRGB(43,46,50),SliderBackgroundHover=Color3.fromRGB(58,62,67),SliderProgress=ColorSequence.
+new(Color3.fromRGB(245,247,249),Color3.fromRGB(194,199,204)),SliderStroke=Color3.fromRGB(255,255,255),ActionColor=Color3
+.fromRGB(255,255,255),TitleFont=ae.brandFont(Enum.FontWeight.SemiBold),Font=ae.brandFont(Enum.FontWeight.Medium),
+ContentColor=Color3.fromRGB(255,255,255),LiveAnimation=false,DarkToggleOverlay=true,ElementTransparency=0,
+ElementStrokeTransparency=0,ElementStrokeHoverTransparency=0,ElementStrokeHover=Color3.fromRGB(68,73,78),
+ElementCornerRadius=UDim.new(0,12),ElementTextHoverColor=Color3.fromRGB(255,255,255),TitlingColor=Color3.fromRGB(255,255
+,255),DropdownHighlight=Color3.fromRGB(255,255,255),AccentColor=Color3.fromRGB(238,241,244),AccentStroke=Color3.fromRGB(
+255,255,255),AccentGlow=0.82,StatBackground=Color3.fromRGB(20,22,25),SliderHandle=Color3.fromRGB(255,255,255),
+PillCornerRadius=UDim.new(1,0),ToggleTrack=Color3.fromRGB(0,0,0),ToggleTrackTransparency=0.72,ToggleKnobOff=Color3.
+fromRGB(255,255,255),ToggleKnobOffTransparency=0.8,FieldBackground=Color3.fromRGB(255,255,255),FieldTransparency=0.9,
+FieldGlow=Color3.fromRGB(255,255,255),PlaceholderColor=Color3.fromRGB(151,156,163),SurfaceStroke=Color3.fromRGB(112,117,
+123),NeutralButton=Color3.fromRGB(35,38,42),NeutralButtonHover=Color3.fromRGB(51,55,59),NeutralButtonStroke=Color3.
+fromRGB(126,131,137),ErrorColor=Color3.fromRGB(185,50,50),ErrorStrokeColor=Color3.fromRGB(240,75,75)}end)()end,[36]=
+function()local aa,ab,ac=a(36)local ad return(function(...)return{WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),
+ShadowColor=Color3.fromRGB(16,12,8),ElementStroke=Color3.fromRGB(54,46,40),ElementGradient=ColorSequence.new{
 ColorSequenceKeypoint.new(0,Color3.fromRGB(32,27,23)),ColorSequenceKeypoint.new(1,Color3.fromRGB(38,32,27))},
 ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(72,62,52)),ColorSequenceKeypoint.new(
 1,Color3.fromRGB(88,76,64))},ElementStrokeHover=Color3.fromRGB(84,72,60),TabBackground=ColorSequence.new(Color3.fromRGB(
@@ -2507,148 +2508,146 @@ new(Color3.fromRGB(244,152,44),Color3.fromRGB(220,110,24)),AccentColor=Color3.fr
 fromRGB(255,182,92),ToggleKnobOff=Color3.fromRGB(232,224,214),StatBackground=Color3.fromRGB(26,21,18),DropdownHighlight=
 Color3.fromRGB(240,142,40),NeutralButton=Color3.fromRGB(48,40,34),NeutralButtonHover=Color3.fromRGB(64,54,46),
 NeutralButtonStroke=Color3.fromRGB(150,128,104)}end)()end,[37]=function()local aa,ab,ac=a(37)local ad return(function(
-...)local ae=ac(ab.Parent.Parent.utility.variables)return{WindowColor=ColorSequence.new{ColorSequenceKeypoint.new(0,
-Color3.fromRGB(246,249,251)),ColorSequenceKeypoint.new(1,Color3.fromRGB(236,241,245))},ShadowColor=Color3.fromRGB(116,
-124,132),LiveAnimation=false,ElementTransparency=0,ElementStroke=Color3.fromRGB(218,224,228),ElementGradient=
-ColorSequence.new(Color3.fromRGB(255,255,255)),ElementStrokeGradient=ColorSequence.new(Color3.fromRGB(224,230,234),
-Color3.fromRGB(232,238,242)),ElementStrokeTransparency=0.1,ElementStrokeHoverTransparency=0,ElementStrokeHover=Color3.
-fromRGB(0,176,208),DarkToggleOverlay=false,TabColor=Color3.fromRGB(38,42,46),TabBackground=ColorSequence.new(Color3.
-fromRGB(0,176,208),Color3.fromRGB(0,150,184)),TabStroke=ColorSequence.new(Color3.fromRGB(80,206,230),Color3.fromRGB(0,
-160,196)),SliderBackground=Color3.fromRGB(224,230,234),SliderBackgroundHover=Color3.fromRGB(212,220,224),SliderProgress=
-ColorSequence.new(Color3.fromRGB(0,182,214),Color3.fromRGB(0,146,182)),SliderStroke=Color3.fromRGB(200,206,210),
-AccentColor=Color3.fromRGB(0,176,208),AccentStroke=Color3.fromRGB(96,210,232),AccentGlow=0.85,StatBackground=Color3.
-fromRGB(255,255,255),SliderHandle=Color3.fromRGB(60,66,72),ToggleTrack=Color3.fromRGB(198,204,210),
-ToggleTrackTransparency=0,ToggleKnobOffTransparency=0.05,FieldBackground=Color3.fromRGB(224,230,234),FieldTransparency=0
-,FieldGlow=Color3.fromRGB(148,154,160),PlaceholderColor=Color3.fromRGB(138,144,150),SurfaceStroke=Color3.fromRGB(204,210
-,214),NeutralButton=Color3.fromRGB(224,230,234),NeutralButtonHover=Color3.fromRGB(212,220,224),NeutralButtonStroke=
-Color3.fromRGB(242,246,248),ActionColor=Color3.fromRGB(68,74,80),TitlingColor=Color3.fromRGB(26,30,34),TitleFont=ae.
-brandFont(Enum.FontWeight.SemiBold),Font=ae.brandFont(Enum.FontWeight.Medium),ContentColor=Color3.fromRGB(42,46,52),
-ElementTextHoverColor=Color3.fromRGB(18,22,26),DropdownHighlight=Color3.fromRGB(0,176,208),ErrorColor=Color3.fromRGB(200
-,60,55),ErrorStrokeColor=Color3.fromRGB(240,80,70)}end)()end,[38]=function()local aa,ab,ac=a(38)local ad return(function
-(...)return{WindowColor=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(26,18,22)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(36,26,31))},ShadowColor=Color3.fromRGB(18,10,14),ElementStroke=Color3.fromRGB(58,44,50),
-ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(34,25,29)),ColorSequenceKeypoint.new(1,
-Color3.fromRGB(40,30,34))},ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(76,58,66))
-,ColorSequenceKeypoint.new(1,Color3.fromRGB(92,70,80))},ElementStrokeHover=Color3.fromRGB(88,66,74),TabBackground=
-ColorSequence.new(Color3.fromRGB(62,46,53),Color3.fromRGB(38,29,33)),TabStroke=ColorSequence.new(Color3.fromRGB(102,78,
-88),Color3.fromRGB(62,46,53)),SliderBackground=Color3.fromRGB(50,38,44),SliderBackgroundHover=Color3.fromRGB(64,50,56),
-SliderProgress=ColorSequence.new(Color3.fromRGB(244,88,140),Color3.fromRGB(220,60,116)),AccentColor=Color3.fromRGB(240,
-82,138),AccentStroke=Color3.fromRGB(255,134,178),ToggleKnobOff=Color3.fromRGB(236,220,226),StatBackground=Color3.
-fromRGB(28,20,24),DropdownHighlight=Color3.fromRGB(240,82,138),NeutralButton=Color3.fromRGB(50,38,44),NeutralButtonHover
-=Color3.fromRGB(64,50,56),NeutralButtonStroke=Color3.fromRGB(170,122,140)}end)()end,[39]=function()local aa,ab,ac=a(39)
-local ad return(function(...)export type Theme=string|{[string]:any}export type Translator=(source:string,localeId:
-string)->string?export type Translations={[string]:{[string]:string}}export type WindowConfiguration={autoSave:boolean?,
-autoLoad:boolean?,fileName:string?,customFolder:string?}export type WindowProps={name:string?,subtitle:string?,theme:
-Theme?,icon:(string|number)?,showName:string?,showIcon:(string|number)?,showIconOnly:boolean?,sidebarLayout:boolean?,
-SidebarLayout:boolean?,sidebarlayout:boolean?,sidebarActions:boolean?,showProfile:boolean?,profile:string?,configuration
-:WindowConfiguration?,fallbackFont:(Font|Enum.Font)?,locale:string?,translations:Translations?,translator:Translator?,
-heartbeat:string?}export type TabProps={name:string?,icon:(string|number)?}export type TagProps={text:string?,title:
-string?,icon:(string|number)?,color:Color3?,order:number?}export type SectionProps={name:string?,icon:(string|number)?}
-export type TextProps={name:string?,text:string?,icon:(string|number)?}export type DividerProps={text:string?,spacing:
-number?,line:boolean?}export type GroupProps={direction:string?}export type ButtonProps={name:string?,description:string
-?,icon:(string|number)?,callback:(()->())?}export type ToggleProps={name:string?,description:string?,icon:(string|number
-)?,flag:string?,value:boolean?,forgetState:boolean?,callback:((value:boolean)->())?}export type SliderProps={name:string
-?,description:string?,icon:(string|number)?,flag:string?,range:{number}?,increment:number?,value:number?,suffix:string?,
-minimal:boolean?,forgetState:boolean?,callback:((value:number,dragging:boolean)->())?}export type DropdownProps={name:
-string?,description:string?,icon:(string|number)?,flag:string?,options:{string}?,value:(string|{string})?,multiSelect:
-boolean?,placeholder:string?,forgetState:boolean?,callback:((value:any)->())?}export type InputProps={name:string?,
-description:string?,icon:(string|number)?,flag:string?,value:string?,placeholder:string?,numeric:boolean?,clearOnFocus:
-boolean?,forgetState:boolean?,callback:((value:string)->())?}export type KeybindProps={name:string?,description:string?,
-icon:(string|number)?,flag:string?,value:(EnumItem|string)?,forgetState:boolean?,isMenuToggle:boolean?,hold:boolean?,
-holdThreshold:number?,callback:((value:EnumItem|boolean)->())?,onChanged:((key:EnumItem)->())?}export type
-ColorPickerProps={name:string?,description:string?,icon:(string|number)?,flag:string?,color:Color3?,alpha:number?,
-forgetState:boolean?,callback:((value:Color3,alpha:number)->())?}export type StatProps={name:string?,description:string?
-,icon:(string|number)?,prefix:string?,suffix:string?,value:number?,display:string?,compact:boolean?,changeMode:string?,
-changeBaseline:string?,numberEasing:boolean?}export type ProgressProps={name:string?,description:string?,icon:(string|
-number)?,range:{number}?,value:number?,steps:number?,text:string?,format:((value:number,min:number,max:number)->string)?
-,showValue:boolean?,indeterminate:boolean?}export type ConsoleProps={name:string?,description:string?,text:string?,
-height:number?,follow:boolean?,maxLines:number?}export type NotifyProps={title:string?,content:string?,icon:(string|
-number)?,duration:number?}export type ToastProps={title:string?,subtitle:string?,subtitleAbove:boolean?,icon:(string|
-number)?,avatar:number?,minWidth:number?,duration:number?,position:'Top'|'Bottom'?}export type PopupBox={title:string?,
-description:string?,icon:(string|number)?}export type PopupOption={text:string?,style:string?,callback:(()->())?}export
-type PopupProps={title:string?,subtitle:string?,icon:(string|number)?,content:string?,boxes:{PopupBox}?,options:{
-PopupOption}?,dismissable:boolean?}export type Moveable={MoveTo:(self:any,index:number)->(),MoveToTop:(self:any)->(),
-MoveToBottom:(self:any)->(),MoveUp:(self:any)->(),MoveDown:(self:any)->()}export type Lockable={Lock:(self:any,reason:
-string?)->(),Unlock:(self:any)->(),IsLocked:(self:any)->boolean}export type Button=Moveable&Lockable&{}export type
-Toggle=Moveable&Lockable&{value:boolean,Set:(self:Toggle,value:boolean,skipCallback:boolean?)->()}export type Slider=
-Moveable&Lockable&{value:number,Set:(self:Slider,value:number,skipCallback:boolean?)->()}export type Dropdown=Moveable&
-Lockable&{value:{string},Set:(self:Dropdown,value:string|{string},skipCallback:boolean?)->(),Refresh:(self:Dropdown,
-options:{string})->(),Add:(self:Dropdown,option:string)->(),Remove:(self:Dropdown,option:string)->()}export type Input=
-Moveable&Lockable&{value:string,Set:(self:Input,value:string,skipCallback:boolean?)->()}export type Keybind=Moveable&
-Lockable&{value:EnumItem,Set:(self:Keybind,value:EnumItem|string,skipChanged:boolean?)->()}export type ColorPicker=
-Moveable&Lockable&{value:Color3,alpha:number,Set:(self:ColorPicker,value:Color3|string,skipCallback:boolean?)->(),
-SetAlpha:(self:ColorPicker,alpha:number,skipCallback:boolean?)->()}export type Stat=Moveable&{value:number,Set:(self:
-Stat,value:number)->(),ResetBaseline:(self:Stat,value:number?)->()}export type Progress=Moveable&{value:number,Set:(self
-:Progress,value:number)->(),Get:(self:Progress)->number,GetPercentage:(self:Progress)->number,SetRange:(self:Progress,
-min:number,max:number)->(),SetText:(self:Progress,text:string?)->(),SetIndeterminate:(self:Progress,state:boolean)->(),
-Remove:(self:Progress)->()}export type Console=Moveable&{Set:(self:Console,text:string)->(),Append:(self:Console,line:
-string)->(),Clear:(self:Console)->(),Get:(self:Console)->string,Copy:(self:Console)->boolean,SetHeight:(self:Console,
-height:number)->(),Remove:(self:Console)->()}export type Section=Moveable&{}export type TabSection={Remove:(self:
-TabSection)->()}export type Text=Moveable&{name:string,text:string,Set:(self:Text,text:string)->(),SetTitle:(self:Text,
-title:string)->()}export type Divider=Moveable&{text:string,Set:(self:Divider,text:string?)->()}export type Tag={Set:(
-self:Tag,props:TagProps)->(),SetColor:(self:Tag,color:Color3)->(),SetText:(self:Tag,text:string?)->(),SetIcon:(self:Tag,
-icon:(string|number)?)->(),Remove:(self:Tag)->()}export type Popup={Close:(self:Popup)->()}export type Group=Moveable&{
-CreateButton:(self:Group,props:ButtonProps)->Button,CreateToggle:(self:Group,props:ToggleProps)->Toggle,CreateSwitch:(
-self:Group,props:ToggleProps)->Toggle,CreateStat:(self:Group,props:StatProps)->Stat,CreateSlider:(self:Group,props:
-SliderProps)->Slider,CreateDropdown:(self:Group,props:DropdownProps)->Dropdown?,CreateInput:(self:Group,props:InputProps
-)->Input,CreateKeybind:(self:Group,props:KeybindProps)->Keybind,CreateColorPicker:(self:Group,props:ColorPickerProps)->
-ColorPicker,CreateProgress:(self:Group,props:ProgressProps)->Progress,CreateConsole:(self:Group,props:ConsoleProps)->
-Console,CreateSection:(self:Group,props:SectionProps)->Section?,CreateText:(self:Group,props:TextProps)->Text?,
-CreateDivider:(self:Group,props:DividerProps?)->Divider?,CreateGroup:(self:Group,props:GroupProps?)->Group}export type
-SubTab=Group&{name:string,icon:(string|number)?,description:string?,Select:(self:SubTab)->SubTab}export type Tab={Select
-:(self:Tab,noAnimation:boolean?)->(),Deselect:(self:Tab,noAnimation:boolean?)->(),AddSubTab:(self:Tab,name:string,icon:(
-string|number)?,description:string?)->SubTab,Remove:(self:Tab)->(),CreateButton:(self:Tab,props:ButtonProps)->Button,
-CreateToggle:(self:Tab,props:ToggleProps)->Toggle,CreateSwitch:(self:Tab,props:ToggleProps)->Toggle,CreateSlider:(self:
-Tab,props:SliderProps)->Slider,CreateDropdown:(self:Tab,props:DropdownProps)->Dropdown,CreateInput:(self:Tab,props:
-InputProps)->Input,CreateKeybind:(self:Tab,props:KeybindProps)->Keybind,CreateColorPicker:(self:Tab,props:
-ColorPickerProps)->ColorPicker,CreateStat:(self:Tab,props:StatProps)->Stat,CreateProgress:(self:Tab,props:ProgressProps
-)->Progress,CreateConsole:(self:Tab,props:ConsoleProps)->Console,CreateSection:(self:Tab,props:SectionProps)->Section,
-CreateText:(self:Tab,props:TextProps)->Text,CreateDivider:(self:Tab,props:DividerProps?)->Divider,CreateGroup:(self:Tab,
-props:GroupProps?)->Group}export type Window={unloaded:boolean,Flags:{[string]:any},CreateTab:(self:Window,props:
-TabProps)->Tab,CreateSection:(self:Window,props:SectionProps)->TabSection,CreateTag:(self:Window,props:TagProps)->Tag,
-Notify:(self:Window,props:NotifyProps)->(),Toast:(self:Window,props:ToastProps)->(),Popup:(self:Window,props:PopupProps
-)->Popup?,Show:(self:Window)->(),Hide:(self:Window)->(),ToggleHide:(self:Window)->(),ToggleMinimise:(self:Window)->(),
-Navigate:(self:Window,tab:string|Tab)->(),ChangeTheme:(self:Window,theme:Theme)->(),SetLocale:(self:Window,localeId:
-string)->(),SetTranslator:(self:Window,translator:Translator?)->(),RegisterTranslations:(self:Window,translations:
-Translations)->(),Save:(self:Window,name:string?)->boolean,Load:(self:Window,name:string?)->boolean,ListConfigs:(self:
-Window)->{string},DeleteConfig:(self:Window,name:string)->boolean,GetPath:(self:Window)->(string,string),Get:(self:
-Window,flag:string)->any,Set:(self:Window,flag:string,value:any)->boolean,Unload:(self:Window)->()}export type Rayfield=
-{ApolloV2:any?,CreateWindow:(self:Rayfield,props:WindowProps)->Window}return{}end)()end,[41]=function()local aa,ab,ac=a(
-41)local ad return(function(...)local ae,af=ac(ab.Parent.variables),{}af.enabled=false type HapticTypes={click:Enum.
-HapticEffectType?,notify:Enum.HapticEffectType?}local ag:HapticTypes,ah,ai={},pcall(function()Instance.new'HapticEffect'
-:Destroy()return{click=Enum.HapticEffectType.UIHover,notify=Enum.HapticEffectType.UIClick}end)if ah then ag=ai end local
-aj:{[Enum.HapticEffectType]:Instance},ak:Instance?={}function af.setContainer(al:Instance?)ak=al end function af.
-releaseContainer(al:Instance?)if al==nil or ak==al then ak=nil end end local function al():Instance if ak and ak.Parent
-then return ak end return ae.guiContainer end local function am(b:Enum.HapticEffectType):Instance?local c=aj[b]if c and
-c.Parent then return c end local d,e=pcall(Instance.new,'HapticEffect')if not d then return nil end local f=e::any f.
-Type=b local g=pcall(function()e.Parent=al()end)if not g then e:Destroy()return nil end aj[b]=e return e end local 
-function b(c:Enum.HapticEffectType?)if not c or not af.enabled then return end local d=am(c)if d then local e=d::any
-pcall(e.Play,d)end end function af.click()b(ag.click)end function af.notify()b(ag.notify)end function af.setEnabled(c:
-boolean?)af.enabled=c and true or false if not af.enabled then af.teardown()end end function af.teardown()for c,d in aj
-do pcall(d.Destroy,d)aj[c]=nil end end return af end)()end,[42]=function()local aa,ab,ac=a(42)local ad return(function(
-...)local ae,af=ac(ab.Parent.network),ac(ab.Parent.log)export type AssetId=number|string export type AssetDownloadUrl=
-string export type CacheKey=AssetId export type ResolvedAsset=AssetId export type AssetRequestPayload={Url:string,Method
-:string}local ag={Enum={AssetDownloadUrl={RobloxDownloadUrl='https://assetdelivery.roblox.com/v1/asset/?id=%d'::
-AssetDownloadUrl,RoProxyDownloadUrl='https://assetdelivery.roproxy.com/v1/asset?id=%d'::AssetDownloadUrl}}}ag.__index=ag
-ag.__type='assetResolver'type AssetResolverState={contentCache:{[CacheKey]:string}?,contentCacheOrder:{CacheKey}?,
-contentDownloadUrl:AssetDownloadUrl,pendingRequests:{[CacheKey]:{thread}}}export type AssetResolver=AssetResolverState&{
-resolve:(self:AssetResolver,value:unknown)->ResolvedAsset?,getAssetContentFromUrl:(self:AssetResolver,url:string,
-cacheKey:CacheKey?,forced:boolean?)->string?,getAssetContentFromId:(self:AssetResolver,id:AssetId,forced:boolean?)->
-string?}local ah=8 function ag.new(ai:boolean?,aj:AssetDownloadUrl?):AssetResolver local ak:{[CacheKey]:string}?=if ai
-then{}else nil local al=setmetatable({contentCache=ak,contentCacheOrder=if ai then{}::{CacheKey}else nil,
-contentDownloadUrl=aj or ag.Enum.AssetDownloadUrl.RobloxDownloadUrl,pendingRequests={}}::AssetResolverState,ag)::any
-return al end function ag.resolve(ai:AssetResolver,aj:unknown):ResolvedAsset?if type(aj)=='number'then return aj end if
-type(aj)~='string'then return nil end if string.sub(aj,1,11)=='rbxasset://'or string.sub(aj,1,11)=='rbxthumb://'then
-return aj end local ak=tonumber(string.match(aj,'^rbxassetid://(%d+)$'))if ak then return ak end return nil end local 
-function ai(aj:unknown):boolean if type(aj)~='table'then return false end local ak=aj::{Body:unknown,StatusCode:unknown,
-Success:unknown}local al=ak.Body if type(al)~='string'or#al==0 then return false end if type(ak.StatusCode)=='number'
-then local am=ak.StatusCode::number return am>=200 and am<300 end if type(ak.Success)=='boolean'then return ak.Success::
-boolean end return false end function ag.getAssetContentFromUrl(aj:AssetResolver,ak:string,al:CacheKey?,am:boolean?):
-string?local b=aj.contentCache if al~=nil and b and not am then local c=b[al]if c then return c end end local c=aj.
-pendingRequests if al~=nil then local d=c[al]if d then table.insert(d,coroutine.running())return coroutine.yield()end c[
-al]={}end local d,e:string?=(ae.getRequestFn())if not d then af.warn
-'No request function available to download asset content.'else local f,g=pcall(d,{Url=ak,Method='GET'}::
-AssetRequestPayload)if f and ai(g)then local h=(g::{Body:string}).Body e=h if al~=nil and b then local i=aj.
+...)local ae=ac(ab.Parent.Parent.utility.variables)return{WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),
+ShadowColor=Color3.fromRGB(5,7,9),LiveAnimation=false,ElementTransparency=0,ElementStroke=Color3.fromRGB(37,43,47),
+ElementGradient=ColorSequence.new(Color3.fromRGB(19,23,26),Color3.fromRGB(23,28,31)),ElementStrokeGradient=ColorSequence
+.new(Color3.fromRGB(42,49,53),Color3.fromRGB(53,61,65)),ElementStrokeTransparency=0,ElementStrokeHoverTransparency=0,
+ElementStrokeHover=Color3.fromRGB(0,176,208),DarkToggleOverlay=false,TabColor=Color3.fromRGB(238,242,244),TabBackground=
+ColorSequence.new(Color3.fromRGB(0,176,208),Color3.fromRGB(0,150,184)),TabStroke=ColorSequence.new(Color3.fromRGB(80,206
+,230),Color3.fromRGB(0,160,196)),SliderBackground=Color3.fromRGB(43,50,54),SliderBackgroundHover=Color3.fromRGB(58,67,72
+),SliderProgress=ColorSequence.new(Color3.fromRGB(0,182,214),Color3.fromRGB(0,146,182)),SliderStroke=Color3.fromRGB(82,
+92,97),AccentColor=Color3.fromRGB(0,176,208),AccentStroke=Color3.fromRGB(96,210,232),AccentGlow=0.85,StatBackground=
+Color3.fromRGB(20,25,28),SliderHandle=Color3.fromRGB(238,242,244),ToggleTrack=Color3.fromRGB(0,0,0),
+ToggleTrackTransparency=0.72,ToggleKnobOffTransparency=0.05,FieldBackground=Color3.fromRGB(255,255,255),
+FieldTransparency=0.9,FieldGlow=Color3.fromRGB(0,176,208),PlaceholderColor=Color3.fromRGB(138,144,150),SurfaceStroke=
+Color3.fromRGB(74,84,89),NeutralButton=Color3.fromRGB(35,42,46),NeutralButtonHover=Color3.fromRGB(50,59,64),
+NeutralButtonStroke=Color3.fromRGB(94,108,114),ActionColor=Color3.fromRGB(190,201,205),TitlingColor=Color3.fromRGB(245,
+248,249),TitleFont=ae.brandFont(Enum.FontWeight.SemiBold),Font=ae.brandFont(Enum.FontWeight.Medium),ContentColor=Color3.
+fromRGB(232,238,240),ElementTextHoverColor=Color3.fromRGB(255,255,255),DropdownHighlight=Color3.fromRGB(0,176,208),
+ErrorColor=Color3.fromRGB(200,60,55),ErrorStrokeColor=Color3.fromRGB(240,80,70)}end)()end,[38]=function()local aa,ab,ac=
+a(38)local ad return(function(...)return{WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),ShadowColor=Color3.
+fromRGB(18,10,14),ElementStroke=Color3.fromRGB(58,44,50),ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,
+Color3.fromRGB(34,25,29)),ColorSequenceKeypoint.new(1,Color3.fromRGB(40,30,34))},ElementStrokeGradient=ColorSequence.new
+{ColorSequenceKeypoint.new(0,Color3.fromRGB(76,58,66)),ColorSequenceKeypoint.new(1,Color3.fromRGB(92,70,80))},
+ElementStrokeHover=Color3.fromRGB(88,66,74),TabBackground=ColorSequence.new(Color3.fromRGB(62,46,53),Color3.fromRGB(38,
+29,33)),TabStroke=ColorSequence.new(Color3.fromRGB(102,78,88),Color3.fromRGB(62,46,53)),SliderBackground=Color3.fromRGB(
+50,38,44),SliderBackgroundHover=Color3.fromRGB(64,50,56),SliderProgress=ColorSequence.new(Color3.fromRGB(244,88,140),
+Color3.fromRGB(220,60,116)),AccentColor=Color3.fromRGB(240,82,138),AccentStroke=Color3.fromRGB(255,134,178),
+ToggleKnobOff=Color3.fromRGB(236,220,226),StatBackground=Color3.fromRGB(28,20,24),DropdownHighlight=Color3.fromRGB(240,
+82,138),NeutralButton=Color3.fromRGB(50,38,44),NeutralButtonHover=Color3.fromRGB(64,50,56),NeutralButtonStroke=Color3.
+fromRGB(170,122,140)}end)()end,[39]=function()local aa,ab,ac=a(39)local ad return(function(...)export type Theme=string|
+{[string]:any}export type Translator=(source:string,localeId:string)->string?export type Translations={[string]:{[string
+]:string}}export type WindowConfiguration={autoSave:boolean?,autoLoad:boolean?,fileName:string?,customFolder:string?}
+export type WindowProps={name:string?,subtitle:string?,theme:Theme?,icon:(string|number)?,showName:string?,showIcon:(
+string|number)?,showIconOnly:boolean?,sidebarLayout:boolean?,SidebarLayout:boolean?,sidebarlayout:boolean?,
+sidebarActions:boolean?,showProfile:boolean?,profile:string?,configuration:WindowConfiguration?,fallbackFont:(Font|Enum.
+Font)?,locale:string?,translations:Translations?,translator:Translator?,heartbeat:string?}export type TabProps={name:
+string?,icon:(string|number)?}export type TagProps={text:string?,title:string?,icon:(string|number)?,color:Color3?,order
+:number?}export type SectionProps={name:string?,icon:(string|number)?}export type TextProps={name:string?,text:string?,
+icon:(string|number)?}export type DividerProps={text:string?,spacing:number?,line:boolean?}export type GroupProps={
+direction:string?}export type ButtonProps={name:string?,description:string?,icon:(string|number)?,callback:(()->())?}
+export type ToggleProps={name:string?,description:string?,icon:(string|number)?,flag:string?,value:boolean?,forgetState:
+boolean?,callback:((value:boolean)->())?}export type SliderProps={name:string?,description:string?,icon:(string|number)?
+,flag:string?,range:{number}?,increment:number?,value:number?,suffix:string?,minimal:boolean?,forgetState:boolean?,
+callback:((value:number,dragging:boolean)->())?}export type DropdownProps={name:string?,description:string?,icon:(string
+|number)?,flag:string?,options:{string}?,value:(string|{string})?,multiSelect:boolean?,placeholder:string?,forgetState:
+boolean?,callback:((value:any)->())?}export type InputProps={name:string?,description:string?,icon:(string|number)?,flag
+:string?,value:string?,placeholder:string?,numeric:boolean?,clearOnFocus:boolean?,forgetState:boolean?,callback:((value:
+string)->())?}export type KeybindProps={name:string?,description:string?,icon:(string|number)?,flag:string?,value:(
+EnumItem|string)?,forgetState:boolean?,isMenuToggle:boolean?,hold:boolean?,holdThreshold:number?,callback:((value:
+EnumItem|boolean)->())?,onChanged:((key:EnumItem)->())?}export type ColorPickerProps={name:string?,description:string?,
+icon:(string|number)?,flag:string?,color:Color3?,alpha:number?,forgetState:boolean?,callback:((value:Color3,alpha:number
+)->())?}export type StatProps={name:string?,description:string?,icon:(string|number)?,prefix:string?,suffix:string?,
+value:number?,display:string?,compact:boolean?,changeMode:string?,changeBaseline:string?,numberEasing:boolean?}export
+type ProgressProps={name:string?,description:string?,icon:(string|number)?,range:{number}?,value:number?,steps:number?,
+text:string?,format:((value:number,min:number,max:number)->string)?,showValue:boolean?,indeterminate:boolean?}export
+type ConsoleProps={name:string?,description:string?,text:string?,height:number?,follow:boolean?,maxLines:number?}export
+type NotifyProps={title:string?,content:string?,icon:(string|number)?,duration:number?}export type ToastProps={title:
+string?,subtitle:string?,subtitleAbove:boolean?,icon:(string|number)?,avatar:number?,minWidth:number?,duration:number?,
+position:'Top'|'Bottom'?}export type PopupBox={title:string?,description:string?,icon:(string|number)?}export type
+PopupOption={text:string?,style:string?,callback:(()->())?}export type PopupProps={title:string?,subtitle:string?,icon:(
+string|number)?,content:string?,boxes:{PopupBox}?,options:{PopupOption}?,dismissable:boolean?}export type Moveable={
+MoveTo:(self:any,index:number)->(),MoveToTop:(self:any)->(),MoveToBottom:(self:any)->(),MoveUp:(self:any)->(),MoveDown:(
+self:any)->()}export type Lockable={Lock:(self:any,reason:string?)->(),Unlock:(self:any)->(),IsLocked:(self:any)->
+boolean}export type Button=Moveable&Lockable&{}export type Toggle=Moveable&Lockable&{value:boolean,Set:(self:Toggle,
+value:boolean,skipCallback:boolean?)->()}export type Slider=Moveable&Lockable&{value:number,Set:(self:Slider,value:
+number,skipCallback:boolean?)->()}export type Dropdown=Moveable&Lockable&{value:{string},Set:(self:Dropdown,value:string
+|{string},skipCallback:boolean?)->(),Refresh:(self:Dropdown,options:{string})->(),Add:(self:Dropdown,option:string)->(),
+Remove:(self:Dropdown,option:string)->()}export type Input=Moveable&Lockable&{value:string,Set:(self:Input,value:string,
+skipCallback:boolean?)->()}export type Keybind=Moveable&Lockable&{value:EnumItem,Set:(self:Keybind,value:EnumItem|string
+,skipChanged:boolean?)->()}export type ColorPicker=Moveable&Lockable&{value:Color3,alpha:number,Set:(self:ColorPicker,
+value:Color3|string,skipCallback:boolean?)->(),SetAlpha:(self:ColorPicker,alpha:number,skipCallback:boolean?)->()}export
+type Stat=Moveable&{value:number,Set:(self:Stat,value:number)->(),ResetBaseline:(self:Stat,value:number?)->()}export
+type Progress=Moveable&{value:number,Set:(self:Progress,value:number)->(),Get:(self:Progress)->number,GetPercentage:(
+self:Progress)->number,SetRange:(self:Progress,min:number,max:number)->(),SetText:(self:Progress,text:string?)->(),
+SetIndeterminate:(self:Progress,state:boolean)->(),Remove:(self:Progress)->()}export type Console=Moveable&{Set:(self:
+Console,text:string)->(),Append:(self:Console,line:string)->(),Clear:(self:Console)->(),Get:(self:Console)->string,Copy:
+(self:Console)->boolean,SetHeight:(self:Console,height:number)->(),Remove:(self:Console)->()}export type Section=
+Moveable&{}export type TabSection={Remove:(self:TabSection)->()}export type Text=Moveable&{name:string,text:string,Set:(
+self:Text,text:string)->(),SetTitle:(self:Text,title:string)->()}export type Divider=Moveable&{text:string,Set:(self:
+Divider,text:string?)->()}export type Tag={Set:(self:Tag,props:TagProps)->(),SetColor:(self:Tag,color:Color3)->(),
+SetText:(self:Tag,text:string?)->(),SetIcon:(self:Tag,icon:(string|number)?)->(),Remove:(self:Tag)->()}export type Popup
+={Close:(self:Popup)->()}export type Group=Moveable&{CreateButton:(self:Group,props:ButtonProps)->Button,CreateToggle:(
+self:Group,props:ToggleProps)->Toggle,CreateSwitch:(self:Group,props:ToggleProps)->Toggle,CreateStat:(self:Group,props:
+StatProps)->Stat,CreateSlider:(self:Group,props:SliderProps)->Slider,CreateDropdown:(self:Group,props:DropdownProps)->
+Dropdown?,CreateInput:(self:Group,props:InputProps)->Input,CreateKeybind:(self:Group,props:KeybindProps)->Keybind,
+CreateColorPicker:(self:Group,props:ColorPickerProps)->ColorPicker,CreateProgress:(self:Group,props:ProgressProps)->
+Progress,CreateConsole:(self:Group,props:ConsoleProps)->Console,CreateSection:(self:Group,props:SectionProps)->Section?,
+CreateText:(self:Group,props:TextProps)->Text?,CreateDivider:(self:Group,props:DividerProps?)->Divider?,CreateGroup:(
+self:Group,props:GroupProps?)->Group}export type SubTab=Group&{name:string,icon:(string|number)?,description:string?,
+Select:(self:SubTab)->SubTab}export type Tab={Select:(self:Tab,noAnimation:boolean?)->(),Deselect:(self:Tab,noAnimation:
+boolean?)->(),AddSubTab:(self:Tab,name:string,icon:(string|number)?,description:string?)->SubTab,Remove:(self:Tab)->(),
+CreateButton:(self:Tab,props:ButtonProps)->Button,CreateToggle:(self:Tab,props:ToggleProps)->Toggle,CreateSwitch:(self:
+Tab,props:ToggleProps)->Toggle,CreateSlider:(self:Tab,props:SliderProps)->Slider,CreateDropdown:(self:Tab,props:
+DropdownProps)->Dropdown,CreateInput:(self:Tab,props:InputProps)->Input,CreateKeybind:(self:Tab,props:KeybindProps)->
+Keybind,CreateColorPicker:(self:Tab,props:ColorPickerProps)->ColorPicker,CreateStat:(self:Tab,props:StatProps)->Stat,
+CreateProgress:(self:Tab,props:ProgressProps)->Progress,CreateConsole:(self:Tab,props:ConsoleProps)->Console,
+CreateSection:(self:Tab,props:SectionProps)->Section,CreateText:(self:Tab,props:TextProps)->Text,CreateDivider:(self:Tab
+,props:DividerProps?)->Divider,CreateGroup:(self:Tab,props:GroupProps?)->Group}export type Window={unloaded:boolean,
+Flags:{[string]:any},CreateTab:(self:Window,props:TabProps)->Tab,CreateSection:(self:Window,props:SectionProps)->
+TabSection,CreateTag:(self:Window,props:TagProps)->Tag,Notify:(self:Window,props:NotifyProps)->(),Toast:(self:Window,
+props:ToastProps)->(),Popup:(self:Window,props:PopupProps)->Popup?,Show:(self:Window)->(),Hide:(self:Window)->(),
+ToggleHide:(self:Window)->(),ToggleMinimise:(self:Window)->(),Navigate:(self:Window,tab:string|Tab)->(),ChangeTheme:(
+self:Window,theme:Theme)->(),SetLocale:(self:Window,localeId:string)->(),SetTranslator:(self:Window,translator:
+Translator?)->(),RegisterTranslations:(self:Window,translations:Translations)->(),Save:(self:Window,name:string?)->
+boolean,Load:(self:Window,name:string?)->boolean,ListConfigs:(self:Window)->{string},DeleteConfig:(self:Window,name:
+string)->boolean,GetPath:(self:Window)->(string,string),Get:(self:Window,flag:string)->any,Set:(self:Window,flag:string,
+value:any)->boolean,Unload:(self:Window)->()}export type Rayfield={ApolloV2:any?,CreateWindow:(self:Rayfield,props:
+WindowProps)->Window}return{}end)()end,[41]=function()local aa,ab,ac=a(41)local ad return(function(...)local ae,af=ac(ab
+.Parent.variables),{}af.enabled=false type HapticTypes={click:Enum.HapticEffectType?,notify:Enum.HapticEffectType?}local
+ag:HapticTypes,ah,ai={},pcall(function()Instance.new'HapticEffect':Destroy()return{click=Enum.HapticEffectType.UIHover,
+notify=Enum.HapticEffectType.UIClick}end)if ah then ag=ai end local aj:{[Enum.HapticEffectType]:Instance},ak:Instance?={
+}function af.setContainer(al:Instance?)ak=al end function af.releaseContainer(al:Instance?)if al==nil or ak==al then ak=
+nil end end local function al():Instance if ak and ak.Parent then return ak end return ae.guiContainer end local 
+function am(b:Enum.HapticEffectType):Instance?local c=aj[b]if c and c.Parent then return c end local d,e=pcall(Instance.
+new,'HapticEffect')if not d then return nil end local f=e::any f.Type=b local g=pcall(function()e.Parent=al()end)if not
+g then e:Destroy()return nil end aj[b]=e return e end local function b(c:Enum.HapticEffectType?)if not c or not af.
+enabled then return end local d=am(c)if d then local e=d::any pcall(e.Play,d)end end function af.click()b(ag.click)end
+function af.notify()b(ag.notify)end function af.setEnabled(c:boolean?)af.enabled=c and true or false if not af.enabled
+then af.teardown()end end function af.teardown()for c,d in aj do pcall(d.Destroy,d)aj[c]=nil end end return af end)()end
+,[42]=function()local aa,ab,ac=a(42)local ad return(function(...)local ae,af=ac(ab.Parent.network),ac(ab.Parent.log)
+export type AssetId=number|string export type AssetDownloadUrl=string export type CacheKey=AssetId export type
+ResolvedAsset=AssetId export type AssetRequestPayload={Url:string,Method:string}local ag={Enum={AssetDownloadUrl={
+RobloxDownloadUrl='https://assetdelivery.roblox.com/v1/asset/?id=%d'::AssetDownloadUrl,RoProxyDownloadUrl=
+'https://assetdelivery.roproxy.com/v1/asset?id=%d'::AssetDownloadUrl}}}ag.__index=ag ag.__type='assetResolver'type
+AssetResolverState={contentCache:{[CacheKey]:string}?,contentCacheOrder:{CacheKey}?,contentDownloadUrl:AssetDownloadUrl,
+pendingRequests:{[CacheKey]:{thread}}}export type AssetResolver=AssetResolverState&{resolve:(self:AssetResolver,value:
+unknown)->ResolvedAsset?,getAssetContentFromUrl:(self:AssetResolver,url:string,cacheKey:CacheKey?,forced:boolean?)->
+string?,getAssetContentFromId:(self:AssetResolver,id:AssetId,forced:boolean?)->string?}local ah=8 function ag.new(ai:
+boolean?,aj:AssetDownloadUrl?):AssetResolver local ak:{[CacheKey]:string}?=if ai then{}else nil local al=setmetatable({
+contentCache=ak,contentCacheOrder=if ai then{}::{CacheKey}else nil,contentDownloadUrl=aj or ag.Enum.AssetDownloadUrl.
+RobloxDownloadUrl,pendingRequests={}}::AssetResolverState,ag)::any return al end function ag.resolve(ai:AssetResolver,aj
+:unknown):ResolvedAsset?if type(aj)=='number'then return aj end if type(aj)~='string'then return nil end if string.sub(
+aj,1,11)=='rbxasset://'or string.sub(aj,1,11)=='rbxthumb://'then return aj end local ak=tonumber(string.match(aj,
+'^rbxassetid://(%d+)$'))if ak then return ak end return nil end local function ai(aj:unknown):boolean if type(aj)~=
+'table'then return false end local ak=aj::{Body:unknown,StatusCode:unknown,Success:unknown}local al=ak.Body if type(al)
+~='string'or#al==0 then return false end if type(ak.StatusCode)=='number'then local am=ak.StatusCode::number return am>=
+200 and am<300 end if type(ak.Success)=='boolean'then return ak.Success::boolean end return false end function ag.
+getAssetContentFromUrl(aj:AssetResolver,ak:string,al:CacheKey?,am:boolean?):string?local b=aj.contentCache if al~=nil
+and b and not am then local c=b[al]if c then return c end end local c=aj.pendingRequests if al~=nil then local d=c[al]if
+d then table.insert(d,coroutine.running())return coroutine.yield()end c[al]={}end local d,e:string?=(ae.getRequestFn())
+if not d then af.warn'No request function available to download asset content.'else local f,g=pcall(d,{Url=ak,Method=
+'GET'}::AssetRequestPayload)if f and ai(g)then local h=(g::{Body:string}).Body e=h if al~=nil and b then local i=aj.
 contentCacheOrder if i and b[al]==nil then table.insert(i,al)local j=if#i>ah then table.remove(i,1)else nil if j~=nil
 then b[j]=nil end end b[al]=h end elseif not am then af.warn('Failed to download asset content for url: '..tostring(ak))
 end end if al~=nil then local f=c[al]c[al]=nil if f then for g,h in f do coroutine.resume(h,e)end end end return e end
@@ -4190,46 +4189,47 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{32,1,{'themes'},
-{{33,2,{'amethyst'}},{38,2,{'rose'}},{36,2,{'ember'}},{35,2,{'default'}},{37,2,{'frost'}},{34,2,{'cobalt'}}}},{3,1,{
-'components'},{{5,2,{'button'}},{18,2,{'progress'}},{31,2,{'window'}},{28,2,{'text'}},{30,2,{'toggle'}},{29,2,{'toast'}}
-,{21,2,{'sidebar'}},{26,2,{'tabSelector'}},{10,2,{'divider'}},{8,2,{'console'}},{11,2,{'drag'}},{25,2,{'tabSection'}},{9
-,2,{'descriptor'}},{24,2,{'tab'}},{20,2,{'section'}},{6,2,{'chrome'}},{17,2,{'popup'}},{23,2,{'stat'}},{15,2,{'keybind'}
-},{22,2,{'slider'}},{27,2,{'tag'}},{19,2,{'search'}},{16,2,{'notification'}},{14,2,{'input'}},{7,2,{'colorpicker'}},{13,
-2,{'group'}},{12,2,{'dropdown'}},{4,2,{'action'}}}},{40,1,{'utility'},{{73,2,{'textMetrics'}},{59,2,{'moveable'}},{44,2,
-{'constants'}},{55,2,{'locale'}},{46,2,{'filesystem'}},{51,2,{'heartbeat'}},{65,2,{'persistence'}},{43,2,{'colors'}},{49
-,2,{'fontManager'}},{60,2,{'network'}},{47,2,{'filesystemManager'}},{41,2,{'HapticEngine'}},{48,2,{'flagNames'}},{67,2,{
-'persistencePaths'}},{70,2,{'runtime'}},{68,2,{'persistenceSettings'}},{53,2,{'imageCache'}},{56,2,{'lockable'}},{66,2,{
-'persistenceConfig'}},{42,2,{'assetResolver'}},{75,2,{'windowSizing'}},{74,2,{'variables'}},{54,2,{'layouts'}},{58,2,{
-'lucide'}},{57,2,{'log'}},{61,2,{'odometer'}},{71,2,{'services'}},{52,2,{'image'}},{45,2,{'enums'}},{69,2,{
-'persistenceWrite'}},{64,2,{'path'}},{63,2,{'pageHeading'}},{50,2,{'functions'}},{72,2,{'sia'}},{62,2,{'ordering'}}}},{
-39,2,{'types'}},{2,2,{'apollo'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,coroutine,script
-,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i
-end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end
-end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3
-]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.
-Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,
-y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:
-GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in
-ai,C do if D.Name==A then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)end end end},
-FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end
-},WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],
-C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
-"Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[
-1],J[2]if K==nil and not N then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and N)
-then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end return E(G,...)end end local function B(C,D,E
-)local F,G=(ag({},{__mode='k'}))local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"',3)end
-local function I(J)ah('Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.
-__metatable=false K.__index=function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'
-then return E elseif C=='StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai
-,F do if N.Name==M then return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'
-then D=N elseif M=='Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true
-end elseif C=='StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if
-E~=nil then y[E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H
-and j(H,1)or J local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end
-end return L end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[
-G]=E local H=G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[
-F]if H and G=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
+{32,1,{'themes'},{{36,2,{'ember'}},{38,2,{'rose'}},{37,2,{'frost'}},{34,2,{'cobalt'}},{33,2,{'amethyst'}},{35,2,{
+'default'}}}},{39,2,{'types'}},{3,1,{'components'},{{18,2,{'progress'}},{12,2,{'dropdown'}},{13,2,{'group'}},{27,2,{
+'tag'}},{9,2,{'descriptor'}},{16,2,{'notification'}},{31,2,{'window'}},{28,2,{'text'}},{30,2,{'toggle'}},{15,2,{
+'keybind'}},{29,2,{'toast'}},{19,2,{'search'}},{7,2,{'colorpicker'}},{26,2,{'tabSelector'}},{8,2,{'console'}},{24,2,{
+'tab'}},{6,2,{'chrome'}},{14,2,{'input'}},{25,2,{'tabSection'}},{22,2,{'slider'}},{21,2,{'sidebar'}},{23,2,{'stat'}},{20
+,2,{'section'}},{4,2,{'action'}},{10,2,{'divider'}},{17,2,{'popup'}},{5,2,{'button'}},{11,2,{'drag'}}}},{40,1,{'utility'
+},{{49,2,{'fontManager'}},{65,2,{'persistence'}},{48,2,{'flagNames'}},{72,2,{'sia'}},{51,2,{'heartbeat'}},{71,2,{
+'services'}},{53,2,{'imageCache'}},{70,2,{'runtime'}},{47,2,{'filesystemManager'}},{45,2,{'enums'}},{41,2,{
+'HapticEngine'}},{57,2,{'log'}},{67,2,{'persistencePaths'}},{59,2,{'moveable'}},{62,2,{'ordering'}},{75,2,{
+'windowSizing'}},{46,2,{'filesystem'}},{73,2,{'textMetrics'}},{56,2,{'lockable'}},{44,2,{'constants'}},{74,2,{
+'variables'}},{42,2,{'assetResolver'}},{61,2,{'odometer'}},{60,2,{'network'}},{58,2,{'lucide'}},{69,2,{
+'persistenceWrite'}},{50,2,{'functions'}},{52,2,{'image'}},{68,2,{'persistenceSettings'}},{54,2,{'layouts'}},{43,2,{
+'colors'}},{64,2,{'path'}},{63,2,{'pageHeading'}},{66,2,{'persistenceConfig'}},{55,2,{'locale'}}}}}}},'0.4.2','Rayfield'
+,string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i
+,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4
+)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p
+or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},
+{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end
+return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},
+function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},
+FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A then return D end end if
+B then for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(z,A)local B=z
+.Parent while B do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)
+return z:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,
+'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah("Expected ':' not '.' calling member function "..B
+,2)end local H={...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah('Argument '..K
+..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and N)then ah('Argument '..I..' expects type "'..M..
+'", got "'..L..'"',2)end end return E(G,...)end end local function B(C,D,E)local F,G=(ag({},{__mode='k'}))local function 
+H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"',3)end local function I(J)ah(
+'Unable to assign (virtual) property '..J..'. Property is read only',3)end local J,K={},{}K.__metatable=false K.__index=
+function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif M=='Parent'then return E elseif C==
+'StringValue'and M=='Value'then return G else local N=A[M]if N then return N end end for N in ai,F do if N.Name==M then
+return N end end H(M)end K.__newindex=function(L,M,N)if M=='ClassName'then I(M)elseif M=='Name'then D=N elseif M==
+'Parent'then if N==J then return end if E~=nil then y[E][J]=nil end E=N if N~=nil then y[N][J]=true end elseif C==
+'StringValue'and M=='Value'then G=N else H(M)end end K.__tostring=function()return D end ag(J,K)y[J]=F if E~=nil then y[
+E][J]=true end return J end local function C(D,E)local F,G,H,I=D[1],D[2],D[3],D[4]local J=r[G]local K=H and j(H,1)or J
+local L=B(J,K,E)s[F]=L if H then for M,N in ai,H do L[M]=N end end if I then for M,N in ai,I do C(N,L)end end return L
+end local D=B('Folder','['..ad..']')for E,F in ai,ab do C(F,D)end for E,F in ai,aa do local G=s[E]t[G]=F u[G]=E local H=
+G.ClassName if H=='LocalScript'or H=='Script'then i(w,G)end end local function E(F)local G,H=F.ClassName,v[F]if H and G
+=='ModuleScript'then return ak(H)end local I=t[F]local function J(K)K=e(K)local L,M,N=F:GetFullName(),n(K,
 '[^:]+:(%d+): (.+)')if not M or not h then return L..':*: '..(N or K)end M=f(M)local O=u[F]local P=h[O]local Q=M-P+1 if
 Q<0 then Q='?'end return L..':'..Q..': '..N end if G=='LocalScript'or G=='Script'then local K,L=d(I)if not K then ah(J(L
 ),0)end else local K={d(I)}local L=j(K,1)if not L then local M=j(K,1)ah(J(M),0)end v[F]=K return ak(K)end end function a
