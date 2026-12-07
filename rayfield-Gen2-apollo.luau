@@ -2058,38 +2058,41 @@ GenerateGUID(false),IgnoreGuiInset=true,ResetOnSpawn=false,Enabled=true,DisplayO
 ZIndexBehavior=Enum.ZIndexBehavior.Global,Parent=f.guiContainer})M.main=M:Create('Frame',{Name=M.name,ZIndex=1,
 AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.fromOffset((M.size.X.Offset-50),0),
 BackgroundTransparency=1,Visible=false,Parent=M.screenGui},{BackgroundColor3={'WindowColor',C}})M.drag=ac(ab.Parent.drag
-).new(M)M.windowCorner=M:Create('UICorner',{Parent=M.main},{CornerRadius='CornerRoundness'})M.windowStroke=M:Create(
-'UIStroke',{Transparency=1,Parent=M.main},{Color='SurfaceStroke'})M.windowGradient=M:Create('UIGradient',{Rotation=135,
-Offset=Vector2.new(0,0),Parent=M.main},{Color={'WindowColor',function(N)return ag.toColorSequence(M.theme.
-WindowGradientColor or N)end},Transparency={'WindowColor',function()return M.theme.WindowGradientTransparency or
-NumberSequence.new(0)end}})M.bottomFade=M:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0
-,AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1),Size=M.layout.fadeSize,ZIndex=ai.zIndex.bottomFade,
-BackgroundTransparency=1,Parent=M.main})M.bottomFadeCorner=M:_roundCorners(M.bottomFade,M.layout.fadeCorners)M.
-bottomFadeGradient=M:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,0.2),Transparency=M.layout.fadeTransparency,
-Parent=M.bottomFade},{Color={'WindowColor',function(N)return ColorSequence.new(ag.toColorSequence(N).Keypoints[1].Value)
-end}})M.topbar=M:Create('Frame',{BackgroundTransparency=1,Size=UDim2.new(1,0,0,M.layout.topbarHeight),Active=true,Parent
-=M.main})M.topContainer=M:Create('Frame',{Size=UDim2.new(0,300,0,24),Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.
-AutomaticSize.Y,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,Parent=M.topbar})M.topContainerLayout=M:Create(
-'UIListLayout',{Padding=UDim.new(0,8),FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.
-VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M
-.topContainer})M.titleContainer=M:Create('Frame',{Size=UDim2.fromOffset(50,24),Position=UDim2.new(0,25,0.5,0),
-AutomaticSize=Enum.AutomaticSize.XY,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,LayoutOrder=1,Parent=M.
-topContainer})M.titleContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,3),FillDirection=Enum.FillDirection.
-Vertical,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.titleContainer})
-if M.name then M.title=M:Create('TextLabel',{Text=aj.t(M.name),FontFace=f.brandFont(Enum.FontWeight.Medium),Size=UDim2.
-fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=20,TextXAlignment=Enum.
-TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=M.titleContainer},{FontFace='Font',TextColor3=
-'TitlingColor'})end if M.icon then M.topbarIcon=M:Create('ImageLabel',{Image=M.icon,BackgroundTransparency=1,Size=UDim2.
-fromOffset(32,32),ImageTransparency=1,Parent=M.topContainer},{ImageColor3='TitlingColor'})end if M.subheading then M.
-subtitle=M:Create('TextLabel',{Text=aj.t(M.subheading),Size=UDim2.fromOffset(50,12),AutomaticSize=Enum.AutomaticSize.X,
-BackgroundTransparency=1,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=
-M.titleContainer},{TextColor3='TitlingColor',FontFace='Font'})end M.tagContainer=M:Create('Frame',{AnchorPoint=Vector2.
-new(0,0.5),Position=UDim2.new(0,25,0.5,0),Size=UDim2.fromOffset(50,24),AutomaticSize=Enum.AutomaticSize.XY,
-BackgroundTransparency=1,LayoutOrder=2,Visible=false,Parent=M.topContainer})M.tagContainerLayout=M:Create('UIListLayout'
-,{Padding=UDim.new(0,5),FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,
-SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.tagContainer})M.windowShadow=M:CreateGlow(M.main,'ShadowColor',20,1)M.
-elements=M:Create('Frame',{Size=UDim2.new(1,0,1,-M.layout.chromeHeight),Position=UDim2.fromScale(1,1),AnchorPoint=
-Vector2.new(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,BackgroundTransparency=1,
+).new(M)M.windowCorner=M:Create('UICorner',{Parent=M.main},{CornerRadius='CornerRoundness'})M.windowGradientOverlay=M:
+Create('Frame',{Name='WindowGradientOverlay',Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),BackgroundColor3=
+Color3.fromRGB(255,255,255),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=1,Parent=M.main})M.
+windowGradientOverlayCorner=M:Create('UICorner',{Parent=M.windowGradientOverlay},{CornerRadius='CornerRoundness'})M.
+windowStroke=M:Create('UIStroke',{Transparency=1,Parent=M.main},{Color='SurfaceStroke'})M.windowGradient=M:Create(
+'UIGradient',{Rotation=135,Offset=Vector2.new(0,0),Parent=M.windowGradientOverlay},{Color={'WindowColor',function(N)
+return ag.toColorSequence(M.theme.WindowGradientColor or N)end},Transparency={'WindowColor',function()return M.theme.
+WindowGradientTransparency or NumberSequence.new(0)end}})M.bottomFade=M:Create('Frame',{BackgroundColor3=Color3.fromRGB(
+255,255,255),BorderSizePixel=0,AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1),Size=M.layout.fadeSize,ZIndex=
+ai.zIndex.bottomFade,BackgroundTransparency=1,Parent=M.main})M.bottomFadeCorner=M:_roundCorners(M.bottomFade,M.layout.
+fadeCorners)M.bottomFadeGradient=M:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,0.2),Transparency=M.layout.
+fadeTransparency,Parent=M.bottomFade},{Color={'WindowColor',function(N)return ColorSequence.new(ag.toColorSequence(N).
+Keypoints[1].Value)end}})M.topbar=M:Create('Frame',{BackgroundTransparency=1,Size=UDim2.new(1,0,0,M.layout.topbarHeight)
+,Active=true,Parent=M.main})M.topContainer=M:Create('Frame',{Size=UDim2.new(0,300,0,24),Position=UDim2.new(0,25,0.5,0),
+AutomaticSize=Enum.AutomaticSize.Y,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,Parent=M.topbar})M.
+topContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,8),FillDirection=Enum.FillDirection.Horizontal,
+VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=Enum.
+SortOrder.LayoutOrder,Parent=M.topContainer})M.titleContainer=M:Create('Frame',{Size=UDim2.fromOffset(50,24),Position=
+UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.XY,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,
+LayoutOrder=1,Parent=M.topContainer})M.titleContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,3),FillDirection
+=Enum.FillDirection.Vertical,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent
+=M.titleContainer})if M.name then M.title=M:Create('TextLabel',{Text=aj.t(M.name),FontFace=f.brandFont(Enum.FontWeight.
+Medium),Size=UDim2.fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=20,
+TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=M.titleContainer},{FontFace='Font',
+TextColor3='TitlingColor'})end if M.icon then M.topbarIcon=M:Create('ImageLabel',{Image=M.icon,BackgroundTransparency=1,
+Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent=M.topContainer},{ImageColor3='TitlingColor'})end if M.subheading
+then M.subtitle=M:Create('TextLabel',{Text=aj.t(M.subheading),Size=UDim2.fromOffset(50,12),AutomaticSize=Enum.
+AutomaticSize.X,BackgroundTransparency=1,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,
+TextTransparency=1,Parent=M.titleContainer},{TextColor3='TitlingColor',FontFace='Font'})end M.tagContainer=M:Create(
+'Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,25,0.5,0),Size=UDim2.fromOffset(50,24),AutomaticSize=Enum.
+AutomaticSize.XY,BackgroundTransparency=1,LayoutOrder=2,Visible=false,Parent=M.topContainer})M.tagContainerLayout=M:
+Create('UIListLayout',{Padding=UDim.new(0,5),FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.
+VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.tagContainer})M.windowShadow=M:CreateGlow(M.main,
+'ShadowColor',20,1)M.elements=M:Create('Frame',{Size=UDim2.new(1,0,1,-M.layout.chromeHeight),Position=UDim2.fromScale(1,
+1),AnchorPoint=Vector2.new(1,1),BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,BackgroundTransparency=1,
 ClipsDescendants=true,Parent=M.main})M.elementsLayout=M:Create('UIPageLayout',{Padding=UDim.new(0,0),FillDirection=M.
 layout.pageDirection,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.HorizontalAlignment.Center
 ,SortOrder=Enum.SortOrder.LayoutOrder,ScrollWheelInputEnabled=false,GamepadInputEnabled=false,TouchInputEnabled=false,
@@ -2344,20 +2347,21 @@ BackgroundTransparency=1 J.drag.drag.Visible=true f.tweenService:Create(J.drag.d
 ,4),BackgroundTransparency=0.7}):Play()end)task.delay(0.6,function()J.animating=false J._revealing=false end)end
 function h._firstShow(J)J:_setContentVisible(true)J.drag.drag.Visible=false J.main.Visible=true f.tweenService:Create(J.
 main,TweenInfo.new(1,Enum.EasingStyle.Exponential,Enum.EasingDirection.InOut),{BackgroundTransparency=0,Size=J.size}):
-Play()task.wait(0.85)J:_fadeSurfaces(true,TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out))task.
-wait(0.3)if J.icon then f.tweenService:Create(J.topbarIcon,TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.
-EasingDirection.Out),{ImageTransparency=0}):Play()end if J.title then f.tweenService:Create(J.title,TweenInfo.new(0.4,
-Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{TextTransparency=0}):Play()end task.wait(0.1)if J.subtitle then
-f.tweenService:Create(J.subtitle,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{
-TextTransparency=0.7}):Play()end for K,L in ipairs(J.actionContainer:GetChildren())do if L:IsA'Frame'then task.wait(0.02
-)f.tweenService:Create(L.ImageLabel,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{
-ImageTransparency=0.6}):Play()end end for K,L in J.tags do L:_setShown(true,TweenInfo.new(0.4,Enum.EasingStyle.
-Exponential,Enum.EasingDirection.Out))end task.wait(0.2)task.spawn(function()local K=TweenInfo.new(0.4,Enum.EasingStyle.
-Quint,Enum.EasingDirection.Out)J:_setTabSectionsVisible(true)J:_setTabSectionsShown(true,K)local L=0 for M,N in pairs(J.
-tabs)do if not N.neglectSelector then N.topbarItem.Visible=true N:_applyVisual(if J.selectedTab==N then'selected'else
-'unselected',K)N:_spinGradients()L+=1 if L<=u then task.wait(t)end end end if J.layout.mode=='sidebar'and J.
-tabSearchInput then e.filterTabs(J,J.tabSearchInput.Text)end end)J:_revealElements(0.03,2)task.wait(1)J:_syncDragBar()J.
-drag.drag.Visible=true f.tweenService:Create(J.drag.dragCosmetic,TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.
+Play()f.tweenService:Create(J.windowGradientOverlay,TweenInfo.new(1,Enum.EasingStyle.Exponential,Enum.EasingDirection.
+InOut),{BackgroundTransparency=0}):Play()task.wait(0.85)J:_fadeSurfaces(true,TweenInfo.new(0.6,Enum.EasingStyle.
+Exponential,Enum.EasingDirection.Out))task.wait(0.3)if J.icon then f.tweenService:Create(J.topbarIcon,TweenInfo.new(0.6,
+Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{ImageTransparency=0}):Play()end if J.title then f.tweenService:
+Create(J.title,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),{TextTransparency=0}):Play()end
+task.wait(0.1)if J.subtitle then f.tweenService:Create(J.subtitle,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.
+EasingDirection.Out),{TextTransparency=0.7}):Play()end for K,L in ipairs(J.actionContainer:GetChildren())do if L:IsA
+'Frame'then task.wait(0.02)f.tweenService:Create(L.ImageLabel,TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.
+EasingDirection.Out),{ImageTransparency=0.6}):Play()end end for K,L in J.tags do L:_setShown(true,TweenInfo.new(0.4,Enum
+.EasingStyle.Exponential,Enum.EasingDirection.Out))end task.wait(0.2)task.spawn(function()local K=TweenInfo.new(0.4,Enum
+.EasingStyle.Quint,Enum.EasingDirection.Out)J:_setTabSectionsVisible(true)J:_setTabSectionsShown(true,K)local L=0 for M,
+N in pairs(J.tabs)do if not N.neglectSelector then N.topbarItem.Visible=true N:_applyVisual(if J.selectedTab==N then
+'selected'else'unselected',K)N:_spinGradients()L+=1 if L<=u then task.wait(t)end end end if J.layout.mode=='sidebar'and
+J.tabSearchInput then e.filterTabs(J,J.tabSearchInput.Text)end end)J:_revealElements(0.03,2)task.wait(1)J:_syncDragBar()
+J.drag.drag.Visible=true f.tweenService:Create(J.drag.dragCosmetic,TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.
 EasingDirection.Out),{BackgroundTransparency=0.7}):Play()f.tweenService:Create(J.drag.dragCosmetic,TweenInfo.new(1,Enum.
 EasingStyle.Exponential,Enum.EasingDirection.Out),{Size=UDim2.fromOffset(100,4)}):Play()J.animating=false J._revealing=
 false local K=f.localPlayer if K and J.settings.welcomeToast and c.isNewUser()then J:Toast{title=K.DisplayName,subtitle=
@@ -4186,24 +4190,24 @@ floor(math.min(e,d/(am.minAspectRatio::number)))d=math.floor(math.min(d,e*am.max
 .clone(d)d.defaultSize=c d.minSize=Vector2.new(math.min(d.minSize.X,c.X),math.min(d.minSize.Y,c.Y))if d.minAspectRatio
 then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end if not am or am.X<ag or am.Y<ag then return UDim2.
 fromOffset(d.defaultSize.X,d.defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),ai(d,am.Y)if
-d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{2,2,{'apollo'}},
-{32,1,{'themes'},{{33,2,{'amethyst'}},{36,2,{'ember'}},{37,2,{'frost'}},{35,2,{'default'}},{34,2,{'cobalt'}},{38,2,{
-'rose'}}}},{40,1,{'utility'},{{63,2,{'pageHeading'}},{59,2,{'moveable'}},{42,2,{'assetResolver'}},{41,2,{'HapticEngine'}
-},{54,2,{'layouts'}},{69,2,{'persistenceWrite'}},{52,2,{'image'}},{64,2,{'path'}},{60,2,{'network'}},{45,2,{'enums'}},{
-49,2,{'fontManager'}},{44,2,{'constants'}},{51,2,{'heartbeat'}},{57,2,{'log'}},{58,2,{'lucide'}},{66,2,{
-'persistenceConfig'}},{61,2,{'odometer'}},{65,2,{'persistence'}},{74,2,{'variables'}},{56,2,{'lockable'}},{53,2,{
-'imageCache'}},{75,2,{'windowSizing'}},{55,2,{'locale'}},{43,2,{'colors'}},{73,2,{'textMetrics'}},{72,2,{'sia'}},{62,2,{
-'ordering'}},{71,2,{'services'}},{50,2,{'functions'}},{67,2,{'persistencePaths'}},{68,2,{'persistenceSettings'}},{70,2,{
-'runtime'}},{46,2,{'filesystem'}},{48,2,{'flagNames'}},{47,2,{'filesystemManager'}}}},{3,1,{'components'},{{23,2,{'stat'
-}},{17,2,{'popup'}},{10,2,{'divider'}},{24,2,{'tab'}},{18,2,{'progress'}},{14,2,{'input'}},{29,2,{'toast'}},{25,2,{
-'tabSection'}},{9,2,{'descriptor'}},{30,2,{'toggle'}},{13,2,{'group'}},{28,2,{'text'}},{5,2,{'button'}},{27,2,{'tag'}},{
-31,2,{'window'}},{26,2,{'tabSelector'}},{19,2,{'search'}},{6,2,{'chrome'}},{11,2,{'drag'}},{16,2,{'notification'}},{22,2
-,{'slider'}},{21,2,{'sidebar'}},{12,2,{'dropdown'}},{8,2,{'console'}},{20,2,{'section'}},{15,2,{'keybind'}},{7,2,{
-'colorpicker'}},{4,2,{'action'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,
-unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze
-or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if
-p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder'
-,[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},
+d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end return af end)()end},{{1,2,{'Rayfield'},{{40,1,{'utility'}
+,{{52,2,{'image'}},{61,2,{'odometer'}},{44,2,{'constants'}},{41,2,{'HapticEngine'}},{56,2,{'lockable'}},{48,2,{
+'flagNames'}},{57,2,{'log'}},{46,2,{'filesystem'}},{58,2,{'lucide'}},{71,2,{'services'}},{42,2,{'assetResolver'}},{69,2,
+{'persistenceWrite'}},{43,2,{'colors'}},{75,2,{'windowSizing'}},{62,2,{'ordering'}},{73,2,{'textMetrics'}},{74,2,{
+'variables'}},{49,2,{'fontManager'}},{66,2,{'persistenceConfig'}},{45,2,{'enums'}},{68,2,{'persistenceSettings'}},{70,2,
+{'runtime'}},{67,2,{'persistencePaths'}},{47,2,{'filesystemManager'}},{72,2,{'sia'}},{65,2,{'persistence'}},{55,2,{
+'locale'}},{53,2,{'imageCache'}},{64,2,{'path'}},{63,2,{'pageHeading'}},{60,2,{'network'}},{59,2,{'moveable'}},{51,2,{
+'heartbeat'}},{54,2,{'layouts'}},{50,2,{'functions'}}}},{2,2,{'apollo'}},{3,1,{'components'},{{28,2,{'text'}},{7,2,{
+'colorpicker'}},{20,2,{'section'}},{30,2,{'toggle'}},{29,2,{'toast'}},{27,2,{'tag'}},{6,2,{'chrome'}},{10,2,{'divider'}}
+,{14,2,{'input'}},{26,2,{'tabSelector'}},{19,2,{'search'}},{11,2,{'drag'}},{21,2,{'sidebar'}},{8,2,{'console'}},{25,2,{
+'tabSection'}},{22,2,{'slider'}},{24,2,{'tab'}},{15,2,{'keybind'}},{23,2,{'stat'}},{31,2,{'window'}},{18,2,{'progress'}}
+,{9,2,{'descriptor'}},{12,2,{'dropdown'}},{5,2,{'button'}},{13,2,{'group'}},{4,2,{'action'}},{17,2,{'popup'}},{16,2,{
+'notification'}}}},{32,1,{'themes'},{{34,2,{'cobalt'}},{36,2,{'ember'}},{37,2,{'frost'}},{35,2,{'default'}},{33,2,{
+'amethyst'}},{38,2,{'rose'}}}},{39,2,{'types'}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,unpack,
+coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
+function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p
+and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[
+2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{},
 function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},function(z
 )local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)
 for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z,A,B)
