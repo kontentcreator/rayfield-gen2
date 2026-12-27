@@ -4301,7 +4301,7 @@ NumberSequenceKeypoint.new(0.7007,0.631),NumberSequenceKeypoint.new(1,1)}}ae.
 sidebar={mode='sidebar',topbarHeight=af,chromeHeight=af,tabPageLeftInset=0,
 tabPageRightInset=0,elementSectionInset=40,railWidth=178,railCollapsedWidth=64,
 railCollapseBelow=500,rowHeight=38,rowCornerRadius=11,rowSpacing=6,railPadding=
-14,rowInset=11,rowPadding=10,rowContentSpacing=7,rowIconSize=19,footerHeight=40,
+14,rowInset=11,rowPadding=17,rowContentSpacing=7,rowIconSize=19,footerHeight=40,
 avatarSize=30,pageDirection=Enum.FillDirection.Vertical,cardTransparency=0.98,
 cardStrokeRotation=55,cardCorners={'TopLeftRadius','BottomRightRadius'},
 cardStrokeTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.9),
@@ -6237,32 +6237,32 @@ minAspectRatio then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end
 if not am or am.X<ag or am.Y<ag then return UDim2.fromOffset(d.defaultSize.X,d.
 defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),
 ai(d,am.Y)if d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end
-return af end)()end},{{1,2,{'Rayfield'},{{40,2,{'types'}},{3,1,{'components'},{{
-12,2,{'dropdown'}},{27,2,{'tabSelector'}},{30,2,{'toast'}},{31,2,{'toggle'}},{32
-,2,{'window'}},{18,2,{'progress'}},{9,2,{'descriptor'}},{29,2,{'text'}},{28,2,{
-'tag'}},{26,2,{'tabSection'}},{14,2,{'input'}},{21,2,{'settingsUI'}},{4,2,{
-'action'}},{10,2,{'divider'}},{25,2,{'tab'}},{5,2,{'button'}},{13,2,{'group'}},{
-24,2,{'stat'}},{23,2,{'slider'}},{22,2,{'sidebar'}},{11,2,{'drag'}},{7,2,{
-'colorpicker'}},{20,2,{'section'}},{15,2,{'keybind'}},{6,2,{'chrome'}},{19,2,{
-'search'}},{17,2,{'popup'}},{16,2,{'notification'}},{8,2,{'console'}}}},{41,1,{
-'utility'},{{48,2,{'filesystem'}},{56,2,{'layouts'}},{74,2,{'sia'}},{63,2,{
-'odometer'}},{43,2,{'assetResolver'}},{76,2,{'textMetrics'}},{54,2,{'image'}},{
-44,2,{'colors'}},{65,2,{'pageHeading'}},{53,2,{'heartbeat'}},{49,2,{
-'filesystemManager'}},{61,2,{'moveable'}},{58,2,{'lockable'}},{55,2,{
-'imageCache'}},{72,2,{'runtime'}},{59,2,{'log'}},{68,2,{'persistenceConfig'}},{
-62,2,{'network'}},{71,2,{'persistenceWrite'}},{67,2,{'persistence'}},{73,2,{
-'services'}},{78,2,{'windowSizing'}},{42,2,{'HapticEngine'}},{66,2,{'path'}},{60
-,2,{'lucide'}},{77,2,{'variables'}},{75,2,{'tabMotion'}},{69,2,{
-'persistencePaths'}},{50,2,{'flagNames'}},{70,2,{'persistenceSettings'}},{51,2,{
-'fontManager'}},{46,2,{'elementSurface'}},{52,2,{'functions'}},{57,2,{'locale'}}
-,{47,2,{'enums'}},{64,2,{'ordering'}},{45,2,{'constants'}}}},{2,2,{'apollo'}},{
-33,1,{'themes'},{{34,2,{'amethyst'}},{36,2,{'default'}},{35,2,{'cobalt'}},{37,2,
-{'ember'}},{38,2,{'frost'}},{39,2,{'rose'}}}}}}},'0.4.2','Rayfield',string,task,
-setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,
-tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
-function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)==
-'Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af
-and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]=
+return af end)()end},{{1,2,{'Rayfield'},{{3,1,{'components'},{{20,2,{'section'}}
+,{24,2,{'stat'}},{15,2,{'keybind'}},{12,2,{'dropdown'}},{18,2,{'progress'}},{11,
+2,{'drag'}},{23,2,{'slider'}},{31,2,{'toggle'}},{5,2,{'button'}},{4,2,{'action'}
+},{25,2,{'tab'}},{7,2,{'colorpicker'}},{22,2,{'sidebar'}},{32,2,{'window'}},{30,
+2,{'toast'}},{19,2,{'search'}},{29,2,{'text'}},{6,2,{'chrome'}},{28,2,{'tag'}},{
+27,2,{'tabSelector'}},{17,2,{'popup'}},{9,2,{'descriptor'}},{26,2,{'tabSection'}
+},{10,2,{'divider'}},{13,2,{'group'}},{16,2,{'notification'}},{14,2,{'input'}},{
+8,2,{'console'}},{21,2,{'settingsUI'}}}},{40,2,{'types'}},{33,1,{'themes'},{{36,
+2,{'default'}},{39,2,{'rose'}},{35,2,{'cobalt'}},{38,2,{'frost'}},{34,2,{
+'amethyst'}},{37,2,{'ember'}}}},{2,2,{'apollo'}},{41,1,{'utility'},{{54,2,{
+'image'}},{65,2,{'pageHeading'}},{44,2,{'colors'}},{66,2,{'path'}},{78,2,{
+'windowSizing'}},{48,2,{'filesystem'}},{63,2,{'odometer'}},{70,2,{
+'persistenceSettings'}},{64,2,{'ordering'}},{56,2,{'layouts'}},{53,2,{
+'heartbeat'}},{59,2,{'log'}},{67,2,{'persistence'}},{58,2,{'lockable'}},{43,2,{
+'assetResolver'}},{75,2,{'tabMotion'}},{51,2,{'fontManager'}},{55,2,{
+'imageCache'}},{61,2,{'moveable'}},{77,2,{'variables'}},{68,2,{
+'persistenceConfig'}},{47,2,{'enums'}},{74,2,{'sia'}},{49,2,{'filesystemManager'
+}},{57,2,{'locale'}},{76,2,{'textMetrics'}},{42,2,{'HapticEngine'}},{73,2,{
+'services'}},{50,2,{'flagNames'}},{60,2,{'lucide'}},{72,2,{'runtime'}},{71,2,{
+'persistenceWrite'}},{46,2,{'elementSurface'}},{69,2,{'persistencePaths'}},{52,2
+,{'functions'}},{45,2,{'constants'}},{62,2,{'network'}}}}}}},'0.4.2','Rayfield',
+string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,
+pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.
+freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g
+,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local
+p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]=
 'Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{}
 ,{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.
 Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},
