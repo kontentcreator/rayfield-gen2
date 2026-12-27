@@ -2154,7 +2154,7 @@ ac(ab.Parent.sidebar).setProfileEnabled(ah,M)end)end L:AddButton(
 ,ah,ai,aj,ak,al,am,b,c,d,e,f,g,h,i,j,k=ac(ae.variables),ac(ae.image),ac(ae.
 locale),ac(ae.constants),ac(ab.Parent.tabSelector),ac(ab.Parent.search),ac(ae.
 elementSurface),{},0,0.7,0.95,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),36,8,78,8,12,24 function am.filterTabs(l,m)m=string.lower(m
+EasingDirection.Out),36,8,78,8,12,15 function am.filterTabs(l,m)m=string.lower(m
 or'')local n,o=0,{}for p,q in l.tabs do if q.neglectSelector or not q.topbarItem
 then continue end local r,s,t=string.lower(tostring(q.name or'')),string.lower(
 tostring(q._apolloSubTabParent or'')),string.lower(tostring(q._apolloDescription
@@ -2207,25 +2207,27 @@ fromOffset(i,i),Size=UDim2.new(1,-(i+j),1,-i*2),BackgroundColor3=Color3.new(1,1,
 1),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=1,Parent=n.sidebar})n.
 sidebarPanelStroke=al.apply(n,n.sidebarPanel,1)if n.topContainer then n.
 topContainer.Parent=n.sidebar n.topContainer.AnchorPoint=Vector2.zero n.
-topContainer.Position=UDim2.new(0,k,0,19)n.topContainer.Size=UDim2.new(1,-(k+j+
-15),0,42)n.topContainer.ZIndex=3 end for p,q in{n.topbarIcon,n.titleContainer,n.
-title,n.subtitle,n.tagContainer}do if q then q.ZIndex=3 end end if n.topbarIcon
-then n.topbarIcon.Size=UDim2.fromOffset(27,27)end n.hideHint=n:Create('Frame',{
-Name='HideHint',AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,o.rowInset,1,-
-i),Size=UDim2.new(1,-o.rowInset*2,0,27),BackgroundTransparency=1,Parent=n.
-sidebar})n.hideHintKey=n:Create('TextLabel',{Name='ToggleKey',Text=n.settings.
-toggleKeybind.Name,TextSize=13,BackgroundColor3=Color3.fromRGB(17,19,22),
-BackgroundTransparency=0.05,BorderSizePixel=0,Size=UDim2.fromOffset(27,27),
-TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.
-Center,ZIndex=3,Parent=n.hideHint},{TextColor3='ContentColor',FontFace='Font'})n
-:Create('UICorner',{CornerRadius=UDim.new(0,7),Parent=n.hideHintKey})n:Create(
-'UIStroke',{Color=Color3.fromRGB(70,74,82),Thickness=1,Transparency=0.45,Parent=
-n.hideHintKey})n.hideHintText=n:Create('TextLabel',{Name='HintText',Text=
-'to hide',TextSize=12,Position=UDim2.fromOffset(37,0),Size=UDim2.new(1,-37,1,0),
-BackgroundTransparency=1,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=3,Parent
-=n.hideHint},{TextColor3='PlaceholderColor',FontFace='Font'})n.tabSearch=n:
-Create('Frame',{Name='TabSearch',Position=UDim2.new(0,o.rowInset,0,h),Size=UDim2
-.new(1,-(o.rowInset*2+j),0,f),BackgroundColor3=Color3.fromRGB(255,255,255),
+topContainer.Position=UDim2.new(0,k,0,19)n.topContainer.Size=UDim2.new(1,-(k+j+8
+),0,42)n.topContainer.ZIndex=3 end if n.topContainerLayout then n.
+topContainerLayout.Padding=UDim.new(0,5)end if n.title then n.title.TextSize=18
+end for p,q in{n.topbarIcon,n.titleContainer,n.title,n.subtitle,n.tagContainer}
+do if q then q.ZIndex=3 end end if n.topbarIcon then n.topbarIcon.Size=UDim2.
+fromOffset(23,23)end n.hideHint=n:Create('Frame',{Name='HideHint',AnchorPoint=
+Vector2.new(0,1),Position=UDim2.new(0,o.rowInset,1,-i),Size=UDim2.new(1,-o.
+rowInset*2,0,27),BackgroundTransparency=1,Parent=n.sidebar})n.hideHintKey=n:
+Create('TextLabel',{Name='ToggleKey',Text=n.settings.toggleKeybind.Name,TextSize
+=13,BackgroundColor3=Color3.fromRGB(17,19,22),BackgroundTransparency=0.05,
+BorderSizePixel=0,Size=UDim2.fromOffset(27,27),TextXAlignment=Enum.
+TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=3,Parent=
+n.hideHint},{TextColor3='ContentColor',FontFace='Font'})n:Create('UICorner',{
+CornerRadius=UDim.new(0,7),Parent=n.hideHintKey})n:Create('UIStroke',{Color=
+Color3.fromRGB(70,74,82),Thickness=1,Transparency=0.45,Parent=n.hideHintKey})n.
+hideHintText=n:Create('TextLabel',{Name='HintText',Text='to hide',TextSize=12,
+Position=UDim2.fromOffset(37,0),Size=UDim2.new(1,-37,1,0),BackgroundTransparency
+=1,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=3,Parent=n.hideHint},{
+TextColor3='PlaceholderColor',FontFace='Font'})n.tabSearch=n:Create('Frame',{
+Name='TabSearch',Position=UDim2.new(0,o.rowInset,0,h),Size=UDim2.new(1,-(o.
+rowInset*2+j),0,f),BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=0.94,BorderSizePixel=0,ZIndex=2,Parent=n.sidebar})n:
 Create('UICorner',{CornerRadius=UDim.new(0,11),Parent=n.tabSearch})n:Create(
 'UIStroke',{Color=Color3.fromRGB(255,255,255),Transparency=0.9,Thickness=1,
@@ -2298,11 +2300,11 @@ topContainerLayout.HorizontalAlignment=Enum.HorizontalAlignment.Center if n.
 titleContainer then n.titleContainer.Visible=false end if n.tagContainer then n.
 tagContainer.Visible=false end if n.topbarIcon then n.topbarIcon.Size=UDim2.
 fromOffset(24,24)end else n.topContainer.AnchorPoint=Vector2.zero n.topContainer
-.Position=UDim2.new(0,k,0,19)n.topContainer.Size=UDim2.new(1,-(k+j+15),0,42)n.
+.Position=UDim2.new(0,k,0,19)n.topContainer.Size=UDim2.new(1,-(k+j+8),0,42)n.
 topContainerLayout.HorizontalAlignment=Enum.HorizontalAlignment.Left if n.
 titleContainer then n.titleContainer.Visible=true end if n.tagContainer then n.
 tagContainer.Visible=true end if n.topbarIcon then n.topbarIcon.Size=UDim2.
-fromOffset(27,27)end end end if n.tabSearch then if q then n.tabSearch.Position=
+fromOffset(23,23)end end end if n.tabSearch then if q then n.tabSearch.Position=
 UDim2.new(0,math.max(0,(o-40)/2),0,h)n.tabSearch.Size=UDim2.fromOffset(40,f)n.
 tabSearchInput.Visible=false n.tabSearchClear.Visible=false n.tabSearchIcon.
 Position=UDim2.new(0.5,-8,0,10)else n.tabSearch.Position=UDim2.new(0,p.rowInset,
@@ -4297,10 +4299,10 @@ UDim2.new(1,0,-9.3E-2,100),fadeTransparency=NumberSequence.new{
 NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.4414,0),
 NumberSequenceKeypoint.new(0.7007,0.631),NumberSequenceKeypoint.new(1,1)}}ae.
 sidebar={mode='sidebar',topbarHeight=af,chromeHeight=af,tabPageLeftInset=0,
-tabPageRightInset=0,elementSectionInset=40,railWidth=220,railCollapsedWidth=64,
+tabPageRightInset=0,elementSectionInset=40,railWidth=178,railCollapsedWidth=64,
 railCollapseBelow=500,rowHeight=38,rowCornerRadius=11,rowSpacing=6,railPadding=
-14,rowInset=15,rowPadding=10,rowContentSpacing=10,rowIconSize=19,footerHeight=40
-,avatarSize=30,pageDirection=Enum.FillDirection.Vertical,cardTransparency=0.98,
+14,rowInset=11,rowPadding=10,rowContentSpacing=7,rowIconSize=19,footerHeight=40,
+avatarSize=30,pageDirection=Enum.FillDirection.Vertical,cardTransparency=0.98,
 cardStrokeRotation=55,cardCorners={'TopLeftRadius','BottomRightRadius'},
 cardStrokeTransparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0.9),
 NumberSequenceKeypoint.new(0.128,0.95),NumberSequenceKeypoint.new(0.414,0.985),
@@ -6235,27 +6237,27 @@ minAspectRatio then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end
 if not am or am.X<ag or am.Y<ag then return UDim2.fromOffset(d.defaultSize.X,d.
 defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),
 ai(d,am.Y)if d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end
-return af end)()end},{{1,2,{'Rayfield'},{{41,1,{'utility'},{{64,2,{'ordering'}},
-{68,2,{'persistenceConfig'}},{75,2,{'tabMotion'}},{47,2,{'enums'}},{77,2,{
-'variables'}},{53,2,{'heartbeat'}},{67,2,{'persistence'}},{71,2,{
-'persistenceWrite'}},{54,2,{'image'}},{72,2,{'runtime'}},{55,2,{'imageCache'}},{
-58,2,{'lockable'}},{59,2,{'log'}},{45,2,{'constants'}},{57,2,{'locale'}},{50,2,{
-'flagNames'}},{70,2,{'persistenceSettings'}},{73,2,{'services'}},{42,2,{
-'HapticEngine'}},{56,2,{'layouts'}},{69,2,{'persistencePaths'}},{43,2,{
-'assetResolver'}},{49,2,{'filesystemManager'}},{78,2,{'windowSizing'}},{76,2,{
-'textMetrics'}},{63,2,{'odometer'}},{74,2,{'sia'}},{61,2,{'moveable'}},{51,2,{
-'fontManager'}},{52,2,{'functions'}},{60,2,{'lucide'}},{46,2,{'elementSurface'}}
-,{44,2,{'colors'}},{62,2,{'network'}},{65,2,{'pageHeading'}},{66,2,{'path'}},{48
-,2,{'filesystem'}}}},{2,2,{'apollo'}},{3,1,{'components'},{{17,2,{'popup'}},{8,2
-,{'console'}},{10,2,{'divider'}},{32,2,{'window'}},{16,2,{'notification'}},{30,2
-,{'toast'}},{5,2,{'button'}},{11,2,{'drag'}},{31,2,{'toggle'}},{25,2,{'tab'}},{
-29,2,{'text'}},{28,2,{'tag'}},{12,2,{'dropdown'}},{9,2,{'descriptor'}},{27,2,{
-'tabSelector'}},{26,2,{'tabSection'}},{4,2,{'action'}},{24,2,{'stat'}},{20,2,{
-'section'}},{19,2,{'search'}},{13,2,{'group'}},{23,2,{'slider'}},{15,2,{
-'keybind'}},{22,2,{'sidebar'}},{14,2,{'input'}},{21,2,{'settingsUI'}},{6,2,{
-'chrome'}},{7,2,{'colorpicker'}},{18,2,{'progress'}}}},{40,2,{'types'}},{33,1,{
-'themes'},{{37,2,{'ember'}},{35,2,{'cobalt'}},{36,2,{'default'}},{39,2,{'rose'}}
-,{34,2,{'amethyst'}},{38,2,{'frost'}}}}}}},'0.4.2','Rayfield',string,task,
+return af end)()end},{{1,2,{'Rayfield'},{{40,2,{'types'}},{3,1,{'components'},{{
+12,2,{'dropdown'}},{27,2,{'tabSelector'}},{30,2,{'toast'}},{31,2,{'toggle'}},{32
+,2,{'window'}},{18,2,{'progress'}},{9,2,{'descriptor'}},{29,2,{'text'}},{28,2,{
+'tag'}},{26,2,{'tabSection'}},{14,2,{'input'}},{21,2,{'settingsUI'}},{4,2,{
+'action'}},{10,2,{'divider'}},{25,2,{'tab'}},{5,2,{'button'}},{13,2,{'group'}},{
+24,2,{'stat'}},{23,2,{'slider'}},{22,2,{'sidebar'}},{11,2,{'drag'}},{7,2,{
+'colorpicker'}},{20,2,{'section'}},{15,2,{'keybind'}},{6,2,{'chrome'}},{19,2,{
+'search'}},{17,2,{'popup'}},{16,2,{'notification'}},{8,2,{'console'}}}},{41,1,{
+'utility'},{{48,2,{'filesystem'}},{56,2,{'layouts'}},{74,2,{'sia'}},{63,2,{
+'odometer'}},{43,2,{'assetResolver'}},{76,2,{'textMetrics'}},{54,2,{'image'}},{
+44,2,{'colors'}},{65,2,{'pageHeading'}},{53,2,{'heartbeat'}},{49,2,{
+'filesystemManager'}},{61,2,{'moveable'}},{58,2,{'lockable'}},{55,2,{
+'imageCache'}},{72,2,{'runtime'}},{59,2,{'log'}},{68,2,{'persistenceConfig'}},{
+62,2,{'network'}},{71,2,{'persistenceWrite'}},{67,2,{'persistence'}},{73,2,{
+'services'}},{78,2,{'windowSizing'}},{42,2,{'HapticEngine'}},{66,2,{'path'}},{60
+,2,{'lucide'}},{77,2,{'variables'}},{75,2,{'tabMotion'}},{69,2,{
+'persistencePaths'}},{50,2,{'flagNames'}},{70,2,{'persistenceSettings'}},{51,2,{
+'fontManager'}},{46,2,{'elementSurface'}},{52,2,{'functions'}},{57,2,{'locale'}}
+,{47,2,{'enums'}},{64,2,{'ordering'}},{45,2,{'constants'}}}},{2,2,{'apollo'}},{
+33,1,{'themes'},{{34,2,{'amethyst'}},{36,2,{'default'}},{35,2,{'cobalt'}},{37,2,
+{'ember'}},{38,2,{'frost'}},{39,2,{'rose'}}}}}}},'0.4.2','Rayfield',string,task,
 setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,
 tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
 function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)==
