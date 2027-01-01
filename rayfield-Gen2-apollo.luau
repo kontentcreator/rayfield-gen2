@@ -4053,15 +4053,26 @@ af,ag)local ah,ai=pcall(function()return af:FromValue(ag)end)if ah and ai then
 return ai end local aj,ak=pcall(function()return af:GetEnumItems()end)if not aj
 then return nil end for al,am in ak do if am.Value==ag then return am end end
 return nil end return ae end)()end,[48]=function()local aa,ab,ac=a(48)local ad
-return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent.elementSurface),ac(ab.
-Parent.variables),ac(ab.Parent.image),ac(ab.Parent.Parent.components.group),{},
-200 local function ak(al)while al and al.tab do al=al.tab end return al end
-local function al(am)if am._apolloFeaturePanels then return am.
-_apolloFeaturePanels end local b={buttons=setmetatable({},{__mode='k'})}am.
-_apolloFeaturePanels=b local c=am:Create('Frame',{Name='FeaturePanel',
+return(function(...)local ae,af,ag,ah,ai=ac(ab.Parent.elementSurface),ac(ab.
+Parent.variables),ac(ab.Parent.Parent.components.group),{},200 local function aj
+(ak,al,am)local b=ak:Create('Frame',{Name='Gear',BackgroundTransparency=1,
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromOffset(20,20),BorderSizePixel=0,ZIndex=am,Parent=al})local c=ak:Create(
+'Frame',{BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=
+UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(12,12),BorderSizePixel=0,ZIndex=
+am+1,Parent=b})ak:Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=c})ak:
+Create('UIStroke',{Thickness=1.8,Parent=c},{Color='ContentColor'})for d=0,7 do
+local e=d*math.pi/4 local f=ak:Create('Frame',{AnchorPoint=Vector2.new(0.5,0.5),
+Position=UDim2.new(0.5,math.sin(e)*7.5,0.5,-math.cos(e)*7.5),Size=UDim2.
+fromOffset(3,4),Rotation=d*45,BorderSizePixel=0,ZIndex=am+1,Parent=b},{
+BackgroundColor3='ContentColor'})ak:Create('UICorner',{CornerRadius=UDim.new(1,0
+),Parent=f})end return b end local function ak(al)while al and al.tab do al=al.
+tab end return al end local function al(am)if am._apolloFeaturePanels then
+return am._apolloFeaturePanels end local b={buttons=setmetatable({},{__mode='k'}
+)}am._apolloFeaturePanels=b local c=am:Create('Frame',{Name='FeaturePanel',
 AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-10,0,10),Size=UDim2.new(0.49,
 0,1,-20),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Visible=false,
-Active=true,ZIndex=aj,Parent=am.main})am._apolloFeaturePanelFrame=c ae.apply(am,
+Active=true,ZIndex=ai,Parent=am.main})am._apolloFeaturePanelFrame=c ae.apply(am,
 c)am:Create('UISizeConstraint',{MaxSize=Vector2.new(420,10000),Parent=c})local d
 ,e=am:Create('TextLabel',{Name='Title',Text='',TextSize=17,TextXAlignment=Enum.
 TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,BackgroundTransparency=
@@ -4070,37 +4081,33 @@ TextColor3='TitlingColor',FontFace='Font'}),am:Create('TextButton',{Name='Close'
 ,Text='\u{2715}',TextSize=17,AutoButtonColor=false,BackgroundTransparency=1,
 Position=UDim2.new(1,-41,0,7),Size=UDim2.fromOffset(34,32),Parent=c},{TextColor3
 ='ContentColor',FontFace='Font'})am:Create('UICorner',{CornerRadius=UDim.new(0,8
-),Parent=e})local f,g=am:Create('TextButton',{Name='Settings',Text='',
+),Parent=e})local f=am:Create('TextButton',{Name='Settings',Text='',
 AutoButtonColor=false,Visible=false,BackgroundTransparency=1,Position=UDim2.new(
-1,-75,0,7),Size=UDim2.fromOffset(32,32),Parent=c}),ag.lucideText'settings'local
-h=am:Create('TextLabel',{Text=g and g.Text or'\u{2699}',TextSize=17,FontFace=g
-and g.FontFace or nil,BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),
-Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(20,20),Parent=f},{
-TextColor3='ContentColor',FontFace=if g then nil else'Font'})b.buttons[f]=h
-local i=am:Create('Frame',{Name='Pages',BackgroundTransparency=1,Position=UDim2.
-fromOffset(4,46),Size=UDim2.new(1,-8,1,-50),Parent=c})b.frame,b.title,b.pages=c,
-d,i local function j()local k,l,m=am.main.AbsolutePosition,am.main.AbsoluteSize,
-am.screenGui.AbsoluteSize local n,o=math.max(0,k.X-16),math.max(0,m.X-k.X-l.X-16
-)local p=math.max(n,o)local q=p<220 f.Visible=q d.Size=UDim2.new(1,if q then-96
-else-62,0,46)if q then c.AnchorPoint=Vector2.new(1,0)c.Position=UDim2.new(1,-10,
-0,10)c.Size=UDim2.new(0.49,0,1,-20)else local r=math.min(320,p)c.AnchorPoint=
-Vector2.new(0,0)c.Position=if o>=n then UDim2.new(1,8,0,10)else UDim2.new(0,-r-8
-,0,10)c.Size=UDim2.new(0,r,1,-20)end end am:Connect(am.main:
-GetPropertyChangedSignal'AbsolutePosition',j)am:Connect(am.main:
-GetPropertyChangedSignal'AbsoluteSize',j)am:Connect(am.screenGui:
-GetPropertyChangedSignal'AbsoluteSize',j)j()function b.Close(k)if k.active then
-k.active.page.Visible=false end k.active=nil c.Visible=false end function b.
-Toggle(k,l)if k.active==l then k:Close()return end if k.active then k.active.
-page.Visible=false end k.active=l j()d.Text=l.name l.page.Visible=true c.Visible
+1,-75,0,7),Size=UDim2.fromOffset(32,32),Parent=c})local g=aj(am,f,1)b.buttons[f]
+=g local h=am:Create('Frame',{Name='Pages',BackgroundTransparency=1,Position=
+UDim2.fromOffset(4,46),Size=UDim2.new(1,-8,1,-50),Parent=c})b.frame,b.title,b.
+pages=c,d,h local function i()local j,k,l=am.main.AbsolutePosition,am.main.
+AbsoluteSize,am.screenGui.AbsoluteSize local m,n=math.max(0,j.X-16),math.max(0,l
+.X-j.X-k.X-16)local o=math.max(m,n)local p=o<220 f.Visible=p d.Size=UDim2.new(1,
+if p then-96 else-62,0,46)if p then c.AnchorPoint=Vector2.new(1,0)c.Position=
+UDim2.new(1,-10,0,10)c.Size=UDim2.new(0.49,0,1,-20)else local q=math.min(320,o)c
+.AnchorPoint=Vector2.new(0,0)c.Position=if n>=m then UDim2.new(1,8,0,10)else
+UDim2.new(0,-q-8,0,10)c.Size=UDim2.new(0,q,1,-20)end end am:Connect(am.main:
+GetPropertyChangedSignal'AbsolutePosition',i)am:Connect(am.main:
+GetPropertyChangedSignal'AbsoluteSize',i)am:Connect(am.screenGui:
+GetPropertyChangedSignal'AbsoluteSize',i)i()function b.Close(j)if j.active then
+j.active.page.Visible=false end j.active=nil c.Visible=false end function b.
+Toggle(j,k)if j.active==k then j:Close()return end if j.active then j.active.
+page.Visible=false end j.active=k i()d.Text=k.name k.page.Visible=true c.Visible
 =true end am:Connect(e.Activated,function()b:Close()end)am:Connect(f.Activated,
-function()b:Close()end)am:Connect(af.runService.RenderStepped,function(k)if am.
-hidden or am.minimised then return end local l=af.userInputService:
-GetMouseLocation()for m,n in pairs(b.buttons)do if m.Parent and m.Visible and m:
-IsDescendantOf(am.screenGui)then local o,p=m.AbsolutePosition,m.AbsoluteSize
-local q,r=math.abs(l.X-o.X-p.X/2)<=p.X/2+12 and math.abs(l.Y-o.Y-p.Y/2)<=p.Y/2+
-10,n.Rotation%360 if q then n.Rotation=(r+math.min(k,0.05)*180)%360 else local s
-=(r+180)%360-180 n.Rotation=if math.abs(s)<0.5 then 0 else r-s*math.min(1,k*12)
-end end end end)return b end function ai.attach(am,b)if am.
+function()b:Close()end)am:Connect(af.runService.RenderStepped,function(j)if am.
+hidden or am.minimised then return end local k=af.userInputService:
+GetMouseLocation()for l,m in pairs(b.buttons)do if l.Parent and l.Visible and l:
+IsDescendantOf(am.screenGui)then local n,o=l.AbsolutePosition,l.AbsoluteSize
+local p,q=math.abs(k.X-n.X-o.X/2)<=o.X/2+12 and math.abs(k.Y-n.Y-o.Y/2)<=o.Y/2+
+10,m.Rotation%360 if p then m.Rotation=(q+math.min(j,0.05)*180)%360 else local r
+=(q+180)%360-180 m.Rotation=if math.abs(r)<0.5 then 0 else q-r*math.min(1,j*12)
+end end end end)return b end function ah.attach(am,b)if am.
 _apolloFeaturePanelGroup then return am._apolloFeaturePanelGroup end local c=am.
 window local d=al(c)local e=c:Create('ScrollingFrame',{Name='Feature_'..am.name,
 Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,Visible=
@@ -4108,107 +4115,102 @@ false,CanvasSize=UDim2.new(),AutomaticCanvasSize=Enum.AutomaticSize.Y,
 ScrollBarThickness=3,ScrollingDirection=Enum.ScrollingDirection.Y,Parent=d.pages
 },{ScrollBarImageColor3='AccentColor'})c:Create('UIPadding',{PaddingTop=UDim.
 new(0,4),PaddingBottom=UDim.new(0,8),Parent=e})local f={window=c,tabPage=e,
-direction=Enum.FillDirection.Vertical,forgetState=am.forgetState}local g=b(ah.
+direction=Enum.FillDirection.Vertical,forgetState=am.forgetState}local g=b(ag.
 new(f,{direction='column'}))g._apolloPanelRows=true g.layout.Padding=UDim.new(0,
 4)g.main.Size=UDim2.new(1,0,0,0)am._apolloFeaturePanelGroup=g am.Panel=g local h
 =ak(am.tab)local i,j={name=am.name,page=e,group=g,sourceTab=h},c:Create(
 'TextButton',{Name='FeatureSettings',Text='',AutoButtonColor=false,
 BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-9,
 0.5,0),Size=UDim2.fromOffset(32,32),ZIndex=12,Parent=am.main})c:Create(
-'UICorner',{CornerRadius=UDim.new(0,8),Parent=j})local k=ag.lucideText'settings'
-local l=c:Create('TextLabel',{Name='Gear',Text=k and k.Text or'\u{2699}',
-TextSize=17,FontFace=k and k.FontFace or nil,BackgroundTransparency=1,
-AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
-fromOffset(20,20),ZIndex=13,Parent=j},{TextColor3='ContentColor',FontFace=if k
-then nil else'Font'})d.buttons[j]=l c:ConnectFor(am,j.Activated,function()d:
-Toggle(i)end)c:ConnectFor(am,j.MouseEnter,function()j.BackgroundTransparency=0.9
-end)c:ConnectFor(am,j.MouseLeave,function()j.BackgroundTransparency=1 end)local
-m=am.main.Parent while m and m~=c.main do if m:IsA'GuiObject'then local n=m c:
-ConnectFor(am,n:GetPropertyChangedSignal'Visible',function()if not n.Visible and
-d.active==i then d:Close()end end)end m=m.Parent end am.
-_apolloFeaturePanelDispose=function()if d.active==i then d:Close()end d.buttons[
-j]=nil c:DestroySubtree(e)end if am.compact then local n=am.interact:
-FindFirstChildOfClass'UIPadding'if n then n.PaddingRight=UDim.new(0,49)end if am
-._widthManaged then local o=am.main.Size am.main.Size=UDim2.new(o.X.Scale,o.X.
-Offset+34,o.Y.Scale,o.Y.Offset)end else am.functionContainer.Position=UDim2.new(
-1,-48,0.5,0)am.container.Size=UDim2.new(1,-125,0,16)am.title.AutomaticSize=Enum.
-AutomaticSize.None am.title.Size=UDim2.new(1,am.icon and-21 or 0,0,16)am.title.
-TextWrapped=false am.title.TextTruncate=Enum.TextTruncate.AtEnd end return g end
-function ai.configure(am,b,c)if type(b)~='table'then return am end local d,e=b.
-Panel or b.panel,b.PanelTabs or b.paneltabs if not d and not e then return am
-end c=c or ac(ab.Parent.Parent.apollo)._decorateHost local f=ai.attach(am,c)f.
-AddPanelTab=f.AddSubTab function am.AddPanelTab(g,h,i,j)return f:AddPanelTab(h,i
-,j)end if type(d)=='function'then d(f)end if type(e)=='table'then for g,h in
-ipairs(e)do local i,j=f:AddPanelTab(h.Name or h.name or'Options',h.Icon or h.
-icon,h.Description or h.description),h.Build or h.build if type(j)=='function'
-then j(i)end end end return am end function ai.forFeature(am)local b=if type(am)
-=='table'then table.clone(am)else{}b.Panel=b.Panel or b.panel or true return b
-end return ai end)()end,[49]=function()local aa,ab,ac=a(49)local ad return(
-function(...)local ae,af=ac(ab.Parent.services),{}local ag=ae.getService
-'RunService':IsStudio()local ah=not ag and typeof(writefile)=='function'and
-typeof(readfile)=='function'and typeof(isfile)=='function'and typeof(isfolder)==
-'function'and typeof(makefolder)=='function'and typeof(listfiles)=='function'and
-typeof(delfile)=='function'and typeof(delfolder)=='function'if ah then function
-af.writefile(ai,aj)writefile(ai,aj)end function af.readfile(ai)return readfile(
-ai)end if typeof(appendfile)=='function'then function af.appendfile(ai,aj)
-appendfile(ai,aj)end end function af.isfile(ai)return isfile(ai)end function af.
-delfile(ai)delfile(ai)end function af.listfiles(ai)return listfiles(ai)end
-function af.makefolder(ai)makefolder(ai)end function af.isfolder(ai)return
-isfolder(ai)end function af.delfolder(ai)delfolder(ai)end elseif ag then local
-ai=Instance.new'Folder'ai.Name='Filesystem'ai.Parent=ae.getService
-'ReplicatedStorage'local function aj(ak)local al={}for am in string.gmatch(ak,
-'[^/]+')do table.insert(al,am)end return al end local function ak(al,am)local b=
-ai for c=1,#al-1 do local d=b:FindFirstChild(al[c])if not d then if not am then
-return nil end local e=Instance.new'Folder'e.Name=al[c]e.Parent=b d=e end b=d
-end return b end local function al(am)if am and am:IsA'StringValue'then return
-am end return nil end function af.writefile(am,b)local c=aj(am)assert(#c>0,
-'Invalid path')local d=ak(c,true)assert(d,'Invalid path')local e=c[#c]local f=d:
-FindFirstChild(e)local g=al(f)if g then g.Value=b else if f then f:Destroy()end
-local h=Instance.new'StringValue'h.Name=e h.Value=b h.Parent=d end end function
-af.readfile(am)local b=aj(am)assert(#b>0,'Invalid path')local c=ak(b,false)
-assert(c,'File not found: '..am)local d=c:FindFirstChild(b[#b])local e=al(d)
-assert(e,'File not found: '..am)return e.Value end function af.isfile(am)local b
-=aj(am)if#b==0 then return false end local c=ak(b,false)if not c then return
-false end return al(c:FindFirstChild(b[#b]))~=nil end function af.listfiles(am)
-local b,c=aj(am),ai for d,e in b do local f=c:FindFirstChild(e)if not f or not f
-:IsA'Folder'then error('Folder not found: '..am)end c=f end local d={}for e,f in
-c:GetChildren()do table.insert(d,am..'/'..f.Name)end return d end function af.
-delfile(am)local b=aj(am)assert(#b>0,'Invalid path')local c=ak(b,false)assert(c,
-'File not found: '..am)local d=c:FindFirstChild(b[#b])local e=al(d)assert(e,
-'File not found: '..am)e:Destroy()end function af.makefolder(am)local b=aj(am)if
-#b==0 then return end local c=ai for d,e in b do local f=c:FindFirstChild(e)if
-not f then local g=Instance.new'Folder'g.Name=e g.Parent=c f=g end c=f end end
-function af.isfolder(am)local b=aj(am)if#b==0 then return false end local c=ai
-for d,e in b do local f=c:FindFirstChild(e)if not f or not f:IsA'Folder'then
-return false end c=f end return true end function af.delfolder(am)local b=aj(am)
-assert(#b>0,'Invalid path')local c=ak(b,false)assert(c,'Folder not found: '..am)
-local d=c:FindFirstChild(b[#b])assert(d and d:IsA'Folder','Folder not found: '..
-am)d:Destroy()end end if af.writefile and not af.appendfile then function af.
-appendfile(ai,aj)local ak=if af.isfile(ai)then af.readfile(ai)else nil af.
-writefile(ai,if ak then ak..aj else aj)end end function af.ensureFolder(ai)if
-not af.isfolder(ai)then af.makefolder(ai)end end function af.ensureDir(ai)local
-aj=''for ak in string.gmatch(ai,'[^/]+')do aj=if aj==''then ak else aj..'/'..ak
-if not af.isfolder(aj)then af.makefolder(aj)end end end return af end)()end,[50]
-=function()local aa,ab,ac=a(50)local ad return(function(...)local ae,af,ag,ah=
-ac(ab.Parent.filesystem),ac(ab.Parent.path),'Rayfield',{}ah.__index=ah function
-ah.new(ai)local aj=ai or ag local ak=(setmetatable({root=aj,assets=aj..'/Assets'
-},ah))pcall(ae.ensureFolder,ak.root)pcall(ae.ensureFolder,ak.assets)return ak
-end function ah.getPath(ai,aj)return af.join(ai.root,aj)end function ah.
-getAssetsFolder(ai,aj)if aj then local ak=af.join(ai.assets,aj)pcall(ae.
-ensureFolder,ak)return ak end return ai.assets end function ah.getRootFolder(ai)
-return ai.root end return ah end)()end,[51]=function()local aa,ab,ac=a(51)local
-ad return(function(...)local ae,af,ag={},2166136261,16777619 local function ah(
-ai)local aj=af for ak=1,#ai do aj=bit32.bxor(aj,string.byte(ai,ak))local al=aj%
-65536 local am=(aj-al)/65536 aj=(((am*ag)%65536)*65536+al*ag)%4294967296 end
-return aj end function ae.deriveFlagFromName(ai)local aj=ai:gsub('(%S+)',
-function(aj)return aj:sub(1,1):upper()..aj:sub(2,-1)end):gsub('[^%w]','')if aj==
-''and ai~=''then return string.format('Flag%08x',ah(ai))end return aj end return
-ae end)()end,[52]=function()local aa,ab,ac=a(52)local ad return(function(...)
-local ae=ac(ab.Parent.services)local af,ag,ah,ai,aj,ak=ae.getService
-'HttpService',ae.getService'RunService',ac(ab.Parent.filesystem),ac(ab.Parent.
-assetResolver),ac(ab.Parent.log),ac(ab.Parent.path)local function al(am)local b,
-c=pcall(function()return af:JSONEncode(am)end)if b and type(c)=='string'then
-return c else aj.warn('Failed to encode JSON:',c)return nil end end
+'UICorner',{CornerRadius=UDim.new(0,8),Parent=j})local k=aj(c,j,13)d.buttons[j]=
+k c:ConnectFor(am,j.Activated,function()d:Toggle(i)end)c:ConnectFor(am,j.
+MouseEnter,function()j.BackgroundTransparency=0.9 end)c:ConnectFor(am,j.
+MouseLeave,function()j.BackgroundTransparency=1 end)local l=am.main.Parent while
+l and l~=c.main do if l:IsA'GuiObject'then local m=l c:ConnectFor(am,m:
+GetPropertyChangedSignal'Visible',function()if not m.Visible and d.active==i
+then d:Close()end end)end l=l.Parent end am._apolloFeaturePanelDispose=function(
+)if d.active==i then d:Close()end d.buttons[j]=nil c:DestroySubtree(e)end if am.
+compact then local m=am.interact:FindFirstChildOfClass'UIPadding'if m then m.
+PaddingRight=UDim.new(0,49)end if am._widthManaged then local n=am.main.Size am.
+main.Size=UDim2.new(n.X.Scale,n.X.Offset+34,n.Y.Scale,n.Y.Offset)end else am.
+functionContainer.Position=UDim2.new(1,-48,0.5,0)am.container.Size=UDim2.new(1,-
+125,0,16)am.title.AutomaticSize=Enum.AutomaticSize.None am.title.Size=UDim2.new(
+1,am.icon and-21 or 0,0,16)am.title.TextWrapped=false am.title.TextTruncate=Enum
+.TextTruncate.AtEnd end return g end function ah.configure(am,b,c)if type(b)~=
+'table'then return am end local d,e=b.Panel or b.panel,b.PanelTabs or b.
+paneltabs if not d and not e then return am end c=c or ac(ab.Parent.Parent.
+apollo)._decorateHost local f=ah.attach(am,c)f.AddPanelTab=f.AddSubTab function
+am.AddPanelTab(g,h,i,j)return f:AddPanelTab(h,i,j)end if type(d)=='function'then
+d(f)end if type(e)=='table'then for g,h in ipairs(e)do local i,j=f:AddPanelTab(h
+.Name or h.name or'Options',h.Icon or h.icon,h.Description or h.description),h.
+Build or h.build if type(j)=='function'then j(i)end end end return am end
+function ah.forFeature(am)local b=if type(am)=='table'then table.clone(am)else{}
+b.Panel=b.Panel or b.panel or true return b end return ah end)()end,[49]=
+function()local aa,ab,ac=a(49)local ad return(function(...)local ae,af=ac(ab.
+Parent.services),{}local ag=ae.getService'RunService':IsStudio()local ah=not ag
+and typeof(writefile)=='function'and typeof(readfile)=='function'and typeof(
+isfile)=='function'and typeof(isfolder)=='function'and typeof(makefolder)==
+'function'and typeof(listfiles)=='function'and typeof(delfile)=='function'and
+typeof(delfolder)=='function'if ah then function af.writefile(ai,aj)writefile(ai
+,aj)end function af.readfile(ai)return readfile(ai)end if typeof(appendfile)==
+'function'then function af.appendfile(ai,aj)appendfile(ai,aj)end end function af
+.isfile(ai)return isfile(ai)end function af.delfile(ai)delfile(ai)end function
+af.listfiles(ai)return listfiles(ai)end function af.makefolder(ai)makefolder(ai)
+end function af.isfolder(ai)return isfolder(ai)end function af.delfolder(ai)
+delfolder(ai)end elseif ag then local ai=Instance.new'Folder'ai.Name=
+'Filesystem'ai.Parent=ae.getService'ReplicatedStorage'local function aj(ak)local
+al={}for am in string.gmatch(ak,'[^/]+')do table.insert(al,am)end return al end
+local function ak(al,am)local b=ai for c=1,#al-1 do local d=b:FindFirstChild(al[
+c])if not d then if not am then return nil end local e=Instance.new'Folder'e.
+Name=al[c]e.Parent=b d=e end b=d end return b end local function al(am)if am and
+am:IsA'StringValue'then return am end return nil end function af.writefile(am,b)
+local c=aj(am)assert(#c>0,'Invalid path')local d=ak(c,true)assert(d,
+'Invalid path')local e=c[#c]local f=d:FindFirstChild(e)local g=al(f)if g then g.
+Value=b else if f then f:Destroy()end local h=Instance.new'StringValue'h.Name=e
+h.Value=b h.Parent=d end end function af.readfile(am)local b=aj(am)assert(#b>0,
+'Invalid path')local c=ak(b,false)assert(c,'File not found: '..am)local d=c:
+FindFirstChild(b[#b])local e=al(d)assert(e,'File not found: '..am)return e.Value
+end function af.isfile(am)local b=aj(am)if#b==0 then return false end local c=
+ak(b,false)if not c then return false end return al(c:FindFirstChild(b[#b]))~=
+nil end function af.listfiles(am)local b,c=aj(am),ai for d,e in b do local f=c:
+FindFirstChild(e)if not f or not f:IsA'Folder'then error('Folder not found: '..
+am)end c=f end local d={}for e,f in c:GetChildren()do table.insert(d,am..'/'..f.
+Name)end return d end function af.delfile(am)local b=aj(am)assert(#b>0,
+'Invalid path')local c=ak(b,false)assert(c,'File not found: '..am)local d=c:
+FindFirstChild(b[#b])local e=al(d)assert(e,'File not found: '..am)e:Destroy()end
+function af.makefolder(am)local b=aj(am)if#b==0 then return end local c=ai for d
+,e in b do local f=c:FindFirstChild(e)if not f then local g=Instance.new'Folder'
+g.Name=e g.Parent=c f=g end c=f end end function af.isfolder(am)local b=aj(am)if
+#b==0 then return false end local c=ai for d,e in b do local f=c:FindFirstChild(
+e)if not f or not f:IsA'Folder'then return false end c=f end return true end
+function af.delfolder(am)local b=aj(am)assert(#b>0,'Invalid path')local c=ak(b,
+false)assert(c,'Folder not found: '..am)local d=c:FindFirstChild(b[#b])assert(d
+and d:IsA'Folder','Folder not found: '..am)d:Destroy()end end if af.writefile
+and not af.appendfile then function af.appendfile(ai,aj)local ak=if af.isfile(ai
+)then af.readfile(ai)else nil af.writefile(ai,if ak then ak..aj else aj)end end
+function af.ensureFolder(ai)if not af.isfolder(ai)then af.makefolder(ai)end end
+function af.ensureDir(ai)local aj=''for ak in string.gmatch(ai,'[^/]+')do aj=if
+aj==''then ak else aj..'/'..ak if not af.isfolder(aj)then af.makefolder(aj)end
+end end return af end)()end,[50]=function()local aa,ab,ac=a(50)local ad return(
+function(...)local ae,af,ag,ah=ac(ab.Parent.filesystem),ac(ab.Parent.path),
+'Rayfield',{}ah.__index=ah function ah.new(ai)local aj=ai or ag local ak=(
+setmetatable({root=aj,assets=aj..'/Assets'},ah))pcall(ae.ensureFolder,ak.root)
+pcall(ae.ensureFolder,ak.assets)return ak end function ah.getPath(ai,aj)return
+af.join(ai.root,aj)end function ah.getAssetsFolder(ai,aj)if aj then local ak=af.
+join(ai.assets,aj)pcall(ae.ensureFolder,ak)return ak end return ai.assets end
+function ah.getRootFolder(ai)return ai.root end return ah end)()end,[51]=
+function()local aa,ab,ac=a(51)local ad return(function(...)local ae,af,ag={},
+2166136261,16777619 local function ah(ai)local aj=af for ak=1,#ai do aj=bit32.
+bxor(aj,string.byte(ai,ak))local al=aj%65536 local am=(aj-al)/65536 aj=(((am*ag)
+%65536)*65536+al*ag)%4294967296 end return aj end function ae.deriveFlagFromName
+(ai)local aj=ai:gsub('(%S+)',function(aj)return aj:sub(1,1):upper()..aj:sub(2,-1
+)end):gsub('[^%w]','')if aj==''and ai~=''then return string.format('Flag%08x',
+ah(ai))end return aj end return ae end)()end,[52]=function()local aa,ab,ac=a(52)
+local ad return(function(...)local ae=ac(ab.Parent.services)local af,ag,ah,ai,aj
+,ak=ae.getService'HttpService',ae.getService'RunService',ac(ab.Parent.filesystem
+),ac(ab.Parent.assetResolver),ac(ab.Parent.log),ac(ab.Parent.path)local function
+al(am)local b,c=pcall(function()return af:JSONEncode(am)end)if b and type(c)==
+'string'then return c else aj.warn('Failed to encode JSON:',c)return nil end end
 local function am(b)local c,d=pcall(function()return af:JSONDecode(b)end)if c
 then return d else aj.warn('Failed to decode JSON:',d)return nil end end local b
 ={}b.__type='fontManager'local function c(d)local e=d if type(e)~='table'or
@@ -6357,51 +6359,51 @@ minAspectRatio then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end
 if not am or am.X<ag or am.Y<ag then return UDim2.fromOffset(d.defaultSize.X,d.
 defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),
 ai(d,am.Y)if d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end
-return af end)()end},{{1,2,{'Rayfield'},{{40,2,{'types'}},{3,1,{'components'},{{
-7,2,{'colorpicker'}},{6,2,{'chrome'}},{8,2,{'console'}},{18,2,{'progress'}},{21,
-2,{'settingsUI'}},{26,2,{'tabSection'}},{31,2,{'toggle'}},{15,2,{'keybind'}},{11
-,2,{'drag'}},{20,2,{'section'}},{27,2,{'tabSelector'}},{10,2,{'divider'}},{24,2,
-{'stat'}},{28,2,{'tag'}},{32,2,{'window'}},{12,2,{'dropdown'}},{16,2,{
-'notification'}},{25,2,{'tab'}},{19,2,{'search'}},{9,2,{'descriptor'}},{23,2,{
-'slider'}},{22,2,{'sidebar'}},{13,2,{'group'}},{30,2,{'toast'}},{14,2,{'input'}}
-,{17,2,{'popup'}},{4,2,{'action'}},{29,2,{'text'}},{5,2,{'button'}}}},{33,1,{
-'themes'},{{36,2,{'default'}},{34,2,{'amethyst'}},{39,2,{'rose'}},{37,2,{'ember'
-}},{35,2,{'cobalt'}},{38,2,{'frost'}}}},{2,2,{'apollo'}},{41,1,{'utility'},{{62,
-2,{'moveable'}},{56,2,{'imageCache'}},{50,2,{'filesystemManager'}},{64,2,{
-'odometer'}},{78,2,{'variables'}},{66,2,{'pageHeading'}},{52,2,{'fontManager'}},
-{61,2,{'lucide'}},{58,2,{'locale'}},{53,2,{'functions'}},{43,2,{'assetResolver'}
-},{57,2,{'layouts'}},{68,2,{'persistence'}},{71,2,{'persistenceSettings'}},{44,2
-,{'colors'}},{67,2,{'path'}},{63,2,{'network'}},{42,2,{'HapticEngine'}},{49,2,{
-'filesystem'}},{54,2,{'heartbeat'}},{65,2,{'ordering'}},{48,2,{'featurePanel'}},
-{79,2,{'windowSizing'}},{60,2,{'log'}},{76,2,{'tabMotion'}},{45,2,{'constants'}}
-,{75,2,{'sia'}},{74,2,{'services'}},{72,2,{'persistenceWrite'}},{47,2,{'enums'}}
-,{73,2,{'runtime'}},{70,2,{'persistencePaths'}},{77,2,{'textMetrics'}},{51,2,{
-'flagNames'}},{69,2,{'persistenceConfig'}},{46,2,{'elementSurface'}},{59,2,{
-'lockable'}},{55,2,{'image'}}}}}}},'0.4.2','Rayfield',string,task,setmetatable,
-error,next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,
-_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return
-i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=
-d(c,'@lune/task')if p and q then af=q end end local p=af and af.defer local q,r,
-s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',
-[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A=
-{GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..
-A B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,
-y[z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in
-ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},
-FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C
-do if D.Name==A then return D end end if B then for D in ai,C do return D:
-FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(z,A)
-local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end},
-WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},
-{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,
-'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
-"Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in
-ai,F do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah(
-'Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and
-N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end
-return E(G,...)end end local function B(C,D,E)local F,G=(ag({},{__mode='k'}))
-local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"'
-,3)end local function I(J)ah('Unable to assign (virtual) property '..J..
+return af end)()end},{{1,2,{'Rayfield'},{{3,1,{'components'},{{23,2,{'slider'}},
+{10,2,{'divider'}},{9,2,{'descriptor'}},{30,2,{'toast'}},{29,2,{'text'}},{13,2,{
+'group'}},{31,2,{'toggle'}},{32,2,{'window'}},{28,2,{'tag'}},{27,2,{
+'tabSelector'}},{22,2,{'sidebar'}},{7,2,{'colorpicker'}},{4,2,{'action'}},{6,2,{
+'chrome'}},{8,2,{'console'}},{12,2,{'dropdown'}},{16,2,{'notification'}},{14,2,{
+'input'}},{24,2,{'stat'}},{5,2,{'button'}},{21,2,{'settingsUI'}},{25,2,{'tab'}},
+{11,2,{'drag'}},{19,2,{'search'}},{15,2,{'keybind'}},{20,2,{'section'}},{18,2,{
+'progress'}},{17,2,{'popup'}},{26,2,{'tabSection'}}}},{41,1,{'utility'},{{72,2,{
+'persistenceWrite'}},{69,2,{'persistenceConfig'}},{62,2,{'moveable'}},{70,2,{
+'persistencePaths'}},{60,2,{'log'}},{58,2,{'locale'}},{77,2,{'textMetrics'}},{76
+,2,{'tabMotion'}},{73,2,{'runtime'}},{53,2,{'functions'}},{66,2,{'pageHeading'}}
+,{51,2,{'flagNames'}},{63,2,{'network'}},{68,2,{'persistence'}},{67,2,{'path'}},
+{79,2,{'windowSizing'}},{55,2,{'image'}},{48,2,{'featurePanel'}},{59,2,{
+'lockable'}},{75,2,{'sia'}},{50,2,{'filesystemManager'}},{64,2,{'odometer'}},{74
+,2,{'services'}},{45,2,{'constants'}},{65,2,{'ordering'}},{78,2,{'variables'}},{
+71,2,{'persistenceSettings'}},{46,2,{'elementSurface'}},{57,2,{'layouts'}},{44,2
+,{'colors'}},{54,2,{'heartbeat'}},{43,2,{'assetResolver'}},{52,2,{'fontManager'}
+},{56,2,{'imageCache'}},{49,2,{'filesystem'}},{61,2,{'lucide'}},{42,2,{
+'HapticEngine'}},{47,2,{'enums'}}}},{33,1,{'themes'},{{36,2,{'default'}},{39,2,{
+'rose'}},{35,2,{'cobalt'}},{37,2,{'ember'}},{38,2,{'frost'}},{34,2,{'amethyst'}}
+}},{2,2,{'apollo'}},{40,2,{'types'}}}}},'0.4.2','Rayfield',string,task,
+setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,
+tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
+function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)==
+'Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af
+and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]=
+'Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{}
+,{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.
+Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},
+function(z)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={
+{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants(
+)do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z
+,A,B)local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then
+for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={
+{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B
+end B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z
+:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in
+ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not
+y[G]then ah("Expected ':' not '.' calling member function "..B,2)end local H={
+...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N
+then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L==
+'nil'and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)
+end end return E(G,...)end end local function B(C,D,E)local F,G=(ag({},{__mode=
+'k'}))local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..
+D..'"',3)end local function I(J)ah('Unable to assign (virtual) property '..J..
 '. Property is read only',3)end local J,K={},{}K.__metatable=false K.__index=
 function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif
 M=='Parent'then return E elseif C=='StringValue'and M=='Value'then return G else
