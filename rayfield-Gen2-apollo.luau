@@ -4063,62 +4063,113 @@ stroke=ColorSequence.new(Color3.fromRGB(248,250,252),Color3.fromRGB(205,210,216)
 1500,drag=1000,toast=2000,toastContent=2001,restoreContent=100001,
 restoreInteract=100002}ae.displayOrder={window=99999,banner=100000,popup=100001}
 return ae end)()end,[46]=function()local aa,ab,ac=a(46)local ad return(function(
-...)local ae={}local function af(ag)if ag.__type=='Dropdown'then return ag:
-_callbackValue()end return ag.value end local function ag(ah,ai)if type(ai)==
-'function'then local aj,ak=pcall(ai,ah)return aj and ak==true end if type(ah)==
-'table'then if type(ai)~='table'then return table.find(ah,ai)~=nil end if#ah~=#
-ai then return false end for aj,ak in ipairs(ai)do if not table.find(ah,ak)then
-return false end end return true end return ah==ai end function ae.new(ah)local
-ai,aj=ah.window,ah:CreateGroup{direction='column'}local ak=ai.
-_apolloDependencyWatchers if not ak then ak=setmetatable({},{__mode='k'})ai.
-_apolloDependencyWatchers=ak end local al={}local function am()for b,c in
-ipairs(al)do local d=ak[c[1] ]if d then d[aj]=nil end end end function aj.
-_evaluateDependencies(b)local c=b._apolloSubtabVisible~=false for d,e in ipairs(
-al)do if not ag(af(e[1]),e[2])then c=false break end end b.main.Visible=c end
-function aj.SetupDependencies(b,c)assert(type(c)=='table',
-'SetupDependencies expects a list of {control, value} pairs')local d={}for e,f
-in ipairs(c)do local g=type(f)=='table'and f[1]assert(type(g)=='table'and g.
-window==ai,'Dependency controls must belong to this window')table.insert(d,{g,f[
-2]})end am()al=d for e,f in ipairs(al)do local g=f[1]local h=ak[g]if not h then
-h=setmetatable({},{__mode='k'})ak[g]=h end h[b]=true end b:
-_evaluateDependencies()return b end aj._apolloDependencyDispose=am aj.
-_apolloDependencyBox=true aj.main.Name='DependencyBox'aj.main.Visible=false
-return aj end return ae end)()end,[47]=function()local aa,ab,ac=a(47)local ad
-return(function(...)local ae={}function ae.apply(af,ag,ah)ag.BackgroundColor3=
-Color3.new(1,1,1)af:Create('UICorner',{Parent=ag},{CornerRadius=
-'GroupboxCornerRadius'})af:Create('UIGradient',{Rotation=270,Parent=ag},{Color=
-'ElementGradient'})local ai=af:Create('UIStroke',{Color=Color3.new(1,1,1),
-Thickness=1,Transparency=ah or 0,Parent=ag})af:Create('UIGradient',{Rotation=270
-,Parent=ai},{Color='ElementStrokeGradient'})return ai end return ae end)()end,[
-48]=function()local aa,ab,ac=a(48)local ad return(function(...)local ae={}
-function ae.itemFromValue(af,ag)local ah,ai=pcall(function()return af:FromValue(
-ag)end)if ah and ai then return ai end local aj,ak=pcall(function()return af:
-GetEnumItems()end)if not aj then return nil end for al,am in ak do if am.Value==
-ag then return am end end return nil end return ae end)()end,[49]=function()
-local aa,ab,ac=a(49)local ad return(function(...)local ae,af,ag,ah,ai,aj,ak,al=
-ac(ab.Parent.elementSurface),ac(ab.Parent.variables),ac(ab.Parent.image),ac(ab.
-Parent.constants),ac(ab.Parent.Parent.components.group),ac(ab.Parent.Parent.
-components.action),{},200 local function am(b,c,d)return b:Create('ImageLabel',{
-Name='Gear',Image='cog',BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5
-),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(19,19),BorderSizePixel
-=0,ZIndex=d,Parent=c},{ImageColor3='ContentColor'})end local function b(c)while
-c and c.tab do c=c.tab end return c end local function c(d)if d.
-_apolloFeaturePanels then return d._apolloFeaturePanels end local e={buttons=
-setmetatable({},{__mode='k'})}d._apolloFeaturePanels=e local f=d:Create('Frame',
-{Name='FeaturePanel',AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-10,0,10)
-,Size=UDim2.new(0.49,0,1,-20),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel
-=0,Visible=false,Active=true,ZIndex=al,Parent=d.main})d._apolloFeaturePanelFrame
-=f ae.apply(d,f)d:Create('UISizeConstraint',{MaxSize=Vector2.new(420,10000),
-Parent=f})local g,h,i,j=d:Create('ImageLabel',{Name='FeatureIcon',Image='cog',
-BackgroundTransparency=1,Position=UDim2.fromOffset(16,20),Size=UDim2.fromOffset(
-24,24),Parent=f},{ImageColor3='TitlingColor'}),d:Create('TextLabel',{Name=
-'Title',Text='',TextSize=17,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate
-=Enum.TextTruncate.AtEnd,BackgroundTransparency=1,Position=UDim2.fromOffset(50,
-10),Size=UDim2.new(1,-94,0,25),Parent=f},{TextColor3='TitlingColor',FontFace=
-'Font'}),d:Create('TextLabel',{Name='Subtitle',Text='',TextSize=13,
-TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
-BackgroundTransparency=1,Position=UDim2.fromOffset(50,34),Size=UDim2.new(1,-94,0
-,20),Parent=f},{TextColor3='PlaceholderColor',FontFace='Font'}),aj.new(d,{name=
+...)local ae,af,ag,ah,ai={},ac(ab.Parent.variables),TweenInfo.new(0.26,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out),TweenInfo.new(0.2,Enum.EasingStyle.
+Quad,Enum.EasingDirection.In),TweenInfo.new(0.14,Enum.EasingStyle.Quad,Enum.
+EasingDirection.Out)local function aj(ak)if ak.__type=='Dropdown'then return ak:
+_callbackValue()end return ak.value end local function ak(al,am)if type(am)==
+'function'then local b,c=pcall(am,al)return b and c==true end if type(al)==
+'table'then if type(am)~='table'then return table.find(al,am)~=nil end if#al~=#
+am then return false end for b,c in ipairs(am)do if not table.find(al,c)then
+return false end end return true end return al==am end function ae.new(al)local
+am,b=al.window,al:CreateGroup{direction='column'}local c=b.main local d=c.Size
+local e,f=am:Create('Frame',{Name='DependencyBox',BackgroundTransparency=1,
+BorderSizePixel=0,Size=UDim2.new(d.X.Scale,d.X.Offset,0,0),LayoutOrder=c.
+LayoutOrder,Visible=false,Parent=c.Parent}),c:FindFirstChildOfClass'UIFlexItem'
+if f then f.Parent=e end local g=am:Create('Frame',{Name='ContentClip',
+BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(18,0),Size=
+UDim2.new(1,-18,1,0),ClipsDescendants=true,Parent=e})c.Parent=g c.Position=UDim2
+.fromOffset(0,0)c.Size=UDim2.new(1,0,0,0)c.AutomaticSize=Enum.AutomaticSize.Y b.
+main=e local h=am:Create('Frame',{Name='DependencyConnection',
+BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(0,-8),Size=
+UDim2.new(0,18,1,8),Parent=e})local i,j=am:Create('Frame',{Position=UDim2.
+fromOffset(8,0),Size=UDim2.new(0,2,1,-8),BorderSizePixel=0,
+BackgroundTransparency=1,Parent=h},{BackgroundColor3='AccentColor'}),am:Create(
+'Frame',{Position=UDim2.fromOffset(8,18),Size=UDim2.fromOffset(10,2),
+BorderSizePixel=0,BackgroundTransparency=1,Parent=h},{BackgroundColor3=
+'AccentColor'})am:Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=i})am:
+Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=j})local k,l,m,n,o,p,q=
+false,false,0,{}local function r(s)if not s then return end for t,u in ipairs(s)
+do u:Cancel()end end local function s(t,u,v,w)local x=af.tweenService:Create(t,u
+,v)table.insert(w,x)x:Play()return x end local function t()local u={}for v,w in
+ipairs(c:GetDescendants())do local x={}if w:IsA'GuiObject'then x.
+BackgroundTransparency=w.BackgroundTransparency end if w:IsA'TextLabel'or w:IsA
+'TextButton'or w:IsA'TextBox'then x.TextTransparency=w.TextTransparency x.
+TextStrokeTransparency=w.TextStrokeTransparency end if w:IsA'ImageLabel'or w:IsA
+'ImageButton'then x.ImageTransparency=w.ImageTransparency end if w:IsA'UIStroke'
+then x.Transparency=w.Transparency end if next(x)then u[w]=x end end return u
+end local function u(v,w,x)o=o or t()for y,z in pairs(o)do if y.Parent then
+local A={}for B,C in pairs(z)do A[B]=if v then C else 1 end if x then for B,C in
+pairs(A)do y[B]=C end else s(y,w,A,n)end end end end local function v()if not o
+then return end for w,x in pairs(o)do if w.Parent then for y,z in pairs(x)do w[y
+]=z end end end o=nil end local function w()return math.ceil(b.layout.
+AbsoluteContentSize.Y)end local function x(y)return UDim2.new(d.X.Scale,d.X.
+Offset,0,y)end local function y(z,A)r(q)q={}for B,C in ipairs{i,j}do local D,E,F
+=if z then 0.45 else 1,if C==i then UDim2.new(0,2,1,-8)else UDim2.fromOffset(10,
+2),if C==i then UDim2.fromOffset(2,0)else UDim2.fromOffset(0,2)local G=if z then
+E else F if A then C.BackgroundTransparency=D C.Size=G else s(C,ai,{
+BackgroundTransparency=D,Size=G},q)end end end local z=am.
+_apolloDependencyWatchers if not z then z=setmetatable({},{__mode='k'})am.
+_apolloDependencyWatchers=z end local A={}local function B()for C,D in ipairs(A)
+do local E=z[D[1] ]if E then E[b]=nil end end end function b.
+_evaluateDependencies(C)if l then return end local D=C._apolloSubtabVisible~=
+false for E,F in ipairs(A)do if not ak(aj(F[1]),F[2])then D=false break end end
+if D==k then return end k=D m+=1 local E=m r(n)n={}if p then p:Cancel()p=nil end
+local F=am.hidden or am.minimised if D then e.Visible=true if not o then u(false
+,ag,true)c.Position=UDim2.fromOffset(0,-6)end y(false,true)if F then e.Size=x(w(
+))c.Position=UDim2.fromOffset(0,0)v()y(true,true)else p=s(e,ag,{Size=x(w())},n)
+s(c,ag,{Position=UDim2.fromOffset(0,0)},n)u(true,ag,false)task.delay(0.26,
+function()if l or E~=m then return end v()y(true,false)end)end else y(false,F)if
+F then e.Visible=false e.Size=x(0)v()else u(false,ah,false)p=s(e,ah,{Size=x(0)},
+n)s(c,ah,{Position=UDim2.fromOffset(0,-6)},n)task.delay(0.2,function()if l or E
+~=m then return end e.Visible=false v()end)end end end am:ConnectFor(b,b.layout:
+GetPropertyChangedSignal'AbsoluteContentSize',function()if l or not k then
+return end if p then p:Cancel()p=nil end if am.hidden or am.minimised then e.
+Size=x(w())else p=af.tweenService:Create(e,ag,{Size=x(w())})p:Play()end end)
+function b.SetupDependencies(C,D)assert(type(D)=='table',
+'SetupDependencies expects a list of {control, value} pairs')local E={}for F,G
+in ipairs(D)do local H=type(G)=='table'and G[1]assert(type(H)=='table'and H.
+window==am,'Dependency controls must belong to this window')table.insert(E,{H,G[
+2]})end B()A=E for F,G in ipairs(A)do local H=G[1]local I=z[H]if not I then I=
+setmetatable({},{__mode='k'})z[H]=I end I[C]=true end C:_evaluateDependencies()
+return C end b._apolloDependencyDispose=function()l=true m+=1 B()r(n)r(q)if p
+then p:Cancel()end end b._apolloDependencyBox=true return b end return ae end)()
+end,[47]=function()local aa,ab,ac=a(47)local ad return(function(...)local ae={}
+function ae.apply(af,ag,ah)ag.BackgroundColor3=Color3.new(1,1,1)af:Create(
+'UICorner',{Parent=ag},{CornerRadius='GroupboxCornerRadius'})af:Create(
+'UIGradient',{Rotation=270,Parent=ag},{Color='ElementGradient'})local ai=af:
+Create('UIStroke',{Color=Color3.new(1,1,1),Thickness=1,Transparency=ah or 0,
+Parent=ag})af:Create('UIGradient',{Rotation=270,Parent=ai},{Color=
+'ElementStrokeGradient'})return ai end return ae end)()end,[48]=function()local
+aa,ab,ac=a(48)local ad return(function(...)local ae={}function ae.itemFromValue(
+af,ag)local ah,ai=pcall(function()return af:FromValue(ag)end)if ah and ai then
+return ai end local aj,ak=pcall(function()return af:GetEnumItems()end)if not aj
+then return nil end for al,am in ak do if am.Value==ag then return am end end
+return nil end return ae end)()end,[49]=function()local aa,ab,ac=a(49)local ad
+return(function(...)local ae,af,ag,ah,ai,aj,ak,al=ac(ab.Parent.elementSurface),
+ac(ab.Parent.variables),ac(ab.Parent.image),ac(ab.Parent.constants),ac(ab.Parent
+.Parent.components.group),ac(ab.Parent.Parent.components.action),{},200
+local function am(b,c,d)return b:Create('ImageLabel',{Name='Gear',Image='cog',
+BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.5),Size=UDim2.fromOffset(19,19),BorderSizePixel=0,ZIndex=d,
+Parent=c},{ImageColor3='ContentColor'})end local function b(c)while c and c.tab
+do c=c.tab end return c end local function c(d)if d._apolloFeaturePanels then
+return d._apolloFeaturePanels end local e={buttons=setmetatable({},{__mode='k'})
+}d._apolloFeaturePanels=e local f=d:Create('Frame',{Name='FeaturePanel',
+AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-10,0,10),Size=UDim2.new(0.49,
+0,1,-20),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Visible=false,
+Active=true,ZIndex=al,Parent=d.main})d._apolloFeaturePanelFrame=f ae.apply(d,f)d
+:Create('UISizeConstraint',{MaxSize=Vector2.new(420,10000),Parent=f})local g,h,i
+,j=d:Create('ImageLabel',{Name='FeatureIcon',Image='cog',BackgroundTransparency=
+1,Position=UDim2.fromOffset(16,20),Size=UDim2.fromOffset(24,24),Parent=f},{
+ImageColor3='TitlingColor'}),d:Create('TextLabel',{Name='Title',Text='',TextSize
+=17,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd
+,BackgroundTransparency=1,Position=UDim2.fromOffset(50,10),Size=UDim2.new(1,-94,
+0,25),Parent=f},{TextColor3='TitlingColor',FontFace='Font'}),d:Create(
+'TextLabel',{Name='Subtitle',Text='',TextSize=13,TextXAlignment=Enum.
+TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,BackgroundTransparency=
+1,Position=UDim2.fromOffset(50,34),Size=UDim2.new(1,-94,0,20),Parent=f},{
+TextColor3='PlaceholderColor',FontFace='Font'}),aj.new(d,{name=
 'Close feature panel',icon=ah.icons.close,callback=function()e:Close()end})j.
 action.Parent=f j.action.AnchorPoint=Vector2.new(1,0)j.action.Position=UDim2.
 new(1,-15,0,17)j.action.ZIndex=al+11 j.iconLabel.ZIndex=al+12 j.iconLabel.
@@ -4127,80 +4178,86 @@ ImageTransparency=0.6 j.interact.ZIndex=al+13 local k,l=d:Create('Frame',{Name=
 BorderSizePixel=0,Parent=f},{BackgroundColor3='ElementStroke'}),d:Create(
 'TextButton',{Name='Settings',Text='',AutoButtonColor=false,Visible=false,
 BackgroundTransparency=1,Position=UDim2.new(1,-49,0,13),Size=UDim2.fromOffset(32
-,32),Parent=f})local m=am(d,l,1)e.buttons[l]=m local n,o,p,q=d:Create('Frame',{
-Name='Pages',BackgroundTransparency=1,Position=UDim2.fromOffset(4,73),Size=UDim2
-.new(1,-8,1,-77),Parent=f}),(d:Create('UIScale',{Scale=1,Parent=f}))
-local function r()if p then p:Cancel()p=nil end if q then q:Cancel()q=nil end
-end local function s()r()local t=f.Position f.Position=UDim2.new(t.X.Scale,t.X.
-Offset,t.Y.Scale,t.Y.Offset-12)o.Scale=0.94 local u=TweenInfo.new(0.38,Enum.
-EasingStyle.Back,Enum.EasingDirection.Out)p=af.tweenService:Create(f,u,{Position
-=t})q=af.tweenService:Create(o,u,{Scale=1})p:Play()q:Play()end e.frame,e.title,e
-.pages=f,h,n local function t()local u,v,w=d.main.AbsolutePosition,d.main.
-AbsoluteSize,d.screenGui.AbsoluteSize local x,y=math.max(0,u.X-16),math.max(0,w.
-X-u.X-v.X-16)local z=math.max(x,y)local A=z<220 l.Visible=A h.Size=UDim2.new(1,
-if A then-124 else-94,0,25)i.Size=UDim2.new(1,if A then-124 else-94,0,20)if A
-then f.AnchorPoint=Vector2.new(1,0)f.Position=UDim2.new(1,-10,0,10)f.Size=UDim2.
-new(0.49,0,1,-20)else local B=math.min(320,z)f.AnchorPoint=Vector2.new(0,0)f.
-Position=if y>=x then UDim2.new(1,8,0,10)else UDim2.new(0,-B-8,0,10)f.Size=UDim2
-.new(0,B,1,-20)end end d:Connect(d.main:GetPropertyChangedSignal
-'AbsolutePosition',t)d:Connect(d.main:GetPropertyChangedSignal'AbsoluteSize',t)d
-:Connect(d.screenGui:GetPropertyChangedSignal'AbsoluteSize',t)t()function e.
-Close(u)r()if u.active then u.active.page.Visible=false end u.active=nil f.
-Visible=false end function e.Toggle(u,v)if u.active==v then u:Close()return end
-if u.active then u.active.page.Visible=false end u.active=v t()h.Text=v.name i.
-Text=v.description or'Feature settings'ag.assign(g,'Image',v.icon or'cog')v.page
-.Visible=true f.Visible=true s()end d:Connect(l.Activated,function()e:Close()end
-)d:Connect(af.runService.RenderStepped,function(u)if d.hidden or d.minimised
-then return end local v=af.userInputService:GetMouseLocation()for w,x in pairs(e
-.buttons)do if w.Parent and w.Visible and w:IsDescendantOf(d.screenGui)then
-local y,z=w.AbsolutePosition,w.AbsoluteSize local A,B=math.abs(v.X-y.X-z.X/2)<=z
-.X/2+12 and math.abs(v.Y-y.Y-z.Y/2)<=z.Y/2+10,x.Rotation%360 if A then x.
-Rotation=(B+math.min(u,0.05)*180)%360 else local C=(B+180)%360-180 x.Rotation=if
-math.abs(C)<0.5 then 0 else B-C*math.min(1,u*12)end end end end)return e end
-function ak.attach(d,e)if d._apolloFeaturePanelGroup then return d.
-_apolloFeaturePanelGroup end local f=d.window local g=c(f)local h=f:Create(
-'ScrollingFrame',{Name='Feature_'..d.name,Size=UDim2.fromScale(1,1),
-BackgroundTransparency=1,BorderSizePixel=0,Visible=false,CanvasSize=UDim2.new(),
-AutomaticCanvasSize=Enum.AutomaticSize.Y,ScrollBarThickness=3,ScrollingDirection
-=Enum.ScrollingDirection.Y,Parent=g.pages},{ScrollBarImageColor3='AccentColor'})
-f:Create('UIPadding',{PaddingTop=UDim.new(0,4),PaddingBottom=UDim.new(0,8),
-Parent=h})f:Create('UIListLayout',{FillDirection=Enum.FillDirection.Vertical,
-HorizontalAlignment=Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Padding=UDim.new(0,8),Parent=h})local i=f:Create('Frame',{Name=
-'StatusCard',Size=UDim2.new(1,-20,0,44),BorderSizePixel=0,LayoutOrder=10,Parent=
-h})ae.apply(f,i)f:Create('TextLabel',{Text='Status',TextSize=15,TextXAlignment=
-Enum.TextXAlignment.Left,BackgroundTransparency=1,Position=UDim2.fromOffset(14,0
-),Size=UDim2.new(0.5,0,1,0),Parent=i},{TextColor3='ContentColor',FontFace='Font'
-})local j,k=f:Create('TextLabel',{Text='',TextSize=14,TextXAlignment=Enum.
-TextXAlignment.Right,BackgroundTransparency=1,Position=UDim2.new(0.5,0,0,0),Size
-=UDim2.new(0.5,-14,1,0),Parent=i},{TextColor3='ContentColor',FontFace='Font'}),f
-:Create('Frame',{AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-58,0.5,0),
-Size=UDim2.fromOffset(8,8),BorderSizePixel=0,Parent=i})f:Create('UICorner',{
-CornerRadius=UDim.new(1,0),Parent=k})local l=f:Create('Frame',{Name=
-'FeatureCard',Size=UDim2.new(1,-20,0,70),BorderSizePixel=0,LayoutOrder=20,Parent
-=h})ae.apply(f,l)local m,n=f:Create('UIStroke',{Thickness=1.2,Parent=l},{Color=
-'AccentColor'}),f:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.
-new(0,12,0.5,0),Size=UDim2.fromOffset(42,42),BackgroundTransparency=0.8,
-BorderSizePixel=0,Parent=l},{BackgroundColor3='AccentColor'})f:Create('UICorner'
-,{CornerRadius=UDim.new(0,10),Parent=n})f:Create('ImageLabel',{Image=d.icon or
-'cog',BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
-fromScale(0.5,0.5),Size=UDim2.fromOffset(22,22),Parent=n},{ImageColor3=
-'AccentColor'})f:Create('TextLabel',{Text=d.name,TextSize=15,TextTruncate=Enum.
-TextTruncate.AtEnd,TextXAlignment=Enum.TextXAlignment.Left,
-BackgroundTransparency=1,Position=UDim2.fromOffset(64,12),Size=UDim2.new(1,-130,
-0,22),Parent=l},{TextColor3='TitlingColor',FontFace='Font'})local o,p=f:Create(
-'TextLabel',{Text='',TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,
-BackgroundTransparency=1,Position=UDim2.fromOffset(64,35),Size=UDim2.new(1,-130,
-0,20),Parent=l},{TextColor3='PlaceholderColor',FontFace='Font'}),f:Create(
-'TextButton',{Text='',TextSize=12,AutoButtonColor=false,BorderSizePixel=0,
-AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-12,0.5,0),Size=UDim2.
-fromOffset(50,26),Parent=l},{FontFace='Font'})f:Create('UICorner',{CornerRadius=
-UDim.new(1,0),Parent=p})local function q()local r,s=d.value==true,f.theme j.Text
-=if r then'On'else'Off'k.Position=UDim2.new(1,if r then-39 else-43,0.5,0)k.
-BackgroundColor3=if r then s.AccentColor else s.PlaceholderColor o.Text=if r
-then'Running'else'Disabled'm.Transparency=if r then 0.35 else 1 p.Text=if r then
-'ON'else'OFF'p.BackgroundColor3=if r then s.AccentColor else s.NeutralButton p.
-TextColor3=if r then Color3.new(0,0,0)else s.ContentColor end d.
+,32),Parent=f})local m=am(d,l,1)e.buttons[l]=m local n,o,p,q,r,s=d:Create(
+'Frame',{Name='Pages',BackgroundTransparency=1,Position=UDim2.fromOffset(4,73),
+Size=UDim2.new(1,-8,1,-77),Parent=f}),d:Create('UIScale',{Scale=1,Parent=f}),0
+local function t()p+=1 if q then q:Cancel()q=nil end if r then r:Cancel()r=nil
+end end local function u()t()local v=s or f.Position f.Position=UDim2.new(v.X.
+Scale,v.X.Offset,v.Y.Scale,v.Y.Offset-12)o.Scale=0.94 local w=TweenInfo.new(0.38
+,Enum.EasingStyle.Back,Enum.EasingDirection.Out)q=af.tweenService:Create(f,w,{
+Position=v})r=af.tweenService:Create(o,w,{Scale=1})q:Play()r:Play()end e.frame,e
+.title,e.pages=f,h,n local function v()local w,x,y=d.main.AbsolutePosition,d.
+main.AbsoluteSize,d.screenGui.AbsoluteSize local z,A=math.max(0,w.X-16),math.
+max(0,y.X-w.X-x.X-16)local B=math.max(z,A)local C=B<220 l.Visible=C h.Size=UDim2
+.new(1,if C then-124 else-94,0,25)i.Size=UDim2.new(1,if C then-124 else-94,0,20)
+if C then f.AnchorPoint=Vector2.new(1,0)s=UDim2.new(1,-10,0,10)f.Size=UDim2.new(
+0.49,0,1,-20)else local D=math.min(320,B)f.AnchorPoint=Vector2.new(0,0)s=if A>=z
+then UDim2.new(1,8,0,10)else UDim2.new(0,-D-8,0,10)f.Size=UDim2.new(0,D,1,-20)
+end f.Position=s end d:Connect(d.main:GetPropertyChangedSignal'AbsolutePosition'
+,v)d:Connect(d.main:GetPropertyChangedSignal'AbsoluteSize',v)d:Connect(d.
+screenGui:GetPropertyChangedSignal'AbsoluteSize',v)v()function e.Close(w)if not
+w.active then return end t()local x=w.active w.active=nil w.closing=x local y,z,
+A=p,s or f.Position,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.
+EasingDirection.In)q=af.tweenService:Create(f,A,{Position=UDim2.new(z.X.Scale,z.
+X.Offset,z.Y.Scale,z.Y.Offset-12)})r=af.tweenService:Create(o,A,{Scale=0.94})q:
+Play()r:Play()task.delay(0.22,function()if y~=p then return end f.Visible=false
+if x.page.Parent then x.page.Visible=false end w.closing=nil o.Scale=1 f.
+Position=s or z end)end function e.Toggle(w,x)if w.active==x then w:Close()
+return end t()if w.closing then if w.closing.page.Parent then w.closing.page.
+Visible=false end w.closing=nil end if w.active then w.active.page.Visible=false
+end w.active=x v()h.Text=x.name i.Text=x.description or'Feature settings'ag.
+assign(g,'Image',x.icon or'cog')x.page.Visible=true f.Visible=true u()end d:
+Connect(l.Activated,function()e:Close()end)d:Connect(af.runService.RenderStepped
+,function(w)if d.hidden or d.minimised then return end local x=af.
+userInputService:GetMouseLocation()for y,z in pairs(e.buttons)do if y.Parent and
+y.Visible and y:IsDescendantOf(d.screenGui)then local A,B=y.AbsolutePosition,y.
+AbsoluteSize local C,D=math.abs(x.X-A.X-B.X/2)<=B.X/2+12 and math.abs(x.Y-A.Y-B.
+Y/2)<=B.Y/2+10,z.Rotation%360 if C then z.Rotation=(D+math.min(w,0.05)*180)%360
+else local E=(D+180)%360-180 z.Rotation=if math.abs(E)<0.5 then 0 else D-E*math.
+min(1,w*12)end end end end)return e end function ak.attach(d,e)if d.
+_apolloFeaturePanelGroup then return d._apolloFeaturePanelGroup end local f=d.
+window local g=c(f)local h=f:Create('ScrollingFrame',{Name='Feature_'..d.name,
+Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,Visible=
+false,CanvasSize=UDim2.new(),AutomaticCanvasSize=Enum.AutomaticSize.Y,
+ScrollBarThickness=3,ScrollingDirection=Enum.ScrollingDirection.Y,Parent=g.pages
+},{ScrollBarImageColor3='AccentColor'})f:Create('UIPadding',{PaddingTop=UDim.
+new(0,4),PaddingBottom=UDim.new(0,8),Parent=h})f:Create('UIListLayout',{
+FillDirection=Enum.FillDirection.Vertical,HorizontalAlignment=Enum.
+HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.
+new(0,8),Parent=h})local i=f:Create('Frame',{Name='StatusCard',Size=UDim2.new(1,
+-20,0,44),BorderSizePixel=0,LayoutOrder=10,Parent=h})ae.apply(f,i)f:Create(
+'TextLabel',{Text='Status',TextSize=15,TextXAlignment=Enum.TextXAlignment.Left,
+BackgroundTransparency=1,Position=UDim2.fromOffset(14,0),Size=UDim2.new(0.5,0,1,
+0),Parent=i},{TextColor3='ContentColor',FontFace='Font'})local j,k=f:Create(
+'TextLabel',{Text='',TextSize=14,TextXAlignment=Enum.TextXAlignment.Right,
+BackgroundTransparency=1,Position=UDim2.new(0.5,0,0,0),Size=UDim2.new(0.5,-14,1,
+0),Parent=i},{TextColor3='ContentColor',FontFace='Font'}),f:Create('Frame',{
+AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-58,0.5,0),Size=UDim2.
+fromOffset(8,8),BorderSizePixel=0,Parent=i})f:Create('UICorner',{CornerRadius=
+UDim.new(1,0),Parent=k})local l=f:Create('Frame',{Name='FeatureCard',Size=UDim2.
+new(1,-20,0,70),BorderSizePixel=0,LayoutOrder=20,Parent=h})ae.apply(f,l)local m,
+n=f:Create('UIStroke',{Thickness=1.2,Parent=l},{Color='AccentColor'}),f:Create(
+'Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,12,0.5,0),Size=
+UDim2.fromOffset(42,42),BackgroundTransparency=0.8,BorderSizePixel=0,Parent=l},{
+BackgroundColor3='AccentColor'})f:Create('UICorner',{CornerRadius=UDim.new(0,10)
+,Parent=n})f:Create('ImageLabel',{Image=d.icon or'cog',BackgroundTransparency=1,
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromOffset(22,22),Parent=n},{ImageColor3='AccentColor'})f:Create('TextLabel',{
+Text=d.name,TextSize=15,TextTruncate=Enum.TextTruncate.AtEnd,TextXAlignment=Enum
+.TextXAlignment.Left,BackgroundTransparency=1,Position=UDim2.fromOffset(64,12),
+Size=UDim2.new(1,-130,0,22),Parent=l},{TextColor3='TitlingColor',FontFace='Font'
+})local o,p=f:Create('TextLabel',{Text='',TextSize=13,TextXAlignment=Enum.
+TextXAlignment.Left,BackgroundTransparency=1,Position=UDim2.fromOffset(64,35),
+Size=UDim2.new(1,-130,0,20),Parent=l},{TextColor3='PlaceholderColor',FontFace=
+'Font'}),f:Create('TextButton',{Text='',TextSize=12,AutoButtonColor=false,
+BorderSizePixel=0,AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-12,0.5,0)
+,Size=UDim2.fromOffset(50,26),Parent=l},{FontFace='Font'})f:Create('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=p})local function q()local r,s=d.value==true,f
+.theme j.Text=if r then'On'else'Off'k.Position=UDim2.new(1,if r then-39 else-43,
+0.5,0)k.BackgroundColor3=if r then s.AccentColor else s.PlaceholderColor o.Text=
+if r then'Running'else'Disabled'm.Transparency=if r then 0.35 else 1 p.Text=if r
+then'ON'else'OFF'p.BackgroundColor3=if r then s.AccentColor else s.NeutralButton
+p.TextColor3=if r then Color3.new(0,0,0)else s.ContentColor end d.
 _apolloFeaturePanelSync=q q()f:ConnectFor(d,p.Activated,function()if not d.
 locked then d:_performToggle()end end)local r={window=f,tabPage=h,direction=Enum
 .FillDirection.Vertical,forgetState=d.forgetState}local s=e(ai.new(r,{direction=
@@ -6454,45 +6511,45 @@ minAspectRatio then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end
 if not am or am.X<ag or am.Y<ag then return UDim2.fromOffset(d.defaultSize.X,d.
 defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),
 ai(d,am.Y)if d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end
-return af end)()end},{{1,2,{'Rayfield'},{{40,2,{'types'}},{33,1,{'themes'},{{35,
-2,{'cobalt'}},{34,2,{'amethyst'}},{37,2,{'ember'}},{36,2,{'default'}},{38,2,{
-'frost'}},{39,2,{'rose'}}}},{2,2,{'apollo'}},{41,1,{'utility'},{{79,2,{
-'variables'}},{49,2,{'featurePanel'}},{53,2,{'fontManager'}},{54,2,{'functions'}
-},{73,2,{'persistenceWrite'}},{43,2,{'assetResolver'}},{48,2,{'enums'}},{78,2,{
-'textMetrics'}},{77,2,{'tabMotion'}},{76,2,{'sia'}},{68,2,{'path'}},{67,2,{
-'pageHeading'}},{71,2,{'persistencePaths'}},{60,2,{'lockable'}},{63,2,{
-'moveable'}},{72,2,{'persistenceSettings'}},{62,2,{'lucide'}},{45,2,{'constants'
-}},{55,2,{'heartbeat'}},{69,2,{'persistence'}},{50,2,{'filesystem'}},{64,2,{
-'network'}},{66,2,{'ordering'}},{80,2,{'windowSizing'}},{57,2,{'imageCache'}},{
-75,2,{'services'}},{74,2,{'runtime'}},{46,2,{'dependencyBox'}},{42,2,{
-'HapticEngine'}},{47,2,{'elementSurface'}},{70,2,{'persistenceConfig'}},{58,2,{
-'layouts'}},{52,2,{'flagNames'}},{61,2,{'log'}},{65,2,{'odometer'}},{56,2,{
-'image'}},{59,2,{'locale'}},{44,2,{'colors'}},{51,2,{'filesystemManager'}}}},{3,
-1,{'components'},{{14,2,{'input'}},{8,2,{'console'}},{27,2,{'tabSelector'}},{22,
-2,{'sidebar'}},{28,2,{'tag'}},{12,2,{'dropdown'}},{10,2,{'divider'}},{11,2,{
-'drag'}},{7,2,{'colorpicker'}},{6,2,{'chrome'}},{30,2,{'toast'}},{24,2,{'stat'}}
-,{29,2,{'text'}},{26,2,{'tabSection'}},{4,2,{'action'}},{25,2,{'tab'}},{23,2,{
-'slider'}},{20,2,{'section'}},{21,2,{'settingsUI'}},{31,2,{'toggle'}},{18,2,{
-'progress'}},{32,2,{'window'}},{9,2,{'descriptor'}},{15,2,{'keybind'}},{16,2,{
-'notification'}},{17,2,{'popup'}},{19,2,{'search'}},{13,2,{'group'}},{5,2,{
-'button'}}}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,
-unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,
-k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,ae.
-sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')
-if p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p
-or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]
-='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{}
-,function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end
-return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end
-return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)
-for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{
-'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A
-then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)
-end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B
-do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{'string',
-'number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do
-local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={
-I,J}end A[B]=function(G,...)if not y[G]then ah(
+return af end)()end},{{1,2,{'Rayfield'},{{3,1,{'components'},{{5,2,{'button'}},{
+32,2,{'window'}},{6,2,{'chrome'}},{31,2,{'toggle'}},{30,2,{'toast'}},{29,2,{
+'text'}},{28,2,{'tag'}},{21,2,{'settingsUI'}},{9,2,{'descriptor'}},{25,2,{'tab'}
+},{8,2,{'console'}},{26,2,{'tabSection'}},{13,2,{'group'}},{18,2,{'progress'}},{
+7,2,{'colorpicker'}},{15,2,{'keybind'}},{22,2,{'sidebar'}},{10,2,{'divider'}},{
+20,2,{'section'}},{17,2,{'popup'}},{19,2,{'search'}},{16,2,{'notification'}},{12
+,2,{'dropdown'}},{24,2,{'stat'}},{23,2,{'slider'}},{27,2,{'tabSelector'}},{4,2,{
+'action'}},{11,2,{'drag'}},{14,2,{'input'}}}},{40,2,{'types'}},{2,2,{'apollo'}},
+{41,1,{'utility'},{{71,2,{'persistencePaths'}},{48,2,{'enums'}},{52,2,{
+'flagNames'}},{54,2,{'functions'}},{73,2,{'persistenceWrite'}},{53,2,{
+'fontManager'}},{57,2,{'imageCache'}},{63,2,{'moveable'}},{79,2,{'variables'}},{
+69,2,{'persistence'}},{68,2,{'path'}},{76,2,{'sia'}},{47,2,{'elementSurface'}},{
+78,2,{'textMetrics'}},{65,2,{'odometer'}},{42,2,{'HapticEngine'}},{77,2,{
+'tabMotion'}},{49,2,{'featurePanel'}},{72,2,{'persistenceSettings'}},{56,2,{
+'image'}},{66,2,{'ordering'}},{74,2,{'runtime'}},{62,2,{'lucide'}},{75,2,{
+'services'}},{46,2,{'dependencyBox'}},{70,2,{'persistenceConfig'}},{67,2,{
+'pageHeading'}},{58,2,{'layouts'}},{80,2,{'windowSizing'}},{51,2,{
+'filesystemManager'}},{55,2,{'heartbeat'}},{50,2,{'filesystem'}},{44,2,{'colors'
+}},{60,2,{'lockable'}},{61,2,{'log'}},{43,2,{'assetResolver'}},{45,2,{
+'constants'}},{64,2,{'network'}},{59,2,{'locale'}}}},{33,1,{'themes'},{{34,2,{
+'amethyst'}},{36,2,{'default'}},{39,2,{'rose'}},{38,2,{'frost'}},{37,2,{'ember'}
+},{35,2,{'cobalt'}}}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,
+table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION
+local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.
+wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,
+'@lune/task')if p and q then af=q end end local p=af and af.defer local q,r,s,t,
+u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]=
+'Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={
+GetFullName={{},function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A
+B=B.Parent end return A end},GetChildren={{},function(z)local A={}for B in ai,y[
+z]do i(A,B)end return A end},GetDescendants={{},function(z)local A={}for B in ai
+,y[z]do i(A,B)for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},
+FindFirstChild={{'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C
+do if D.Name==A then return D end end if B then for D in ai,C do return D:
+FindFirstChild(A,true)end end end},FindFirstAncestor={{'string'},function(z,A)
+local B=z.Parent while B do if B.Name==A then return B end B=B.Parent end end},
+WaitForChild={{'string','number?'},function(z,A)return z:FindFirstChild(A)end}},
+{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,
+'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not y[G]then ah(
 "Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in
 ai,F do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah(
 'Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and
