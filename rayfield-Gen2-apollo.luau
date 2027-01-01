@@ -57,59 +57,65 @@ AutomaticSize end if u then v.Size=t._apolloSubtabOriginalSize v.AutomaticSize=t
 ._apolloSubtabOriginalAutomaticSize v.Visible=true else local w=t.
 _apolloSubtabOriginalSize v.Size=UDim2.new(w.X.Scale,w.X.Offset,0,0)v.
 AutomaticSize=Enum.AutomaticSize.None v.Visible=false end end local function t(u
-,v,w,x,y,z)local A,B=u.window,u._apolloSubtabBar local C=A:Create('TextButton',{
-Name='SubTab_'..tostring(v),Text='',Size=UDim2.fromOffset(0,38),AutomaticSize=
-Enum.AutomaticSize.X,BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,LayoutOrder=#u.
-_apolloSubtabs+1,ZIndex=4,Parent=B})A:Create('UICorner',{CornerRadius=UDim.new(0
-,9),Parent=C})local D=A:Create('UIStroke',{Color=Color3.fromRGB(255,255,255),
-Thickness=1,Transparency=1,Parent=C})A:Create('UIGradient',{Rotation=90,Parent=C
-},{Color={'TabBackground',i.toColorSequence}})A:Create('UIGradient',{Rotation=90
-,Parent=D},{Color={'TabStroke',i.toColorSequence}})local E=A:Create('Frame',{
-Name='ActiveUnderline',AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1
-,-3),Size=UDim2.new(1,-22,0,3),BackgroundTransparency=1,BorderSizePixel=0,ZIndex
-=7,Parent=C},{BackgroundColor3='AccentColor'})A:Create('UICorner',{CornerRadius=
-UDim.new(1,0),Parent=E})local F,G=A:Create('UIShadow',{BlurRadius=UDim.new(0,20)
-,Color=Color3.fromRGB(255,255,255),Offset=UDim2.new(0,0,0,-15),Spread=UDim2.new(
-0,10,0,-30),ZIndex=-1,Transparency=1,Parent=C}),A:Create('Frame',{Name='Content'
-,Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.AutomaticSize.X,
-BackgroundTransparency=1,ZIndex=5,Parent=C})A:Create('UIListLayout',{
+,v,w,x,y,z)local A,B,C=u.window,u._apolloSubtabBar,u._apolloFeaturePanel==true
+local D=A:Create('TextButton',{Name='SubTab_'..tostring(v),Text='',Size=UDim2.
+fromOffset(0,if C then 42 else 38),AutomaticSize=Enum.AutomaticSize.X,
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderSizePixel=0,AutoButtonColor=false,LayoutOrder=#u._apolloSubtabs+1,ZIndex=4
+,Parent=B})A:Create('UICorner',{CornerRadius=UDim.new(0,9),Parent=D})local E=A:
+Create('UIStroke',{Color=Color3.fromRGB(255,255,255),Thickness=1,Transparency=1,
+Parent=D})A:Create('UIGradient',{Rotation=90,Parent=D},{Color={if C then
+'ElementGradient'else'TabBackground',i.toColorSequence}})A:Create('UIGradient',{
+Rotation=90,Parent=E},{Color={if C then'ElementStrokeGradient'else'TabStroke',i.
+toColorSequence}})local F=A:Create('Frame',{Name='ActiveUnderline',AnchorPoint=
+Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,-3),Size=if C then UDim2.new(0.65,
+0,0,3)else UDim2.new(1,-22,0,3),BackgroundTransparency=1,BorderSizePixel=0,
+ZIndex=7,Parent=D},{BackgroundColor3='AccentColor'})A:Create('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=F})local G,H=A:Create('UIShadow',{BlurRadius=
+UDim.new(0,20),Color=Color3.fromRGB(255,255,255),Offset=UDim2.new(0,0,0,-15),
+Spread=UDim2.new(0,10,0,-30),ZIndex=-1,Transparency=1,Parent=D}),A:Create(
+'Frame',{Name='Content',Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.AutomaticSize
+.X,BackgroundTransparency=1,ZIndex=5,Parent=D})A:Create('UIListLayout',{
 FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,7),
 VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=G})A:Create('UIPadding',{PaddingLeft=UDim.new(0,17),
-PaddingRight=UDim.new(0,14),Parent=C})local H,I=false if w then local J=g.
-lucideText(w)if J then H=true I=A:Create('TextLabel',{Name='Icon',Text=J.Text,
-FontFace=J.FontFace,TextSize=15,Size=UDim2.fromOffset(15,15),
-BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=1,ZIndex=6,Parent=G},{
-TextColor3='TabColor'})else I=A:Create('ImageLabel',{Name='Icon',Image=w,Size=
-UDim2.fromOffset(15,15),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=1
-,ZIndex=6,Parent=G},{ImageColor3='TabColor'})end end local J=A:Create(
-'TextLabel',{Name='Title',Text=tostring(v),Size=UDim2.new(0,0,1,0),AutomaticSize
-=Enum.AutomaticSize.X,BackgroundTransparency=1,BorderSizePixel=0,TextSize=14,
+LayoutOrder,Parent=H})A:Create('UIPadding',{PaddingLeft=UDim.new(0,17),
+PaddingRight=UDim.new(0,14),Parent=D})local I,J=false if w then local K=if C
+then nil else g.lucideText(w)if K then I=true J=A:Create('TextLabel',{Name=
+'Icon',Text=K.Text,FontFace=K.FontFace,TextSize=15,Size=UDim2.fromOffset(if C
+then 18 else 15,if C then 18 else 15),BackgroundTransparency=1,BorderSizePixel=0
+,LayoutOrder=1,ZIndex=6,Parent=H},{TextColor3='TabColor'})else J=A:Create(
+'ImageLabel',{Name='Icon',Image=w,Size=UDim2.fromOffset(if C then 18 else 15,if
+C then 18 else 15),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=1,
+ZIndex=6,Parent=H},{ImageColor3='TabColor'})end end local K=A:Create('TextLabel'
+,{Name='Title',Text=tostring(v),Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.
+AutomaticSize.X,BackgroundTransparency=1,BorderSizePixel=0,TextSize=14,
 TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.
-Center,TextTruncate=Enum.TextTruncate.AtEnd,LayoutOrder=2,ZIndex=6,Parent=G},{
-TextColor3='TabColor',FontFace='Font'})local K={name=tostring(v),description=x,
-icon=w,group=y,isOverview=z==true,button=C,stroke=D,accent=E,shadow=F,
-iconControl=I,iconIsText=H,title=J}table.insert(u._apolloSubtabs,K)
-local function L()local M=u._apolloSelectedSubtab==K C.BackgroundTransparency=if
-M then 0.4 else 1 D.Transparency=if M then 0.1 else 1 E.BackgroundTransparency=
-if M then 0 else 1 J.TextTransparency=if M then 0 else 0.5 F.Transparency=if M
-then 0.92 else 1 if I then local N=if M then A.theme.AccentColor else A.theme.
-TabColor if H then I.TextColor3=N else I.ImageColor3=N end end end K.applyVisual
-=L A:ConnectFor(u,C.Activated,function()u._apolloSelectSubtab(K)end)L()return K
+Center,TextTruncate=Enum.TextTruncate.AtEnd,LayoutOrder=2,ZIndex=6,Parent=H},{
+TextColor3='TabColor',FontFace='Font'})local L={name=tostring(v),description=x,
+icon=w,group=y,isOverview=z==true,button=D,stroke=E,accent=F,shadow=G,
+iconControl=J,iconIsText=I,title=K}table.insert(u._apolloSubtabs,L)
+local function M()local N=u._apolloSelectedSubtab==L D.BackgroundTransparency=if
+C then(if N then 0.05 else 0.45)else(if N then 0.4 else 1)E.Transparency=if N
+then 0.1 elseif C then 0.35 else 1 F.BackgroundTransparency=if N then 0 else 1 K
+.TextTransparency=if N then 0 elseif C then 0.25 else 0.5 if C then K.TextColor3
+=if N then A.theme.TitlingColor else A.theme.TabColor end G.Transparency=if N
+then 0.92 else 1 if J then local O=if N then A.theme.AccentColor else A.theme.
+TabColor if I then J.TextColor3=O else J.ImageColor3=O end end end L.applyVisual
+=M A:ConnectFor(u,D.Activated,function()u._apolloSelectSubtab(L)end)M()return L
 end local function u(v)if v._apolloSubtabBar then return end local w,x=v.window,
 {}for y,z in ipairs(v.elements or{})do if not z._apolloSubTab and z.main then
 table.insert(x,{element=z,visible=z.main.Visible})end end v.
 _apolloRootSubtabElements=x v._apolloSubtabs={}v._apolloSubtabBar=w:Create(
-'ScrollingFrame',{Name='ApolloSubTabBar',Size=UDim2.new(1,-20,0,38),CanvasSize=
-UDim2.new(0,0,0,0),AutomaticCanvasSize=Enum.AutomaticSize.X,ScrollingDirection=
-Enum.ScrollingDirection.X,ScrollBarThickness=0,ElasticBehavior=Enum.
-ElasticBehavior.Never,BackgroundTransparency=1,BorderSizePixel=0,Active=true,
-LayoutOrder=0,Parent=v.tabPage})w:Create('UIListLayout',{FillDirection=Enum.
-FillDirection.Horizontal,Padding=UDim.new(0,11),VerticalAlignment=Enum.
-VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=v.
-_apolloSubtabBar})v._apolloSelectSubtab=function(y)local z=v.
-_apolloSelectedSubtab v._apolloSelectedSubtab=y for A,B in ipairs(v.
+'ScrollingFrame',{Name='ApolloSubTabBar',Size=UDim2.new(1,-20,0,if v.
+_apolloFeaturePanel then 42 else 38),CanvasSize=UDim2.new(0,0,0,0),
+AutomaticCanvasSize=Enum.AutomaticSize.X,ScrollingDirection=Enum.
+ScrollingDirection.X,ScrollBarThickness=0,ElasticBehavior=Enum.ElasticBehavior.
+Never,BackgroundTransparency=1,BorderSizePixel=0,Active=true,LayoutOrder=0,
+Parent=v.tabPage})w:Create('UIListLayout',{FillDirection=Enum.FillDirection.
+Horizontal,Padding=UDim.new(0,if v._apolloFeaturePanel then 8 else 11),
+VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
+LayoutOrder,Parent=v._apolloSubtabBar})v._apolloSelectSubtab=function(y)local z=
+v._apolloSelectedSubtab v._apolloSelectedSubtab=y for A,B in ipairs(v.
 _apolloRootSubtabElements)do s(B.element,y.isOverview and B.visible)end for A,B
 in ipairs(v._apolloSubtabs)do local C=B==y if B.group then s(B.group,C)end B.
 applyVisual()end if z and z~=y then j.play(y.accent,z.accent,false)end end if#x>
@@ -3169,12 +3175,13 @@ Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Transparency=1}):Play()am:
 _performToggle()task.wait(0.11)ag.tweenService:Create(am.stroke,TweenInfo.new(
 0.25,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Transparency=am.window.
 theme.ElementStrokeTransparency}):Play()end)end function ae._animateIndicator(am
-)local b=TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out
-)if am.indicatorGlow then ag.tweenService:Create(am.indicatorGlow,b,{
-Transparency=am.value and am.window.theme.AccentGlow or 1}):Play()end if am.
-value then ag.tweenService:Create(am.indicator,b,{Position=UDim2.new(1,-28,0.5,0
-),BackgroundColor3=am.window.theme.AccentColor,BackgroundTransparency=0}):Play()
-ag.tweenService:Create(am.indicatorStroke,b,{Color=am.window.theme.AccentStroke,
+)if am._apolloFeaturePanelSync then am._apolloFeaturePanelSync()end local b=
+TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out)if am.
+indicatorGlow then ag.tweenService:Create(am.indicatorGlow,b,{Transparency=am.
+value and am.window.theme.AccentGlow or 1}):Play()end if am.value then ag.
+tweenService:Create(am.indicator,b,{Position=UDim2.new(1,-28,0.5,0),
+BackgroundColor3=am.window.theme.AccentColor,BackgroundTransparency=0}):Play()ag
+.tweenService:Create(am.indicatorStroke,b,{Color=am.window.theme.AccentStroke,
 Transparency=0}):Play()else ag.tweenService:Create(am.indicator,b,{Position=
 UDim2.new(1,-47,0.5,0),BackgroundColor3=am.window.theme.ToggleKnobOff,
 BackgroundTransparency=am.window.theme.ToggleKnobOffTransparency}):Play()ag.
@@ -3196,7 +3203,8 @@ am)f:_reveal(c.indicatorGlow,{Transparency=1},e,b)f:_reveal(c.overlay,{
 BackgroundTransparency=1},e,am)f:_reveal(c.containerStroke,{Transparency=1},e,am
 )f:_reveal(c.functionContainer,{BackgroundTransparency=1},e,am)end if c.
 _apolloFeaturePanelGroup then c._apolloFeaturePanelGroup:_setShown(d,e)end end
-function ae._refreshTheme(c)local d,e,f=c.window.theme,TweenInfo.new(0.5,Enum.
+function ae._refreshTheme(c)if c._apolloFeaturePanelSync then c.
+_apolloFeaturePanelSync()end local d,e,f=c.window.theme,TweenInfo.new(0.5,Enum.
 EasingStyle.Quint,Enum.EasingDirection.Out),ag.tweenService f:Create(c.
 functionContainer,e,{BackgroundTransparency=d.ToggleTrackTransparency}):Play()f:
 Create(c.indicator,e,{BackgroundColor3=c.value and d.AccentColor or d.
@@ -4053,164 +4061,217 @@ af,ag)local ah,ai=pcall(function()return af:FromValue(ag)end)if ah and ai then
 return ai end local aj,ak=pcall(function()return af:GetEnumItems()end)if not aj
 then return nil end for al,am in ak do if am.Value==ag then return am end end
 return nil end return ae end)()end,[48]=function()local aa,ab,ac=a(48)local ad
-return(function(...)local ae,af,ag,ah,ai=ac(ab.Parent.elementSurface),ac(ab.
-Parent.variables),ac(ab.Parent.Parent.components.group),{},200 local function aj
-(ak,al,am)local b=ak:Create('Frame',{Name='Gear',BackgroundTransparency=1,
-AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
-fromOffset(20,20),BorderSizePixel=0,ZIndex=am,Parent=al})local c=ak:Create(
-'Frame',{BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=
-UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(12,12),BorderSizePixel=0,ZIndex=
-am+1,Parent=b})ak:Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=c})ak:
-Create('UIStroke',{Thickness=1.8,Parent=c},{Color='ContentColor'})for d=0,7 do
-local e=d*math.pi/4 local f=ak:Create('Frame',{AnchorPoint=Vector2.new(0.5,0.5),
-Position=UDim2.new(0.5,math.sin(e)*7.5,0.5,-math.cos(e)*7.5),Size=UDim2.
-fromOffset(3,4),Rotation=d*45,BorderSizePixel=0,ZIndex=am+1,Parent=b},{
-BackgroundColor3='ContentColor'})ak:Create('UICorner',{CornerRadius=UDim.new(1,0
-),Parent=f})end return b end local function ak(al)while al and al.tab do al=al.
-tab end return al end local function al(am)if am._apolloFeaturePanels then
-return am._apolloFeaturePanels end local b={buttons=setmetatable({},{__mode='k'}
-)}am._apolloFeaturePanels=b local c=am:Create('Frame',{Name='FeaturePanel',
+return(function(...)local ae,af,ag,ah,ai,aj,ak,al=ac(ab.Parent.elementSurface),
+ac(ab.Parent.variables),ac(ab.Parent.image),ac(ab.Parent.constants),ac(ab.Parent
+.Parent.components.group),ac(ab.Parent.Parent.components.action),{},200
+local function am(b,c,d)return b:Create('ImageLabel',{Name='Gear',Image='cog',
+BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.5),Size=UDim2.fromOffset(19,19),BorderSizePixel=0,ZIndex=d,
+Parent=c},{ImageColor3='ContentColor'})end local function b(c)while c and c.tab
+do c=c.tab end return c end local function c(d)if d._apolloFeaturePanels then
+return d._apolloFeaturePanels end local e={buttons=setmetatable({},{__mode='k'})
+}d._apolloFeaturePanels=e local f=d:Create('Frame',{Name='FeaturePanel',
 AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-10,0,10),Size=UDim2.new(0.49,
 0,1,-20),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Visible=false,
-Active=true,ZIndex=ai,Parent=am.main})am._apolloFeaturePanelFrame=c ae.apply(am,
-c)am:Create('UISizeConstraint',{MaxSize=Vector2.new(420,10000),Parent=c})local d
-,e=am:Create('TextLabel',{Name='Title',Text='',TextSize=17,TextXAlignment=Enum.
+Active=true,ZIndex=al,Parent=d.main})d._apolloFeaturePanelFrame=f ae.apply(d,f)d
+:Create('UISizeConstraint',{MaxSize=Vector2.new(420,10000),Parent=f})local g,h,i
+,j=d:Create('ImageLabel',{Name='FeatureIcon',Image='cog',BackgroundTransparency=
+1,Position=UDim2.fromOffset(16,20),Size=UDim2.fromOffset(24,24),Parent=f},{
+ImageColor3='TitlingColor'}),d:Create('TextLabel',{Name='Title',Text='',TextSize
+=17,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd
+,BackgroundTransparency=1,Position=UDim2.fromOffset(50,10),Size=UDim2.new(1,-94,
+0,25),Parent=f},{TextColor3='TitlingColor',FontFace='Font'}),d:Create(
+'TextLabel',{Name='Subtitle',Text='',TextSize=13,TextXAlignment=Enum.
 TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,BackgroundTransparency=
-1,Position=UDim2.fromOffset(15,0),Size=UDim2.new(1,-62,0,46),Parent=c},{
-TextColor3='TitlingColor',FontFace='Font'}),am:Create('TextButton',{Name='Close'
-,Text='\u{2715}',TextSize=17,AutoButtonColor=false,BackgroundTransparency=1,
-Position=UDim2.new(1,-41,0,7),Size=UDim2.fromOffset(34,32),Parent=c},{TextColor3
-='ContentColor',FontFace='Font'})am:Create('UICorner',{CornerRadius=UDim.new(0,8
-),Parent=e})local f=am:Create('TextButton',{Name='Settings',Text='',
-AutoButtonColor=false,Visible=false,BackgroundTransparency=1,Position=UDim2.new(
-1,-75,0,7),Size=UDim2.fromOffset(32,32),Parent=c})local g=aj(am,f,1)b.buttons[f]
-=g local h=am:Create('Frame',{Name='Pages',BackgroundTransparency=1,Position=
-UDim2.fromOffset(4,46),Size=UDim2.new(1,-8,1,-50),Parent=c})b.frame,b.title,b.
-pages=c,d,h local function i()local j,k,l=am.main.AbsolutePosition,am.main.
-AbsoluteSize,am.screenGui.AbsoluteSize local m,n=math.max(0,j.X-16),math.max(0,l
-.X-j.X-k.X-16)local o=math.max(m,n)local p=o<220 f.Visible=p d.Size=UDim2.new(1,
-if p then-96 else-62,0,46)if p then c.AnchorPoint=Vector2.new(1,0)c.Position=
-UDim2.new(1,-10,0,10)c.Size=UDim2.new(0.49,0,1,-20)else local q=math.min(320,o)c
-.AnchorPoint=Vector2.new(0,0)c.Position=if n>=m then UDim2.new(1,8,0,10)else
-UDim2.new(0,-q-8,0,10)c.Size=UDim2.new(0,q,1,-20)end end am:Connect(am.main:
-GetPropertyChangedSignal'AbsolutePosition',i)am:Connect(am.main:
-GetPropertyChangedSignal'AbsoluteSize',i)am:Connect(am.screenGui:
-GetPropertyChangedSignal'AbsoluteSize',i)i()function b.Close(j)if j.active then
-j.active.page.Visible=false end j.active=nil c.Visible=false end function b.
-Toggle(j,k)if j.active==k then j:Close()return end if j.active then j.active.
-page.Visible=false end j.active=k i()d.Text=k.name k.page.Visible=true c.Visible
-=true end am:Connect(e.Activated,function()b:Close()end)am:Connect(f.Activated,
-function()b:Close()end)am:Connect(af.runService.RenderStepped,function(j)if am.
-hidden or am.minimised then return end local k=af.userInputService:
-GetMouseLocation()for l,m in pairs(b.buttons)do if l.Parent and l.Visible and l:
-IsDescendantOf(am.screenGui)then local n,o=l.AbsolutePosition,l.AbsoluteSize
-local p,q=math.abs(k.X-n.X-o.X/2)<=o.X/2+12 and math.abs(k.Y-n.Y-o.Y/2)<=o.Y/2+
-10,m.Rotation%360 if p then m.Rotation=(q+math.min(j,0.05)*180)%360 else local r
-=(q+180)%360-180 m.Rotation=if math.abs(r)<0.5 then 0 else q-r*math.min(1,j*12)
-end end end end)return b end function ah.attach(am,b)if am.
-_apolloFeaturePanelGroup then return am._apolloFeaturePanelGroup end local c=am.
-window local d=al(c)local e=c:Create('ScrollingFrame',{Name='Feature_'..am.name,
-Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,Visible=
-false,CanvasSize=UDim2.new(),AutomaticCanvasSize=Enum.AutomaticSize.Y,
-ScrollBarThickness=3,ScrollingDirection=Enum.ScrollingDirection.Y,Parent=d.pages
-},{ScrollBarImageColor3='AccentColor'})c:Create('UIPadding',{PaddingTop=UDim.
-new(0,4),PaddingBottom=UDim.new(0,8),Parent=e})local f={window=c,tabPage=e,
-direction=Enum.FillDirection.Vertical,forgetState=am.forgetState}local g=b(ag.
-new(f,{direction='column'}))g._apolloPanelRows=true g.layout.Padding=UDim.new(0,
-4)g.main.Size=UDim2.new(1,0,0,0)am._apolloFeaturePanelGroup=g am.Panel=g local h
-=ak(am.tab)local i,j={name=am.name,page=e,group=g,sourceTab=h},c:Create(
-'TextButton',{Name='FeatureSettings',Text='',AutoButtonColor=false,
+1,Position=UDim2.fromOffset(50,34),Size=UDim2.new(1,-94,0,20),Parent=f},{
+TextColor3='PlaceholderColor',FontFace='Font'}),aj.new(d,{name=
+'Close feature panel',icon=ah.icons.close,callback=function()e:Close()end})j.
+action.Parent=f j.action.AnchorPoint=Vector2.new(1,0)j.action.Position=UDim2.
+new(1,-15,0,17)j.action.ZIndex=al+11 j.iconLabel.ZIndex=al+12 j.iconLabel.
+ImageTransparency=0.6 j.interact.ZIndex=al+13 local k,l=d:Create('Frame',{Name=
+'HeaderDivider',Position=UDim2.new(0,16,0,65),Size=UDim2.new(1,-32,0,1),
+BorderSizePixel=0,Parent=f},{BackgroundColor3='ElementStroke'}),d:Create(
+'TextButton',{Name='Settings',Text='',AutoButtonColor=false,Visible=false,
+BackgroundTransparency=1,Position=UDim2.new(1,-49,0,13),Size=UDim2.fromOffset(32
+,32),Parent=f})local m=am(d,l,1)e.buttons[l]=m local n,o,p,q=d:Create('Frame',{
+Name='Pages',BackgroundTransparency=1,Position=UDim2.fromOffset(4,73),Size=UDim2
+.new(1,-8,1,-77),Parent=f}),(d:Create('UIScale',{Scale=1,Parent=f}))
+local function r()if p then p:Cancel()p=nil end if q then q:Cancel()q=nil end
+end local function s()r()local t=f.Position f.Position=UDim2.new(t.X.Scale,t.X.
+Offset,t.Y.Scale,t.Y.Offset-12)o.Scale=0.94 local u=TweenInfo.new(0.38,Enum.
+EasingStyle.Back,Enum.EasingDirection.Out)p=af.tweenService:Create(f,u,{Position
+=t})q=af.tweenService:Create(o,u,{Scale=1})p:Play()q:Play()end e.frame,e.title,e
+.pages=f,h,n local function t()local u,v,w=d.main.AbsolutePosition,d.main.
+AbsoluteSize,d.screenGui.AbsoluteSize local x,y=math.max(0,u.X-16),math.max(0,w.
+X-u.X-v.X-16)local z=math.max(x,y)local A=z<220 l.Visible=A h.Size=UDim2.new(1,
+if A then-124 else-94,0,25)i.Size=UDim2.new(1,if A then-124 else-94,0,20)if A
+then f.AnchorPoint=Vector2.new(1,0)f.Position=UDim2.new(1,-10,0,10)f.Size=UDim2.
+new(0.49,0,1,-20)else local B=math.min(320,z)f.AnchorPoint=Vector2.new(0,0)f.
+Position=if y>=x then UDim2.new(1,8,0,10)else UDim2.new(0,-B-8,0,10)f.Size=UDim2
+.new(0,B,1,-20)end end d:Connect(d.main:GetPropertyChangedSignal
+'AbsolutePosition',t)d:Connect(d.main:GetPropertyChangedSignal'AbsoluteSize',t)d
+:Connect(d.screenGui:GetPropertyChangedSignal'AbsoluteSize',t)t()function e.
+Close(u)r()if u.active then u.active.page.Visible=false end u.active=nil f.
+Visible=false end function e.Toggle(u,v)if u.active==v then u:Close()return end
+if u.active then u.active.page.Visible=false end u.active=v t()h.Text=v.name i.
+Text=v.description or'Feature settings'ag.assign(g,'Image',v.icon or'cog')v.page
+.Visible=true f.Visible=true s()end d:Connect(l.Activated,function()e:Close()end
+)d:Connect(af.runService.RenderStepped,function(u)if d.hidden or d.minimised
+then return end local v=af.userInputService:GetMouseLocation()for w,x in pairs(e
+.buttons)do if w.Parent and w.Visible and w:IsDescendantOf(d.screenGui)then
+local y,z=w.AbsolutePosition,w.AbsoluteSize local A,B=math.abs(v.X-y.X-z.X/2)<=z
+.X/2+12 and math.abs(v.Y-y.Y-z.Y/2)<=z.Y/2+10,x.Rotation%360 if A then x.
+Rotation=(B+math.min(u,0.05)*180)%360 else local C=(B+180)%360-180 x.Rotation=if
+math.abs(C)<0.5 then 0 else B-C*math.min(1,u*12)end end end end)return e end
+function ak.attach(d,e)if d._apolloFeaturePanelGroup then return d.
+_apolloFeaturePanelGroup end local f=d.window local g=c(f)local h=f:Create(
+'ScrollingFrame',{Name='Feature_'..d.name,Size=UDim2.fromScale(1,1),
+BackgroundTransparency=1,BorderSizePixel=0,Visible=false,CanvasSize=UDim2.new(),
+AutomaticCanvasSize=Enum.AutomaticSize.Y,ScrollBarThickness=3,ScrollingDirection
+=Enum.ScrollingDirection.Y,Parent=g.pages},{ScrollBarImageColor3='AccentColor'})
+f:Create('UIPadding',{PaddingTop=UDim.new(0,4),PaddingBottom=UDim.new(0,8),
+Parent=h})f:Create('UIListLayout',{FillDirection=Enum.FillDirection.Vertical,
+HorizontalAlignment=Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.
+LayoutOrder,Padding=UDim.new(0,8),Parent=h})local i=f:Create('Frame',{Name=
+'StatusCard',Size=UDim2.new(1,-20,0,44),BorderSizePixel=0,LayoutOrder=10,Parent=
+h})ae.apply(f,i)f:Create('TextLabel',{Text='Status',TextSize=15,TextXAlignment=
+Enum.TextXAlignment.Left,BackgroundTransparency=1,Position=UDim2.fromOffset(14,0
+),Size=UDim2.new(0.5,0,1,0),Parent=i},{TextColor3='ContentColor',FontFace='Font'
+})local j,k=f:Create('TextLabel',{Text='',TextSize=14,TextXAlignment=Enum.
+TextXAlignment.Right,BackgroundTransparency=1,Position=UDim2.new(0.5,0,0,0),Size
+=UDim2.new(0.5,-14,1,0),Parent=i},{TextColor3='ContentColor',FontFace='Font'}),f
+:Create('Frame',{AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-58,0.5,0),
+Size=UDim2.fromOffset(8,8),BorderSizePixel=0,Parent=i})f:Create('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=k})local l=f:Create('Frame',{Name=
+'FeatureCard',Size=UDim2.new(1,-20,0,70),BorderSizePixel=0,LayoutOrder=20,Parent
+=h})ae.apply(f,l)local m,n=f:Create('UIStroke',{Thickness=1.2,Parent=l},{Color=
+'AccentColor'}),f:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.
+new(0,12,0.5,0),Size=UDim2.fromOffset(42,42),BackgroundTransparency=0.8,
+BorderSizePixel=0,Parent=l},{BackgroundColor3='AccentColor'})f:Create('UICorner'
+,{CornerRadius=UDim.new(0,10),Parent=n})f:Create('ImageLabel',{Image=d.icon or
+'cog',BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.5),Size=UDim2.fromOffset(22,22),Parent=n},{ImageColor3=
+'AccentColor'})f:Create('TextLabel',{Text=d.name,TextSize=15,TextTruncate=Enum.
+TextTruncate.AtEnd,TextXAlignment=Enum.TextXAlignment.Left,
+BackgroundTransparency=1,Position=UDim2.fromOffset(64,12),Size=UDim2.new(1,-130,
+0,22),Parent=l},{TextColor3='TitlingColor',FontFace='Font'})local o,p=f:Create(
+'TextLabel',{Text='',TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,
+BackgroundTransparency=1,Position=UDim2.fromOffset(64,35),Size=UDim2.new(1,-130,
+0,20),Parent=l},{TextColor3='PlaceholderColor',FontFace='Font'}),f:Create(
+'TextButton',{Text='',TextSize=12,AutoButtonColor=false,BorderSizePixel=0,
+AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-12,0.5,0),Size=UDim2.
+fromOffset(50,26),Parent=l},{FontFace='Font'})f:Create('UICorner',{CornerRadius=
+UDim.new(1,0),Parent=p})local function q()local r,s=d.value==true,f.theme j.Text
+=if r then'On'else'Off'k.Position=UDim2.new(1,if r then-39 else-43,0.5,0)k.
+BackgroundColor3=if r then s.AccentColor else s.PlaceholderColor o.Text=if r
+then'Running'else'Disabled'm.Transparency=if r then 0.35 else 1 p.Text=if r then
+'ON'else'OFF'p.BackgroundColor3=if r then s.AccentColor else s.NeutralButton p.
+TextColor3=if r then Color3.new(0,0,0)else s.ContentColor end d.
+_apolloFeaturePanelSync=q q()f:ConnectFor(d,p.Activated,function()if not d.
+locked then d:_performToggle()end end)local r={window=f,tabPage=h,direction=Enum
+.FillDirection.Vertical,forgetState=d.forgetState}local s=e(ai.new(r,{direction=
+'column'}))s._apolloPanelRows=true s._apolloFeaturePanel=true s.layout.Padding=
+UDim.new(0,4)s.main.Size=UDim2.new(1,0,0,0)s.main.LayoutOrder=30 local t=f:
+Create('Frame',{Name='SettingsHeading',Size=UDim2.new(1,-20,0,24),
+BackgroundTransparency=1,LayoutOrder=5,Parent=s.main})f:Create('TextLabel',{Text
+='SETTINGS',TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,Size=UDim2.
+fromOffset(70,24),BackgroundTransparency=1,Parent=t},{TextColor3=
+'PlaceholderColor',FontFace='Font'})f:Create('Frame',{Position=UDim2.new(0,73,
+0.5,0),Size=UDim2.new(1,-73,0,1),BorderSizePixel=0,Parent=t},{BackgroundColor3=
+'ElementStroke'})d._apolloFeaturePanelGroup=s d.Panel=s local u=b(d.tab)local v,
+w={name=d.name,icon=d.icon,description=d.description,page=h,group=s,sourceTab=u}
+,f:Create('TextButton',{Name='FeatureSettings',Text='',AutoButtonColor=false,
 BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-9,
-0.5,0),Size=UDim2.fromOffset(32,32),ZIndex=12,Parent=am.main})c:Create(
-'UICorner',{CornerRadius=UDim.new(0,8),Parent=j})local k=aj(c,j,13)d.buttons[j]=
-k c:ConnectFor(am,j.Activated,function()d:Toggle(i)end)c:ConnectFor(am,j.
-MouseEnter,function()j.BackgroundTransparency=0.9 end)c:ConnectFor(am,j.
-MouseLeave,function()j.BackgroundTransparency=1 end)local l=am.main.Parent while
-l and l~=c.main do if l:IsA'GuiObject'then local m=l c:ConnectFor(am,m:
-GetPropertyChangedSignal'Visible',function()if not m.Visible and d.active==i
-then d:Close()end end)end l=l.Parent end am._apolloFeaturePanelDispose=function(
-)if d.active==i then d:Close()end d.buttons[j]=nil c:DestroySubtree(e)end if am.
-compact then local m=am.interact:FindFirstChildOfClass'UIPadding'if m then m.
-PaddingRight=UDim.new(0,49)end if am._widthManaged then local n=am.main.Size am.
-main.Size=UDim2.new(n.X.Scale,n.X.Offset+34,n.Y.Scale,n.Y.Offset)end else am.
-functionContainer.Position=UDim2.new(1,-48,0.5,0)am.container.Size=UDim2.new(1,-
-125,0,16)am.title.AutomaticSize=Enum.AutomaticSize.None am.title.Size=UDim2.new(
-1,am.icon and-21 or 0,0,16)am.title.TextWrapped=false am.title.TextTruncate=Enum
-.TextTruncate.AtEnd end return g end function ah.configure(am,b,c)if type(b)~=
-'table'then return am end local d,e=b.Panel or b.panel,b.PanelTabs or b.
-paneltabs if not d and not e then return am end c=c or ac(ab.Parent.Parent.
-apollo)._decorateHost local f=ah.attach(am,c)f.AddPanelTab=f.AddSubTab function
-am.AddPanelTab(g,h,i,j)return f:AddPanelTab(h,i,j)end if type(d)=='function'then
-d(f)end if type(e)=='table'then for g,h in ipairs(e)do local i,j=f:AddPanelTab(h
-.Name or h.name or'Options',h.Icon or h.icon,h.Description or h.description),h.
-Build or h.build if type(j)=='function'then j(i)end end end return am end
-function ah.forFeature(am)local b=if type(am)=='table'then table.clone(am)else{}
-b.Panel=b.Panel or b.panel or true return b end return ah end)()end,[49]=
-function()local aa,ab,ac=a(49)local ad return(function(...)local ae,af=ac(ab.
-Parent.services),{}local ag=ae.getService'RunService':IsStudio()local ah=not ag
-and typeof(writefile)=='function'and typeof(readfile)=='function'and typeof(
-isfile)=='function'and typeof(isfolder)=='function'and typeof(makefolder)==
-'function'and typeof(listfiles)=='function'and typeof(delfile)=='function'and
-typeof(delfolder)=='function'if ah then function af.writefile(ai,aj)writefile(ai
-,aj)end function af.readfile(ai)return readfile(ai)end if typeof(appendfile)==
-'function'then function af.appendfile(ai,aj)appendfile(ai,aj)end end function af
-.isfile(ai)return isfile(ai)end function af.delfile(ai)delfile(ai)end function
-af.listfiles(ai)return listfiles(ai)end function af.makefolder(ai)makefolder(ai)
-end function af.isfolder(ai)return isfolder(ai)end function af.delfolder(ai)
-delfolder(ai)end elseif ag then local ai=Instance.new'Folder'ai.Name=
-'Filesystem'ai.Parent=ae.getService'ReplicatedStorage'local function aj(ak)local
-al={}for am in string.gmatch(ak,'[^/]+')do table.insert(al,am)end return al end
-local function ak(al,am)local b=ai for c=1,#al-1 do local d=b:FindFirstChild(al[
-c])if not d then if not am then return nil end local e=Instance.new'Folder'e.
-Name=al[c]e.Parent=b d=e end b=d end return b end local function al(am)if am and
-am:IsA'StringValue'then return am end return nil end function af.writefile(am,b)
-local c=aj(am)assert(#c>0,'Invalid path')local d=ak(c,true)assert(d,
-'Invalid path')local e=c[#c]local f=d:FindFirstChild(e)local g=al(f)if g then g.
-Value=b else if f then f:Destroy()end local h=Instance.new'StringValue'h.Name=e
-h.Value=b h.Parent=d end end function af.readfile(am)local b=aj(am)assert(#b>0,
-'Invalid path')local c=ak(b,false)assert(c,'File not found: '..am)local d=c:
-FindFirstChild(b[#b])local e=al(d)assert(e,'File not found: '..am)return e.Value
-end function af.isfile(am)local b=aj(am)if#b==0 then return false end local c=
-ak(b,false)if not c then return false end return al(c:FindFirstChild(b[#b]))~=
-nil end function af.listfiles(am)local b,c=aj(am),ai for d,e in b do local f=c:
-FindFirstChild(e)if not f or not f:IsA'Folder'then error('Folder not found: '..
-am)end c=f end local d={}for e,f in c:GetChildren()do table.insert(d,am..'/'..f.
-Name)end return d end function af.delfile(am)local b=aj(am)assert(#b>0,
-'Invalid path')local c=ak(b,false)assert(c,'File not found: '..am)local d=c:
-FindFirstChild(b[#b])local e=al(d)assert(e,'File not found: '..am)e:Destroy()end
-function af.makefolder(am)local b=aj(am)if#b==0 then return end local c=ai for d
-,e in b do local f=c:FindFirstChild(e)if not f then local g=Instance.new'Folder'
-g.Name=e g.Parent=c f=g end c=f end end function af.isfolder(am)local b=aj(am)if
-#b==0 then return false end local c=ai for d,e in b do local f=c:FindFirstChild(
-e)if not f or not f:IsA'Folder'then return false end c=f end return true end
-function af.delfolder(am)local b=aj(am)assert(#b>0,'Invalid path')local c=ak(b,
-false)assert(c,'Folder not found: '..am)local d=c:FindFirstChild(b[#b])assert(d
-and d:IsA'Folder','Folder not found: '..am)d:Destroy()end end if af.writefile
-and not af.appendfile then function af.appendfile(ai,aj)local ak=if af.isfile(ai
-)then af.readfile(ai)else nil af.writefile(ai,if ak then ak..aj else aj)end end
-function af.ensureFolder(ai)if not af.isfolder(ai)then af.makefolder(ai)end end
-function af.ensureDir(ai)local aj=''for ak in string.gmatch(ai,'[^/]+')do aj=if
-aj==''then ak else aj..'/'..ak if not af.isfolder(aj)then af.makefolder(aj)end
-end end return af end)()end,[50]=function()local aa,ab,ac=a(50)local ad return(
-function(...)local ae,af,ag,ah=ac(ab.Parent.filesystem),ac(ab.Parent.path),
-'Rayfield',{}ah.__index=ah function ah.new(ai)local aj=ai or ag local ak=(
-setmetatable({root=aj,assets=aj..'/Assets'},ah))pcall(ae.ensureFolder,ak.root)
-pcall(ae.ensureFolder,ak.assets)return ak end function ah.getPath(ai,aj)return
-af.join(ai.root,aj)end function ah.getAssetsFolder(ai,aj)if aj then local ak=af.
-join(ai.assets,aj)pcall(ae.ensureFolder,ak)return ak end return ai.assets end
-function ah.getRootFolder(ai)return ai.root end return ah end)()end,[51]=
-function()local aa,ab,ac=a(51)local ad return(function(...)local ae,af,ag={},
-2166136261,16777619 local function ah(ai)local aj=af for ak=1,#ai do aj=bit32.
-bxor(aj,string.byte(ai,ak))local al=aj%65536 local am=(aj-al)/65536 aj=(((am*ag)
-%65536)*65536+al*ag)%4294967296 end return aj end function ae.deriveFlagFromName
-(ai)local aj=ai:gsub('(%S+)',function(aj)return aj:sub(1,1):upper()..aj:sub(2,-1
-)end):gsub('[^%w]','')if aj==''and ai~=''then return string.format('Flag%08x',
-ah(ai))end return aj end return ae end)()end,[52]=function()local aa,ab,ac=a(52)
-local ad return(function(...)local ae=ac(ab.Parent.services)local af,ag,ah,ai,aj
-,ak=ae.getService'HttpService',ae.getService'RunService',ac(ab.Parent.filesystem
-),ac(ab.Parent.assetResolver),ac(ab.Parent.log),ac(ab.Parent.path)local function
-al(am)local b,c=pcall(function()return af:JSONEncode(am)end)if b and type(c)==
-'string'then return c else aj.warn('Failed to encode JSON:',c)return nil end end
+0.5,0),Size=UDim2.fromOffset(32,32),ZIndex=12,Parent=d.main})f:Create('UICorner'
+,{CornerRadius=UDim.new(0,8),Parent=w})local x=am(f,w,13)g.buttons[w]=x f:
+ConnectFor(d,w.Activated,function()g:Toggle(v)end)f:ConnectFor(d,w.MouseEnter,
+function()w.BackgroundTransparency=0.9 end)f:ConnectFor(d,w.MouseLeave,function(
+)w.BackgroundTransparency=1 end)local y=d.main.Parent while y and y~=f.main do
+if y:IsA'GuiObject'then local z=y f:ConnectFor(d,z:GetPropertyChangedSignal
+'Visible',function()if not z.Visible and g.active==v then g:Close()end end)end y
+=y.Parent end d._apolloFeaturePanelDispose=function()if g.active==v then g:
+Close()end g.buttons[w]=nil f:DestroySubtree(h)end if d.compact then local z=d.
+interact:FindFirstChildOfClass'UIPadding'if z then z.PaddingRight=UDim.new(0,49)
+end if d._widthManaged then local A=d.main.Size d.main.Size=UDim2.new(A.X.Scale,
+A.X.Offset+34,A.Y.Scale,A.Y.Offset)end else d.functionContainer.Position=UDim2.
+new(1,-48,0.5,0)d.container.Size=UDim2.new(1,-125,0,16)d.title.AutomaticSize=
+Enum.AutomaticSize.None d.title.Size=UDim2.new(1,d.icon and-21 or 0,0,16)d.title
+.TextWrapped=false d.title.TextTruncate=Enum.TextTruncate.AtEnd end return s end
+function ak.configure(d,e,f)if type(e)~='table'then return d end local g,h=e.
+Panel or e.panel,e.PanelTabs or e.paneltabs if not g and not h then return d end
+f=f or ac(ab.Parent.Parent.apollo)._decorateHost local i=ak.attach(d,f)i.
+AddPanelTab=i.AddSubTab function d.AddPanelTab(j,k,l,m)return i:AddPanelTab(k,l,
+m)end if type(g)=='function'then g(i)end if type(h)=='table'then for j,k in
+ipairs(h)do local l,m=i:AddPanelTab(k.Name or k.name or'Options',k.Icon or k.
+icon,k.Description or k.description),k.Build or k.build if type(m)=='function'
+then m(l)end end end return d end function ak.forFeature(d)local e=if type(d)==
+'table'then table.clone(d)else{}e.Panel=e.Panel or e.panel or true return e end
+return ak end)()end,[49]=function()local aa,ab,ac=a(49)local ad return(function(
+...)local ae,af=ac(ab.Parent.services),{}local ag=ae.getService'RunService':
+IsStudio()local ah=not ag and typeof(writefile)=='function'and typeof(readfile)
+=='function'and typeof(isfile)=='function'and typeof(isfolder)=='function'and
+typeof(makefolder)=='function'and typeof(listfiles)=='function'and typeof(
+delfile)=='function'and typeof(delfolder)=='function'if ah then function af.
+writefile(ai,aj)writefile(ai,aj)end function af.readfile(ai)return readfile(ai)
+end if typeof(appendfile)=='function'then function af.appendfile(ai,aj)
+appendfile(ai,aj)end end function af.isfile(ai)return isfile(ai)end function af.
+delfile(ai)delfile(ai)end function af.listfiles(ai)return listfiles(ai)end
+function af.makefolder(ai)makefolder(ai)end function af.isfolder(ai)return
+isfolder(ai)end function af.delfolder(ai)delfolder(ai)end elseif ag then local
+ai=Instance.new'Folder'ai.Name='Filesystem'ai.Parent=ae.getService
+'ReplicatedStorage'local function aj(ak)local al={}for am in string.gmatch(ak,
+'[^/]+')do table.insert(al,am)end return al end local function ak(al,am)local b=
+ai for c=1,#al-1 do local d=b:FindFirstChild(al[c])if not d then if not am then
+return nil end local e=Instance.new'Folder'e.Name=al[c]e.Parent=b d=e end b=d
+end return b end local function al(am)if am and am:IsA'StringValue'then return
+am end return nil end function af.writefile(am,b)local c=aj(am)assert(#c>0,
+'Invalid path')local d=ak(c,true)assert(d,'Invalid path')local e=c[#c]local f=d:
+FindFirstChild(e)local g=al(f)if g then g.Value=b else if f then f:Destroy()end
+local h=Instance.new'StringValue'h.Name=e h.Value=b h.Parent=d end end function
+af.readfile(am)local b=aj(am)assert(#b>0,'Invalid path')local c=ak(b,false)
+assert(c,'File not found: '..am)local d=c:FindFirstChild(b[#b])local e=al(d)
+assert(e,'File not found: '..am)return e.Value end function af.isfile(am)local b
+=aj(am)if#b==0 then return false end local c=ak(b,false)if not c then return
+false end return al(c:FindFirstChild(b[#b]))~=nil end function af.listfiles(am)
+local b,c=aj(am),ai for d,e in b do local f=c:FindFirstChild(e)if not f or not f
+:IsA'Folder'then error('Folder not found: '..am)end c=f end local d={}for e,f in
+c:GetChildren()do table.insert(d,am..'/'..f.Name)end return d end function af.
+delfile(am)local b=aj(am)assert(#b>0,'Invalid path')local c=ak(b,false)assert(c,
+'File not found: '..am)local d=c:FindFirstChild(b[#b])local e=al(d)assert(e,
+'File not found: '..am)e:Destroy()end function af.makefolder(am)local b=aj(am)if
+#b==0 then return end local c=ai for d,e in b do local f=c:FindFirstChild(e)if
+not f then local g=Instance.new'Folder'g.Name=e g.Parent=c f=g end c=f end end
+function af.isfolder(am)local b=aj(am)if#b==0 then return false end local c=ai
+for d,e in b do local f=c:FindFirstChild(e)if not f or not f:IsA'Folder'then
+return false end c=f end return true end function af.delfolder(am)local b=aj(am)
+assert(#b>0,'Invalid path')local c=ak(b,false)assert(c,'Folder not found: '..am)
+local d=c:FindFirstChild(b[#b])assert(d and d:IsA'Folder','Folder not found: '..
+am)d:Destroy()end end if af.writefile and not af.appendfile then function af.
+appendfile(ai,aj)local ak=if af.isfile(ai)then af.readfile(ai)else nil af.
+writefile(ai,if ak then ak..aj else aj)end end function af.ensureFolder(ai)if
+not af.isfolder(ai)then af.makefolder(ai)end end function af.ensureDir(ai)local
+aj=''for ak in string.gmatch(ai,'[^/]+')do aj=if aj==''then ak else aj..'/'..ak
+if not af.isfolder(aj)then af.makefolder(aj)end end end return af end)()end,[50]
+=function()local aa,ab,ac=a(50)local ad return(function(...)local ae,af,ag,ah=
+ac(ab.Parent.filesystem),ac(ab.Parent.path),'Rayfield',{}ah.__index=ah function
+ah.new(ai)local aj=ai or ag local ak=(setmetatable({root=aj,assets=aj..'/Assets'
+},ah))pcall(ae.ensureFolder,ak.root)pcall(ae.ensureFolder,ak.assets)return ak
+end function ah.getPath(ai,aj)return af.join(ai.root,aj)end function ah.
+getAssetsFolder(ai,aj)if aj then local ak=af.join(ai.assets,aj)pcall(ae.
+ensureFolder,ak)return ak end return ai.assets end function ah.getRootFolder(ai)
+return ai.root end return ah end)()end,[51]=function()local aa,ab,ac=a(51)local
+ad return(function(...)local ae,af,ag={},2166136261,16777619 local function ah(
+ai)local aj=af for ak=1,#ai do aj=bit32.bxor(aj,string.byte(ai,ak))local al=aj%
+65536 local am=(aj-al)/65536 aj=(((am*ag)%65536)*65536+al*ag)%4294967296 end
+return aj end function ae.deriveFlagFromName(ai)local aj=ai:gsub('(%S+)',
+function(aj)return aj:sub(1,1):upper()..aj:sub(2,-1)end):gsub('[^%w]','')if aj==
+''and ai~=''then return string.format('Flag%08x',ah(ai))end return aj end return
+ae end)()end,[52]=function()local aa,ab,ac=a(52)local ad return(function(...)
+local ae=ac(ab.Parent.services)local af,ag,ah,ai,aj,ak=ae.getService
+'HttpService',ae.getService'RunService',ac(ab.Parent.filesystem),ac(ab.Parent.
+assetResolver),ac(ab.Parent.log),ac(ab.Parent.path)local function al(am)local b,
+c=pcall(function()return af:JSONEncode(am)end)if b and type(c)=='string'then
+return c else aj.warn('Failed to encode JSON:',c)return nil end end
 local function am(b)local c,d=pcall(function()return af:JSONDecode(b)end)if c
 then return d else aj.warn('Failed to decode JSON:',d)return nil end end local b
 ={}b.__type='fontManager'local function c(d)local e=d if type(e)~='table'or
@@ -6359,32 +6420,32 @@ minAspectRatio then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end
 if not am or am.X<ag or am.Y<ag then return UDim2.fromOffset(d.defaultSize.X,d.
 defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),
 ai(d,am.Y)if d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end
-return af end)()end},{{1,2,{'Rayfield'},{{3,1,{'components'},{{23,2,{'slider'}},
-{10,2,{'divider'}},{9,2,{'descriptor'}},{30,2,{'toast'}},{29,2,{'text'}},{13,2,{
-'group'}},{31,2,{'toggle'}},{32,2,{'window'}},{28,2,{'tag'}},{27,2,{
-'tabSelector'}},{22,2,{'sidebar'}},{7,2,{'colorpicker'}},{4,2,{'action'}},{6,2,{
-'chrome'}},{8,2,{'console'}},{12,2,{'dropdown'}},{16,2,{'notification'}},{14,2,{
-'input'}},{24,2,{'stat'}},{5,2,{'button'}},{21,2,{'settingsUI'}},{25,2,{'tab'}},
-{11,2,{'drag'}},{19,2,{'search'}},{15,2,{'keybind'}},{20,2,{'section'}},{18,2,{
-'progress'}},{17,2,{'popup'}},{26,2,{'tabSection'}}}},{41,1,{'utility'},{{72,2,{
-'persistenceWrite'}},{69,2,{'persistenceConfig'}},{62,2,{'moveable'}},{70,2,{
-'persistencePaths'}},{60,2,{'log'}},{58,2,{'locale'}},{77,2,{'textMetrics'}},{76
-,2,{'tabMotion'}},{73,2,{'runtime'}},{53,2,{'functions'}},{66,2,{'pageHeading'}}
-,{51,2,{'flagNames'}},{63,2,{'network'}},{68,2,{'persistence'}},{67,2,{'path'}},
-{79,2,{'windowSizing'}},{55,2,{'image'}},{48,2,{'featurePanel'}},{59,2,{
-'lockable'}},{75,2,{'sia'}},{50,2,{'filesystemManager'}},{64,2,{'odometer'}},{74
-,2,{'services'}},{45,2,{'constants'}},{65,2,{'ordering'}},{78,2,{'variables'}},{
-71,2,{'persistenceSettings'}},{46,2,{'elementSurface'}},{57,2,{'layouts'}},{44,2
-,{'colors'}},{54,2,{'heartbeat'}},{43,2,{'assetResolver'}},{52,2,{'fontManager'}
-},{56,2,{'imageCache'}},{49,2,{'filesystem'}},{61,2,{'lucide'}},{42,2,{
-'HapticEngine'}},{47,2,{'enums'}}}},{33,1,{'themes'},{{36,2,{'default'}},{39,2,{
-'rose'}},{35,2,{'cobalt'}},{37,2,{'ember'}},{38,2,{'frost'}},{34,2,{'amethyst'}}
-}},{2,2,{'apollo'}},{40,2,{'types'}}}}},'0.4.2','Rayfield',string,task,
-setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,
-tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.freeze or
-function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g,1,4)==
-'Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local p=af
-and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]=
+return af end)()end},{{1,2,{'Rayfield'},{{40,2,{'types'}},{41,1,{'utility'},{{72
+,2,{'persistenceWrite'}},{61,2,{'lucide'}},{58,2,{'locale'}},{75,2,{'sia'}},{55,
+2,{'image'}},{59,2,{'lockable'}},{67,2,{'path'}},{71,2,{'persistenceSettings'}},
+{56,2,{'imageCache'}},{46,2,{'elementSurface'}},{79,2,{'windowSizing'}},{48,2,{
+'featurePanel'}},{43,2,{'assetResolver'}},{52,2,{'fontManager'}},{57,2,{
+'layouts'}},{77,2,{'textMetrics'}},{65,2,{'ordering'}},{49,2,{'filesystem'}},{50
+,2,{'filesystemManager'}},{53,2,{'functions'}},{42,2,{'HapticEngine'}},{78,2,{
+'variables'}},{76,2,{'tabMotion'}},{68,2,{'persistence'}},{74,2,{'services'}},{
+63,2,{'network'}},{70,2,{'persistencePaths'}},{73,2,{'runtime'}},{62,2,{
+'moveable'}},{45,2,{'constants'}},{47,2,{'enums'}},{44,2,{'colors'}},{54,2,{
+'heartbeat'}},{64,2,{'odometer'}},{69,2,{'persistenceConfig'}},{66,2,{
+'pageHeading'}},{51,2,{'flagNames'}},{60,2,{'log'}}}},{2,2,{'apollo'}},{33,1,{
+'themes'},{{35,2,{'cobalt'}},{39,2,{'rose'}},{34,2,{'amethyst'}},{38,2,{'frost'}
+},{37,2,{'ember'}},{36,2,{'default'}}}},{3,1,{'components'},{{25,2,{'tab'}},{19,
+2,{'search'}},{28,2,{'tag'}},{14,2,{'input'}},{7,2,{'colorpicker'}},{5,2,{
+'button'}},{20,2,{'section'}},{16,2,{'notification'}},{32,2,{'window'}},{9,2,{
+'descriptor'}},{11,2,{'drag'}},{15,2,{'keybind'}},{31,2,{'toggle'}},{17,2,{
+'popup'}},{13,2,{'group'}},{30,2,{'toast'}},{8,2,{'console'}},{29,2,{'text'}},{
+27,2,{'tabSelector'}},{18,2,{'progress'}},{26,2,{'tabSection'}},{23,2,{'slider'}
+},{22,2,{'sidebar'}},{24,2,{'stat'}},{21,2,{'settingsUI'}},{4,2,{'action'}},{6,2
+,{'chrome'}},{12,2,{'dropdown'}},{10,2,{'divider'}}}}}}},'0.4.2','Rayfield',
+string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,
+pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.
+freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g
+,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local
+p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]=
 'Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{}
 ,{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.
 Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},
