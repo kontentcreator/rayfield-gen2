@@ -6,80 +6,83 @@
 local a local aa,ab,ac,ad,ae,af,ag,ah,ai,aj,ak,al,am,b,c,d,e,f,g,h={function()
 local b,c,d=a(1)local e return(function(...)local f,g,h,i,j,k=d(c.utility.
 variables),d(c.utility.image),d(c.utility.locale),d(c.utility.constants),d(c.
-utility.heartbeat),d(c.types)local l={}(l).ApolloV2=d(c.apollo)local function m(
-)local n=Instance.new'ScreenGui'n.Name=f.httpService:GenerateGUID(false)n.
-ClipToDeviceSafeArea=false n.DisplayOrder=i.displayOrder.banner n.IgnoreGuiInset
-=true n.ResetOnSpawn=false n.Enabled=true n.SafeAreaCompatibility=Enum.
-SafeAreaCompatibility.None n.ScreenInsets=Enum.ScreenInsets.DeviceSafeInsets n.
-ZIndexBehavior=Enum.ZIndexBehavior.Sibling n.Parent=f.guiContainer local o=
-Instance.new'ImageLabel'o.Name='Banner'o.AnchorPoint=Vector2.new(0.5,0.5)o.
-BackgroundColor3=Color3.fromRGB(255,255,255)o.BackgroundTransparency=1 o.
-BorderColor3=Color3.fromRGB(0,0,0)o.BorderSizePixel=0 g.assign(o,'Image',i.icons
-.banner)o.Position=UDim2.fromScale(0.5,0.5)o.Size=UDim2.fromOffset(262,60)o.
-Parent=n return n end function l.CreateWindow(n,o)local p,q if f.secureMode then
-g.preload(function(r)if r<=0 then return end local function s()if not p or p.
-unloaded then return end p:Notify{title=h.resolve'Secure mode',content=if r==1
-then h.resolve"An asset couldn't be cached and won't appear."else h.resolve
-"Some assets couldn't be cached and won't appear."}end if p then s()else q=s end
-end)end local r,s,t=m(),pcall(function()return((d(c.components.window))).new(o)
-end)if not s then r:Destroy()error(t,0)end local u=t p=u local v=if typeof(o)==
-'table'then o.heartbeat or(o).Heartbeat else nil if v~=nil then j.start(v,
-function()local w=(u).screenGui return not u.unloaded and(w==nil or w.Parent~=
-nil)end)end if q then task.spawn(q)q=nil end if f.secureMode then task.spawn(
-function()local w,x=f.fontManager:loadFont(i.fontAsset,Enum.FontWeight.Medium),f
-.fontManager:loadFont(i.fontAsset,Enum.FontWeight.SemiBold)if not u.unloaded and
-w and x and w~=f.fallbackFont and x~=f.fallbackFont then u:ChangeTheme{Font=w,
-TitleFont=x}end end)end task.spawn(function()task.wait(0.5)r:Destroy()task.wait(
-0.5)if not u.unloaded then u:Show()end end)return u end return l end)()end,
-function()local b,c,d=a(2)local e return(function(...)local f={}f.__index=f
-local g,h,i,j,k,l=d(c.Parent.utility.image),d(c.Parent.components.sidebar),d(c.
-Parent.utility.functions),d(c.Parent.utility.tabMotion),d(c.Parent.utility.
-elementSurface),d(c.Parent.utility.featurePanel)local function m(n,...)if type(n
-)~='table'then return nil end for o=1,select('#',...)do local p=n[select(o,...)]
-if p~=nil then return p end end return nil end local function n(o,p)if type(o)==
-'table'then return o,m(o,'Id','Flag')end return p or{},m(o and{Id=o},'Id')end
-local function o(p,q)local r,s={name=m(p,'name','Name','Text')or tostring(q or
-'Option'),description=m(p,'description','Description','Tooltip'),icon=m(p,'icon'
-,'Icon'),forgetState=m(p,'forgetState','ForgetState')},m(p,'flag','Flag','Id')or
-q if s~=nil then r.flag=tostring(s)end return r end local function p(q)if type(q
-)~='table'then return q end if type(q.Set)=='function'and type(q.SetValue)~=
-'function'then function q.SetValue(r,s,t)return r:Set(s,t)end end if type(q.Lock
-)=='function'and type(q.SetDisabled)~='function'then function q.SetDisabled(r,s)
-if s then r:Lock'Disabled'else r:Unlock()end return r end end return q end
-local function q(r,s,t)local u,v=(r['Create'..s])if type(u)=='function'then v=u(
-r,t)elseif type(r._add)=='function'then v=r:_add(string.lower(s),t)else error(
+utility.heartbeat),d(c.types)local l={}local m=l m.Toggles={}m.Options={}m.
+ApolloV2=d(c.apollo)local function n()local o=Instance.new'ScreenGui'o.Name=f.
+httpService:GenerateGUID(false)o.ClipToDeviceSafeArea=false o.DisplayOrder=i.
+displayOrder.banner o.IgnoreGuiInset=true o.ResetOnSpawn=false o.Enabled=true o.
+SafeAreaCompatibility=Enum.SafeAreaCompatibility.None o.ScreenInsets=Enum.
+ScreenInsets.DeviceSafeInsets o.ZIndexBehavior=Enum.ZIndexBehavior.Sibling o.
+Parent=f.guiContainer local p=Instance.new'ImageLabel'p.Name='Banner'p.
+AnchorPoint=Vector2.new(0.5,0.5)p.BackgroundColor3=Color3.fromRGB(255,255,255)p.
+BackgroundTransparency=1 p.BorderColor3=Color3.fromRGB(0,0,0)p.BorderSizePixel=0
+g.assign(p,'Image',i.icons.banner)p.Position=UDim2.fromScale(0.5,0.5)p.Size=
+UDim2.fromOffset(262,60)p.Parent=o return o end function l.CreateWindow(o,p)
+local q,r if f.secureMode then g.preload(function(s)if s<=0 then return end
+local function t()if not q or q.unloaded then return end q:Notify{title=h.
+resolve'Secure mode',content=if s==1 then h.resolve
+"An asset couldn't be cached and won't appear."else h.resolve
+"Some assets couldn't be cached and won't appear."}end if q then t()else r=t end
+end)end local s,t,u=n(),pcall(function()return((d(c.components.window))).new(p)
+end)if not t then s:Destroy()error(u,0)end local v=u local w=v w.Toggles=m.
+Toggles w.Options=m.Options q=v local x=if typeof(p)=='table'then p.heartbeat or
+(p).Heartbeat else nil if x~=nil then j.start(x,function()local y=(v).screenGui
+return not v.unloaded and(y==nil or y.Parent~=nil)end)end if r then task.spawn(r
+)r=nil end if f.secureMode then task.spawn(function()local y,z=f.fontManager:
+loadFont(i.fontAsset,Enum.FontWeight.Medium),f.fontManager:loadFont(i.fontAsset,
+Enum.FontWeight.SemiBold)if not v.unloaded and y and z and y~=f.fallbackFont and
+z~=f.fallbackFont then v:ChangeTheme{Font=y,TitleFont=z}end end)end task.spawn(
+function()task.wait(0.5)s:Destroy()task.wait(0.5)if not v.unloaded then v:Show()
+end end)return v end return l end)()end,function()local b,c,d=a(2)local e return
+(function(...)local f={}f.__index=f local g,h,i,j,k,l=d(c.Parent.utility.image),
+d(c.Parent.components.sidebar),d(c.Parent.utility.functions),d(c.Parent.utility.
+tabMotion),d(c.Parent.utility.elementSurface),d(c.Parent.utility.featurePanel)
+local function m(n,...)if type(n)~='table'then return nil end for o=1,select('#'
+,...)do local p=n[select(o,...)]if p~=nil then return p end end return nil end
+local function n(o,p)if type(o)=='table'then return o,m(o,'Id','Flag')end return
+p or{},m(o and{Id=o},'Id')end local function o(p,q)local r,s={name=m(p,'name',
+'Name','Text')or tostring(q or'Option'),description=m(p,'description',
+'Description','Tooltip'),icon=m(p,'icon','Icon'),forgetState=m(p,'forgetState',
+'ForgetState')},m(p,'flag','Flag','Id')or q if s~=nil then r.flag=tostring(s)end
+return r end local function p(q)if type(q)~='table'then return q end if type(q.
+Set)=='function'and type(q.SetValue)~='function'then function q.SetValue(r,s,t)
+return r:Set(s,t)end end if type(q.Lock)=='function'and type(q.SetDisabled)~=
+'function'then function q.SetDisabled(r,s)if s then r:Lock'Disabled'else r:
+Unlock()end return r end end return q end local function q(r,s,t)local u,v=(r[
+'Create'..s])if type(u)=='function'then v=u(r,t)elseif type(r._add)=='function'
+then v=r:_add(string.lower(s),t)else error(
 'Rayfield Gen2 does not expose Create'..s..' on this container',2)end return p(v
 )end local function r(s,t,u,v,w)local x,y=n(u,v)local z=o(x,y)for A,B in pairs(
 w(x,y)or{})do z[A]=B end return q(s,t,z)end local function s(t,u)local v=t and t
-.main if not v then return end if t._apolloSubtabOriginalSize==nil then t.
-_apolloSubtabOriginalSize=v.Size t._apolloSubtabOriginalAutomaticSize=v.
-AutomaticSize end if u then v.Size=t._apolloSubtabOriginalSize v.AutomaticSize=t
-._apolloSubtabOriginalAutomaticSize v.Visible=true else local w=t.
-_apolloSubtabOriginalSize v.Size=UDim2.new(w.X.Scale,w.X.Offset,0,0)v.
-AutomaticSize=Enum.AutomaticSize.None v.Visible=false end end local function t(u
-,v,w,x,y,z)local A,B,C=u.window,u._apolloSubtabBar,u._apolloFeaturePanel==true
-local D=A:Create('TextButton',{Name='SubTab_'..tostring(v),Text='',Size=UDim2.
-fromOffset(0,if C then 42 else 38),AutomaticSize=Enum.AutomaticSize.X,
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
-BorderSizePixel=0,AutoButtonColor=false,LayoutOrder=#u._apolloSubtabs+1,ZIndex=4
-,Parent=B})A:Create('UICorner',{CornerRadius=UDim.new(0,9),Parent=D})local E=A:
-Create('UIStroke',{Color=Color3.fromRGB(255,255,255),Thickness=1,Transparency=1,
-Parent=D})A:Create('UIGradient',{Rotation=90,Parent=D},{Color={if C then
-'ElementGradient'else'TabBackground',i.toColorSequence}})A:Create('UIGradient',{
-Rotation=90,Parent=E},{Color={if C then'ElementStrokeGradient'else'TabStroke',i.
-toColorSequence}})local F=A:Create('Frame',{Name='ActiveUnderline',AnchorPoint=
-Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,-3),Size=if C then UDim2.new(0.65,
-0,0,3)else UDim2.new(1,-22,0,3),BackgroundTransparency=1,BorderSizePixel=0,
-ZIndex=7,Parent=D},{BackgroundColor3='AccentColor'})A:Create('UICorner',{
-CornerRadius=UDim.new(1,0),Parent=F})local G,H=A:Create('UIShadow',{BlurRadius=
-UDim.new(0,20),Color=Color3.fromRGB(255,255,255),Offset=UDim2.new(0,0,0,-15),
-Spread=UDim2.new(0,10,0,-30),ZIndex=-1,Transparency=1,Parent=D}),A:Create(
-'Frame',{Name='Content',Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.AutomaticSize
-.X,BackgroundTransparency=1,ZIndex=5,Parent=D})A:Create('UIListLayout',{
-FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,7),
-VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=H})A:Create('UIPadding',{PaddingLeft=UDim.new(0,17),
-PaddingRight=UDim.new(0,14),Parent=D})local I,J=false if w then local K=if C
+.main if not v then return end if t._apolloDependencyBox then t.
+_apolloSubtabVisible=u t:_evaluateDependencies()return end if t.
+_apolloSubtabOriginalSize==nil then t._apolloSubtabOriginalSize=v.Size t.
+_apolloSubtabOriginalAutomaticSize=v.AutomaticSize end if u then v.Size=t.
+_apolloSubtabOriginalSize v.AutomaticSize=t._apolloSubtabOriginalAutomaticSize v
+.Visible=true else local w=t._apolloSubtabOriginalSize v.Size=UDim2.new(w.X.
+Scale,w.X.Offset,0,0)v.AutomaticSize=Enum.AutomaticSize.None v.Visible=false end
+end local function t(u,v,w,x,y,z)local A,B,C=u.window,u._apolloSubtabBar,u.
+_apolloFeaturePanel==true local D=A:Create('TextButton',{Name='SubTab_'..
+tostring(v),Text='',Size=UDim2.fromOffset(0,if C then 42 else 38),AutomaticSize=
+Enum.AutomaticSize.X,BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,LayoutOrder=#u.
+_apolloSubtabs+1,ZIndex=4,Parent=B})A:Create('UICorner',{CornerRadius=UDim.new(0
+,9),Parent=D})local E=A:Create('UIStroke',{Color=Color3.fromRGB(255,255,255),
+Thickness=1,Transparency=1,Parent=D})A:Create('UIGradient',{Rotation=90,Parent=D
+},{Color={if C then'ElementGradient'else'TabBackground',i.toColorSequence}})A:
+Create('UIGradient',{Rotation=90,Parent=E},{Color={if C then
+'ElementStrokeGradient'else'TabStroke',i.toColorSequence}})local F=A:Create(
+'Frame',{Name='ActiveUnderline',AnchorPoint=Vector2.new(0.5,1),Position=UDim2.
+new(0.5,0,1,-3),Size=if C then UDim2.new(0.65,0,0,3)else UDim2.new(1,-22,0,3),
+BackgroundTransparency=1,BorderSizePixel=0,ZIndex=7,Parent=D},{BackgroundColor3=
+'AccentColor'})A:Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=F})local G
+,H=A:Create('UIShadow',{BlurRadius=UDim.new(0,20),Color=Color3.fromRGB(255,255,
+255),Offset=UDim2.new(0,0,0,-15),Spread=UDim2.new(0,10,0,-30),ZIndex=-1,
+Transparency=1,Parent=D}),A:Create('Frame',{Name='Content',Size=UDim2.new(0,0,1,
+0),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,ZIndex=5,Parent=D
+})A:Create('UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,Padding=
+UDim.new(0,7),VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.
+SortOrder.LayoutOrder,Parent=H})A:Create('UIPadding',{PaddingLeft=UDim.new(0,17)
+,PaddingRight=UDim.new(0,14),Parent=D})local I,J=false if w then local K=if C
 then nil else g.lucideText(w)if K then I=true J=A:Create('TextLabel',{Name=
 'Icon',Text=K.Text,FontFace=K.FontFace,TextSize=15,Size=UDim2.fromOffset(if C
 then 18 else 15,if C then 18 else 15),BackgroundTransparency=1,BorderSizePixel=0
@@ -104,9 +107,9 @@ TabColor if I then J.TextColor3=O else J.ImageColor3=O end end end L.applyVisual
 =M A:ConnectFor(u,D.Activated,function()u._apolloSelectSubtab(L)end)M()return L
 end local function u(v)if v._apolloSubtabBar then return end local w,x=v.window,
 {}for y,z in ipairs(v.elements or{})do if not z._apolloSubTab and z.main then
-table.insert(x,{element=z,visible=z.main.Visible})end end v.
-_apolloRootSubtabElements=x v._apolloSubtabs={}v._apolloSubtabBar=w:Create(
-'ScrollingFrame',{Name='ApolloSubTabBar',Size=UDim2.new(1,-20,0,if v.
+table.insert(x,{element=z,visible=z._apolloDependencyBox or z.main.Visible})end
+end v._apolloRootSubtabElements=x v._apolloSubtabs={}v._apolloSubtabBar=w:
+Create('ScrollingFrame',{Name='ApolloSubTabBar',Size=UDim2.new(1,-20,0,if v.
 _apolloFeaturePanel then 42 else 38),CanvasSize=UDim2.new(0,0,0,0),
 AutomaticCanvasSize=Enum.AutomaticSize.X,ScrollingDirection=Enum.
 ScrollingDirection.X,ScrollBarThickness=0,ElasticBehavior=Enum.ElasticBehavior.
@@ -121,51 +124,56 @@ in ipairs(v._apolloSubtabs)do local C=B==y if B.group then s(B.group,C)end B.
 applyVisual()end if z and z~=y then j.play(y.accent,z.accent,false)end end if#x>
 0 then local y=t(v,'Overview',nil,"Show the tab's existing controls",nil,true)v.
 _apolloSelectSubtab(y)end end local function v(w)if w._apolloV2Decorated then
-return w end w._apolloV2Decorated=true function w.AddGroupbox(x,y)local z=type(y
-)=='table'and m(y,'name','Name','Text')or y x:CreateSection{name=tostring(z or
-'Options')}return x end local function x(y,z)local A=y._apolloColumnGrid if not
-A then local B=y:CreateGroup{direction='row'}B.main.Size=UDim2.new(1,0,0,0)B.
-layout.Padding=UDim.new(0,8)B.layout.VerticalAlignment=Enum.VerticalAlignment.
-Top B.layout.Wraps=false y.window:Create('UIPadding',{PaddingLeft=UDim.new(0,10)
-,PaddingRight=UDim.new(0,10),Parent=B.main})local C={}for D=1,2 do local E=v(B:
-CreateGroup{direction='column'})local F=E.main:FindFirstChildOfClass'UIFlexItem'
-if F then F:Destroy()end E.main.Size=UDim2.new(0.5,-4,0,0)C[D]=E end B.layout.
-Padding=UDim.new(0,8)y._apolloColumnGrid=C A=C end return A[if string.lower(
-tostring(z))=='right'then 2 else 1]end local function y(z,A,B)local C,D=type(A)
-=='table'and m(A,'name','Name','Text')or A,x(z,B)local E=D:CreateGroup{direction
-='column'}local F,G=E:CreateSection{name=tostring(C or'Options')},z.window if F.
-main and F.title then local H=G:Create('Frame',{Size=UDim2.fromOffset(5,5),
-BorderSizePixel=0,LayoutOrder=0,Parent=F.main},{BackgroundColor3='AccentColor'})
-G:Create('UICorner',{CornerRadius=UDim.new(1,0),Parent=H})local I=F.main:
-FindFirstChildOfClass'UIListLayout'if I then I.VerticalAlignment=Enum.
-VerticalAlignment.Center end F.title.TextSize=13 end local H=v(E:CreateGroup{
-direction='column'})H._apolloPanelRows=true H.layout.Padding=UDim.new(0,2)H.main
-.BackgroundTransparency=0 k.apply(G,H.main)G:Create('UIPadding',{PaddingTop=UDim
-.new(0,8),PaddingBottom=UDim.new(0,8),Parent=H.main})return H end function w.
+return w end w._apolloV2Decorated=true local function x(y,z)local A=y.
+_apolloColumnGrid if not A then local B=y:CreateGroup{direction='row'}B.main.
+Size=UDim2.new(1,0,0,0)B.layout.Padding=UDim.new(0,8)B.layout.VerticalAlignment=
+Enum.VerticalAlignment.Top B.layout.Wraps=false y.window:Create('UIPadding',{
+PaddingLeft=UDim.new(0,10),PaddingRight=UDim.new(0,10),Parent=B.main})local C={}
+for D=1,2 do local E=v(B:CreateGroup{direction='column'})local F=E.main:
+FindFirstChildOfClass'UIFlexItem'if F then F:Destroy()end E.main.Size=UDim2.new(
+0.5,-4,0,0)C[D]=E end B.layout.Padding=UDim.new(0,8)y._apolloColumnGrid=C A=C
+end return A[if string.lower(tostring(z))=='right'then 2 else 1]end
+local function y(z,A,B)local C,D,E=type(A)=='table'and m(A,'name','Name','Text')
+or A,type(A)=='table'and m(A,'icon','Icon','IconName')or nil,x(z,B)local F=E:
+CreateGroup{direction='column'}local G,H=F:CreateSection{name=tostring(C or
+'Options'),icon=D},z.window if G.main and G.title then if not D then local I=H:
+Create('Frame',{Size=UDim2.fromOffset(5,5),BorderSizePixel=0,LayoutOrder=0,
+Parent=G.main},{BackgroundColor3='AccentColor'})H:Create('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=I})end local I=G.main:FindFirstChildOfClass
+'UIListLayout'if I then I.VerticalAlignment=Enum.VerticalAlignment.Center end G.
+title.TextSize=13 end local I=v(F:CreateGroup{direction='column'})I.
+_apolloPanelRows=true I.layout.Padding=UDim.new(0,2)I.main.
+BackgroundTransparency=0 k.apply(H,I.main)H:Create('UIPadding',{PaddingTop=UDim.
+new(0,8),PaddingBottom=UDim.new(0,8),Parent=I.main})return I end function w.
 AddLeftGroupbox(z,A)return y(z,A,'left')end function w.AddRightGroupbox(z,A)
-return y(z,A,'right')end function w.AddLabel(z,A,B)local C=type(A)=='table'and
-table.clone(A)or table.clone(B or{})if type(A)~='table'then C.text=tostring(A or
-'')end C.text=C.text or C.Text or''C.name=C.name or C.Name return q(z,'Text',C)
-end w.AddText=w.AddLabel function w.AddDivider(z,A)if type(A)=='string'then A={
-text=A}end A=A or{}return q(z,'Divider',{text=m(A,'text','Text'),spacing=A.
-Spacing,line=A.Line})end function w.AddButton(z,A,B)return r(z,'Button',A,B,
-function(C)return{callback=m(C,'callback','Callback','Func')}end)end function w.
-AddToggle(z,A,B)local C=n(A,B)local D=r(z,'Toggle',A,B,function(D)return{value=
-m(D,'value','Value','Default')==true,callback=m(D,'callback','Callback','Func')}
-end)return l.configure(D,C,v)end w.AddCheckbox=w.AddToggle function w.AddFeature
-(z,A,B)local C,D=n(A,B)C=table.clone(C)C.Panel=m(C,'Panel','panel')or true
-return z:AddToggle(D and tostring(D)or C,D and C or nil)end function w.AddSlider
-(z,A,B)return r(z,'Slider',A,B,function(C)return{range={m(C,'Min','min')or 0,m(C
-,'Max','max')or 100},increment=m(C,'increment','Increment','Step')or 1,value=m(C
-,'value','Value','Default')or m(C,'Min','min')or 0,suffix=m(C,'suffix','Suffix')
-,callback=m(C,'callback','Callback','Func')}end)end local function z(A,B,C,D,E)
-local F=r(A,B,C,D,function(F)local G=m(F,'value','Value','Default')return{
-options=m(F,'options','Options','Values')or{},value=G,multiSelect=E or m(F,
-'multiSelect','MultiSelect','Multi')==true,placeholder=m(F,'placeholder',
-'Placeholder','Text'),callback=m(F,'callback','Callback','Func')}end)return F
-end function w.AddDropdown(A,B,C)return z(A,'Dropdown',B,C,false)end function w.
-AddSearchDropdown(A,B,C)return z(A,'Dropdown',B,C,false)end function w.
-AddMultiDropdown(A,B,C)return z(A,'Dropdown',B,C,true)end function w.
+return y(z,A,'right')end function w.AddGroupbox(z,A)local B=type(A)=='table'and
+m(A,'side','Side')or nil if B then return y(z,A,B)end local C=type(A)=='table'
+and m(A,'name','Name','Text')or A z:CreateSection{name=tostring(C or'Options')}
+return z end function w.AddLabel(z,A,B)local C=type(A)=='table'and table.clone(A
+)or table.clone(B or{})if type(A)~='table'then C.text=tostring(A or'')end C.text
+=C.text or C.Text or''C.name=C.name or C.Name return q(z,'Text',C)end w.AddText=
+w.AddLabel function w.AddDivider(z,A)if type(A)=='string'then A={text=A}end A=A
+or{}return q(z,'Divider',{text=m(A,'text','Text'),spacing=A.Spacing,line=A.Line}
+)end function w.AddButton(z,A,B)return r(z,'Button',A,B,function(C)return{
+callback=m(C,'callback','Callback','Func')}end)end function w.AddToggle(z,A,B)
+local C=n(A,B)local D=r(z,'Toggle',A,B,function(D)return{value=m(D,'value',
+'Value','Default')==true,callback=m(D,'callback','Callback','Func')}end)return l
+.configure(D,C,v)end w.AddCheckbox=w.AddToggle function w.AddDependencyBox(z)
+return v(z:CreateDependencyBox())end function w.AddFeature(z,A,B)local C,D=n(A,B
+)C=table.clone(C)C.Panel=m(C,'Panel','panel')or true return z:AddToggle(D and
+tostring(D)or C,D and C or nil)end function w.AddSlider(z,A,B)return r(z,
+'Slider',A,B,function(C)local D,E=m(C,'Rounding','rounding'),m(C,'increment',
+'Increment','Step')if not E and type(D)=='number'and D>=0 then E=10^-math.floor(
+D)end return{range={m(C,'Min','min')or 0,m(C,'Max','max')or 100},increment=E or
+1,value=m(C,'value','Value','Default')or m(C,'Min','min')or 0,suffix=m(C,
+'suffix','Suffix'),callback=m(C,'callback','Callback','Func')}end)end
+local function z(A,B,C,D,E)local F=r(A,B,C,D,function(F)local G=m(F,'value',
+'Value','Default')return{options=m(F,'options','Options','Values')or{},value=G,
+multiSelect=E or m(F,'multiSelect','MultiSelect','Multi')==true,placeholder=m(F,
+'placeholder','Placeholder','Text'),callback=m(F,'callback','Callback','Func')}
+end)return F end function w.AddDropdown(A,B,C)return z(A,'Dropdown',B,C,false)
+end function w.AddSearchDropdown(A,B,C)return z(A,'Dropdown',B,C,false)end
+function w.AddMultiDropdown(A,B,C)return z(A,'Dropdown',B,C,true)end function w.
 AddDisabledDropdown(A,B,C)local D=z(A,'Dropdown',B,C,false)if D and D.Lock then
 D:Lock'Disabled'end return D end function w.AddInput(A,B,C)return r(A,'Input',B,
 C,function(D)return{value=tostring(m(D,'value','Value','Default')or''),
@@ -296,98 +304,99 @@ typeof(c)=='Instance'then local z,A=pcall(function()local z=c.Parent local A=if
 z and z:IsA'ModuleScript'then z else z and z:FindFirstChild'init'return A and d(
 A)or nil end)if z then y=A end end if type(y)~='table'or type(y.CreateWindow)~=
 'function'then error('ApolloV2.new expects the Rayfield Gen2 library table',2)
-end return setmetatable({Rayfield=y,Windows={}},f)end function f.CreateWindow(y,
-z)if type(z)=='string'then z={Name=z}end z=z or{}local A=z.theme or z.Theme or
-'Default'if type(A)=='string'then A=f.Themes[A]or A end local B=typeof(z.Size)==
-'UDim2'and z.Size or nil B=B or(typeof(z.size)=='UDim2'and z.size or nil)local C
-,D=tonumber(z.Width or z.width)or(B and B.X.Offset)or 620,tonumber(z.Height or z
-.height)or(B and B.Y.Offset)or 480 local E=y.Rayfield:CreateWindow{name=z.name
-or z.Name or'Oblivion',subtitle=z.subtitle or z.Subtitle or'Apollo V2',theme=A,
-icon=z.icon or z.Icon or'moon-star',showName=z.showName or z.ShowName or
-'Oblivion',showIcon=z.showIcon or z.ShowIcon or'moon-star',profile=z.profile or
-z.Profile or'Apollo V2',sidebarLayout=true,sidebarActions=z.sidebarActions or z.
-SidebarActions,size=UDim2.fromOffset(C,D),configuration=z.configuration or z.
-Configuration,settingsThemes=f.Themes,settingsInitialTheme=z.theme or z.Theme or
-'Default'}if type(E.SetSize)=='function'then E:SetSize(C,D)end local F=E.
-CreateTab function E.CreateTab(G,H,I)if type(H)~='table'then H={name=tostring(H)
-,icon=I}end local J=F(G,H)J._apolloWindow=G J._apolloDescription=m(H,
-'description','Description')local K=J.Select function J.Select(L,M)local N,O=K(L
-,M),L._apolloSearchSubtab if O and type(O.Select)=='function'then O:Select()end
-return N end if type(G._apolloFilterTabNames)=='function'and G.tabSearchInput.
-Text~=''then G._apolloFilterTabNames(G.tabSearchInput.Text)end return v(J)end
-function E.AddTab(G,H,I)if type(H)=='table'then return G:CreateTab(H)end return
-G:CreateTab{name=tostring(H or'Tab'),icon=I}end function E.AddSection(G,H,I)
-local J=type(H)=='table'and H or{name=tostring(H or'Section'),icon=I}return G:
-CreateSection(J)end function E.Toggle(G,H)if H==nil then H=G.hidden end if H
-then G:Show()else G:Hide()end return H end E._apolloDialogs={}function E.
-AddDialog(G,H,I)if type(H)=='table'and I==nil then I=H H=m(I,'Id','Name','Title'
-)end if type(I)~='table'then I={Title=tostring(I or'Dialog')}end local J=
-tostring(H or m(I,'Id','Name','Title')or'Dialog')local K=G._apolloDialogs[J]if K
-then K:Destroy()end local L=workspace.CurrentCamera local M=L and L.ViewportSize
-or Vector2.new(1280,720)local N,O,P,Q=math.min(420,math.max(280,M.X-32)),G.theme
-and G.theme.AccentColor or Color3.fromRGB(235,64,72),Color3.fromRGB(14,15,18),G:
-Create('Frame',{Name='ApolloDialog_'..J,Size=UDim2.fromScale(1,1),
-BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.42,Visible=false,
-ZIndex=50,Parent=G.screenGui})local R,S=G:Create('TextButton',{Text='',
-AutoButtonColor=false,Size=UDim2.fromScale(1,1),BackgroundTransparency=1,ZIndex=
-50,Parent=Q}),G:Create('Frame',{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
-fromScale(0.5,0.5),Size=UDim2.fromOffset(N,196),BackgroundColor3=P,
-BorderSizePixel=0,ZIndex=51,Parent=Q})G:Create('UICorner',{CornerRadius=UDim.
-new(0,14),Parent=S})G:Create('UIStroke',{Color=Color3.fromRGB(55,58,64),
-Transparency=0.3,Thickness=1,Parent=S})local T,U=G:Create('TextLabel',{Text=
-tostring(m(I,'Title','Name')or J),TextSize=17,Font=Enum.Font.BuilderSansBold,
-TextColor3=Color3.fromRGB(241,242,245),Position=UDim2.fromOffset(18,17),Size=
-UDim2.new(1,-36,0,25),BackgroundTransparency=1,TextXAlignment=Enum.
-TextXAlignment.Left,ZIndex=52,Parent=S}),G:Create('TextLabel',{Text=tostring(m(I
-,'Content','Description','Message')or''),TextSize=13,Font=Enum.Font.BuilderSans,
-TextColor3=Color3.fromRGB(158,161,168),Position=UDim2.fromOffset(18,52),Size=
-UDim2.new(1,-36,0,72),BackgroundTransparency=1,TextWrapped=true,TextYAlignment=
-Enum.TextYAlignment.Top,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=52,Parent
-=S})local function V(W,X,Y,Z)local _=G:Create('TextButton',{Name=W,Text=X,
-TextSize=12,Font=Enum.Font.BuilderSansBold,TextColor3=Color3.fromRGB(245,246,248
-),Position=UDim2.new(Y,0,1,-54),Size=UDim2.new(0.46,-6,0,38),BackgroundColor3=Z,
-BorderSizePixel=0,AutoButtonColor=true,ZIndex=52,Parent=S})G:Create('UICorner',{
-CornerRadius=UDim.new(0,9),Parent=_})return _ end local W,X,Y,Z=V('Cancel',
-tostring(I.CancelText or'Close'),0.04,Color3.fromRGB(31,33,37)),V('Confirm',
-tostring(I.ConfirmText or'Okay'),0.52,O),{Id=J,Instance=Q,FooterButtons={},
-Connections={}},G local function _(aa,ab)table.insert(Y.Connections,G:Connect(aa
-,ab))end local function aa(ab,ac)if type(ab)~='function'then return end local ad
-,ae=pcall(ab,Y,ac)if not ad then warn('Apollo V2 dialog callback failed: '..
-tostring(ae))end end local function ab()local ac={}for ad,ae in pairs(Y.
-FooterButtons)do table.insert(ac,{Id=ad,Button=ae})end table.sort(ac,function(ad
-,ae)return ad.Button.LayoutOrder<ae.Button.LayoutOrder end)local ad=#ac>0 S.Size
-=UDim2.fromOffset(N,ad and 250 or 196)W.Position=UDim2.new(0.04,0,1,ad and-82 or
--54)X.Position=UDim2.new(0.52,0,1,ad and-82 or-54)local ae=18 for af,ag in
-ipairs(ac)do local ah=ag.Button ah.AnchorPoint=Vector2.new(1,1)ah.Position=UDim2
-.new(1,-ae,1,-10)ae+=ah.Size.X.Offset+8 end end function Y.Show(ac)if Q.Parent
-then Q.Visible=true end return ac end function Y.Hide(ac)Q.Visible=false return
-ac end function Y.Dismiss(ac,ad)ac:Hide()aa(I.OnDismiss,ad)return ac end
-function Y.SetTitle(ac,ad)T.Text=tostring(ad or'')return ac end function Y.
-SetDescription(ac,ad)U.Text=tostring(ad or'')return ac end function Y.
-SetButtonDisabled(ac,ad,ae)local af=if ad=='Cancel'then W elseif ad=='Confirm'
-then X else ac.FooterButtons[ad]if af then af.Active=not ae af.AutoButtonColor=
-not ae af.TextTransparency=if ae then 0.5 else 0 end return ac end function Y.
-AddFooterButton(ac,ad,ae)ae=ae or{}local af=V(tostring(ad),tostring(ae.Text or
-ad),0.52,ae.Color or Color3.fromRGB(31,33,37))af.Size=UDim2.fromOffset(ae.Width
-or 100,34)local ag=0 for ah in pairs(ac.FooterButtons)do ag+=1 end af.
-LayoutOrder=ae.Order or(ag+1)ac.FooterButtons[ad]=af ab()_(af.Activated,function
-()aa(ae.Func or ae.Callback,ad)if ae.Dismiss~=false then ac:Dismiss(ad)end end)
-return af end function Y.RemoveFooterButton(ac,ad)local ae=ac.FooterButtons[ad]
-if ae then ac.FooterButtons[ad]=nil Z:DestroySubtree(ae)ab()end return ac end
-function Y.SetButtonOrder(ac,ad,ae)local af=ac.FooterButtons[ad]if af then af.
-LayoutOrder=ae ab()end return ac end function Y.Destroy(ac)for ad,ae in ac.
-Connections do if ae.Connected then Z:Disconnect(ae)end end table.clear(ac.
-Connections)Z:DestroySubtree(Q)if Z._apolloDialogs[J]==ac then Z._apolloDialogs[
-J]=nil end end _(R.Activated,function()if I.OutsideClickDismiss~=false then Y:
-Dismiss'Outside'end end)_(W.Activated,function()aa(I.OnCancel,'Cancel')if I.
-AutoDismiss~=false then Y:Dismiss'Cancel'end end)_(X.Activated,function()aa(I.
-OnConfirm,'Confirm')if I.AutoDismiss~=false then Y:Dismiss'Confirm'end end)local
-ac=game:GetService'UserInputService'_(ac.InputBegan,function(ad,ae)if Q.Visible
-and not ae and ad.KeyCode==Enum.KeyCode.Escape and I.EscapeDismiss~=false then Y
-:Dismiss'Escape'end end)for ad,ae in ipairs(I.FooterButtons or{})do local af=ae.
-Id or ae.Name or ae.Text or'Action'Y:AddFooterButton(af,ae)end G._apolloDialogs[
-J]=Y return Y end E.CreateDialog=E.AddDialog E.AddDialogue=E.AddDialog function
-E.SetChatResponder(aa,ab)assert(ab==nil or type(ab)=='function',
+end return setmetatable({Rayfield=y,Windows={},Toggles=y.Toggles,Options=y.
+Options},f)end function f.CreateWindow(y,z)if type(z)=='string'then z={Name=z}
+end z=z or{}local A=z.theme or z.Theme or'Default'if type(A)=='string'then A=f.
+Themes[A]or A end local B=typeof(z.Size)=='UDim2'and z.Size or nil B=B or(
+typeof(z.size)=='UDim2'and z.size or nil)local C,D=tonumber(z.Width or z.width)
+or(B and B.X.Offset)or 620,tonumber(z.Height or z.height)or(B and B.Y.Offset)or
+480 local E=y.Rayfield:CreateWindow{name=z.name or z.Name or'Oblivion',subtitle=
+z.subtitle or z.Subtitle or'Apollo V2',theme=A,icon=z.icon or z.Icon or
+'moon-star',showName=z.showName or z.ShowName or'Oblivion',showIcon=z.showIcon
+or z.ShowIcon or'moon-star',profile=z.profile or z.Profile or'Apollo V2',
+sidebarLayout=true,sidebarActions=z.sidebarActions or z.SidebarActions,size=
+UDim2.fromOffset(C,D),configuration=z.configuration or z.Configuration,
+settingsThemes=f.Themes,settingsInitialTheme=z.theme or z.Theme or'Default'}if
+type(E.SetSize)=='function'then E:SetSize(C,D)end local F=E.CreateTab function E
+.CreateTab(G,H,I)if type(H)~='table'then H={name=tostring(H),icon=I}end local J=
+F(G,H)J._apolloWindow=G J._apolloDescription=m(H,'description','Description')
+local K=J.Select function J.Select(L,M)local N,O=K(L,M),L._apolloSearchSubtab if
+O and type(O.Select)=='function'then O:Select()end return N end if type(G.
+_apolloFilterTabNames)=='function'and G.tabSearchInput.Text~=''then G.
+_apolloFilterTabNames(G.tabSearchInput.Text)end return v(J)end function E.AddTab
+(G,H,I)if type(H)=='table'then return G:CreateTab(H)end return G:CreateTab{name=
+tostring(H or'Tab'),icon=I}end function E.AddSection(G,H,I)local J=type(H)==
+'table'and H or{name=tostring(H or'Section'),icon=I}return G:CreateSection(J)end
+function E.Toggle(G,H)if H==nil then H=G.hidden end if H then G:Show()else G:
+Hide()end return H end E._apolloDialogs={}function E.AddDialog(G,H,I)if type(H)
+=='table'and I==nil then I=H H=m(I,'Id','Name','Title')end if type(I)~='table'
+then I={Title=tostring(I or'Dialog')}end local J=tostring(H or m(I,'Id','Name',
+'Title')or'Dialog')local K=G._apolloDialogs[J]if K then K:Destroy()end local L=
+workspace.CurrentCamera local M=L and L.ViewportSize or Vector2.new(1280,720)
+local N,O,P,Q=math.min(420,math.max(280,M.X-32)),G.theme and G.theme.AccentColor
+or Color3.fromRGB(235,64,72),Color3.fromRGB(14,15,18),G:Create('Frame',{Name=
+'ApolloDialog_'..J,Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.new(0,0,0),
+BackgroundTransparency=0.42,Visible=false,ZIndex=50,Parent=G.screenGui})local R,
+S=G:Create('TextButton',{Text='',AutoButtonColor=false,Size=UDim2.fromScale(1,1)
+,BackgroundTransparency=1,ZIndex=50,Parent=Q}),G:Create('Frame',{AnchorPoint=
+Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(N,
+196),BackgroundColor3=P,BorderSizePixel=0,ZIndex=51,Parent=Q})G:Create(
+'UICorner',{CornerRadius=UDim.new(0,14),Parent=S})G:Create('UIStroke',{Color=
+Color3.fromRGB(55,58,64),Transparency=0.3,Thickness=1,Parent=S})local T,U=G:
+Create('TextLabel',{Text=tostring(m(I,'Title','Name')or J),TextSize=17,Font=Enum
+.Font.BuilderSansBold,TextColor3=Color3.fromRGB(241,242,245),Position=UDim2.
+fromOffset(18,17),Size=UDim2.new(1,-36,0,25),BackgroundTransparency=1,
+TextXAlignment=Enum.TextXAlignment.Left,ZIndex=52,Parent=S}),G:Create(
+'TextLabel',{Text=tostring(m(I,'Content','Description','Message')or''),TextSize=
+13,Font=Enum.Font.BuilderSans,TextColor3=Color3.fromRGB(158,161,168),Position=
+UDim2.fromOffset(18,52),Size=UDim2.new(1,-36,0,72),BackgroundTransparency=1,
+TextWrapped=true,TextYAlignment=Enum.TextYAlignment.Top,TextXAlignment=Enum.
+TextXAlignment.Left,ZIndex=52,Parent=S})local function V(W,X,Y,Z)local _=G:
+Create('TextButton',{Name=W,Text=X,TextSize=12,Font=Enum.Font.BuilderSansBold,
+TextColor3=Color3.fromRGB(245,246,248),Position=UDim2.new(Y,0,1,-54),Size=UDim2.
+new(0.46,-6,0,38),BackgroundColor3=Z,BorderSizePixel=0,AutoButtonColor=true,
+ZIndex=52,Parent=S})G:Create('UICorner',{CornerRadius=UDim.new(0,9),Parent=_})
+return _ end local W,X,Y,Z=V('Cancel',tostring(I.CancelText or'Close'),0.04,
+Color3.fromRGB(31,33,37)),V('Confirm',tostring(I.ConfirmText or'Okay'),0.52,O),{
+Id=J,Instance=Q,FooterButtons={},Connections={}},G local function _(aa,ab)table.
+insert(Y.Connections,G:Connect(aa,ab))end local function aa(ab,ac)if type(ab)~=
+'function'then return end local ad,ae=pcall(ab,Y,ac)if not ad then warn(
+'Apollo V2 dialog callback failed: '..tostring(ae))end end local function ab()
+local ac={}for ad,ae in pairs(Y.FooterButtons)do table.insert(ac,{Id=ad,Button=
+ae})end table.sort(ac,function(ad,ae)return ad.Button.LayoutOrder<ae.Button.
+LayoutOrder end)local ad=#ac>0 S.Size=UDim2.fromOffset(N,ad and 250 or 196)W.
+Position=UDim2.new(0.04,0,1,ad and-82 or-54)X.Position=UDim2.new(0.52,0,1,ad and
+-82 or-54)local ae=18 for af,ag in ipairs(ac)do local ah=ag.Button ah.
+AnchorPoint=Vector2.new(1,1)ah.Position=UDim2.new(1,-ae,1,-10)ae+=ah.Size.X.
+Offset+8 end end function Y.Show(ac)if Q.Parent then Q.Visible=true end return
+ac end function Y.Hide(ac)Q.Visible=false return ac end function Y.Dismiss(ac,ad
+)ac:Hide()aa(I.OnDismiss,ad)return ac end function Y.SetTitle(ac,ad)T.Text=
+tostring(ad or'')return ac end function Y.SetDescription(ac,ad)U.Text=tostring(
+ad or'')return ac end function Y.SetButtonDisabled(ac,ad,ae)local af=if ad==
+'Cancel'then W elseif ad=='Confirm'then X else ac.FooterButtons[ad]if af then af
+.Active=not ae af.AutoButtonColor=not ae af.TextTransparency=if ae then 0.5 else
+0 end return ac end function Y.AddFooterButton(ac,ad,ae)ae=ae or{}local af=V(
+tostring(ad),tostring(ae.Text or ad),0.52,ae.Color or Color3.fromRGB(31,33,37))
+af.Size=UDim2.fromOffset(ae.Width or 100,34)local ag=0 for ah in pairs(ac.
+FooterButtons)do ag+=1 end af.LayoutOrder=ae.Order or(ag+1)ac.FooterButtons[ad]=
+af ab()_(af.Activated,function()aa(ae.Func or ae.Callback,ad)if ae.Dismiss~=
+false then ac:Dismiss(ad)end end)return af end function Y.RemoveFooterButton(ac,
+ad)local ae=ac.FooterButtons[ad]if ae then ac.FooterButtons[ad]=nil Z:
+DestroySubtree(ae)ab()end return ac end function Y.SetButtonOrder(ac,ad,ae)local
+af=ac.FooterButtons[ad]if af then af.LayoutOrder=ae ab()end return ac end
+function Y.Destroy(ac)for ad,ae in ac.Connections do if ae.Connected then Z:
+Disconnect(ae)end end table.clear(ac.Connections)Z:DestroySubtree(Q)if Z.
+_apolloDialogs[J]==ac then Z._apolloDialogs[J]=nil end end _(R.Activated,
+function()if I.OutsideClickDismiss~=false then Y:Dismiss'Outside'end end)_(W.
+Activated,function()aa(I.OnCancel,'Cancel')if I.AutoDismiss~=false then Y:
+Dismiss'Cancel'end end)_(X.Activated,function()aa(I.OnConfirm,'Confirm')if I.
+AutoDismiss~=false then Y:Dismiss'Confirm'end end)local ac=game:GetService
+'UserInputService'_(ac.InputBegan,function(ad,ae)if Q.Visible and not ae and ad.
+KeyCode==Enum.KeyCode.Escape and I.EscapeDismiss~=false then Y:Dismiss'Escape'
+end end)for ad,ae in ipairs(I.FooterButtons or{})do local af=ae.Id or ae.Name or
+ae.Text or'Action'Y:AddFooterButton(af,ae)end G._apolloDialogs[J]=Y return Y end
+E.CreateDialog=E.AddDialog E.AddDialogue=E.AddDialog function E.SetChatResponder
+(aa,ab)assert(ab==nil or type(ab)=='function',
 'SetChatResponder expects a function')aa._apolloChatResponder=ab return aa end
 function E.SetChatConfigProvider(aa,ab)assert(ab==nil or type(ab)=='table',
 'SetChatConfigProvider expects a provider table')aa._apolloChatConfigProvider=ab
@@ -841,56 +850,56 @@ _layoutMode then return end H._layoutMode=J local K=s[J]H._openHeight=K.height H
 .Size=K.alphaFieldSize if H._isOpen then ag.tweenService:Create(H.main,v,{Size=
 UDim2.new(1,-20,0,H._openHeight)}):Play()ag.tweenService:Create(H.preview,v,{
 Position=H._previewOpenPos,Size=H._previewOpenSize}):Play()end end function ae.
-Set(H,I,J)H.value=G(I,H.value)H.hue,H.sat,H.val=H.value:ToHSV()H:_render(if H.
-_isOpen then'animate'else'instant')if not J then H:_fireCallback()H.window:
-_persist(H)end end function ae.SetAlpha(H,I,J)H.alpha=A(if type(I)=='number'then
-I else H.alpha)H:_render(if H._isOpen then'animate'else'instant')if not J then H
-:_fireCallback()H.window:_persist(H)end end function ae._serialize(H)return H.
-value:ToHex()..string.format('%02x',math.clamp(math.round((H.alpha or 1)*255),0,
-255))end function ae._deserialize(H,I)local J,K=(tostring(I))if#J>=8 then K=(
-tonumber(J:sub(7,8),16)or 255)/255 J=J:sub(1,6)end local L,M=pcall(Color3.
-fromHex,J)if not L then return end if K then H:SetAlpha(K,true)end H:Set(M)end
-function ae._setShown(H,I,J)local K=H.window if I then K:_revealCommon(H,J)K:
-_reveal(H.preview,{BackgroundTransparency=1-H.alpha},J)K:_reveal(H.previewShadow
-,{Transparency=1-0.4*H.alpha},J)else K:_hideCommon(H,J)K:_reveal(H.preview,{
-BackgroundTransparency=1},J)K:_reveal(H.previewShadow,{Transparency=1},J)if H.
-_isOpen then H:_close()end end end b(ae)c(ae)return ae end)()end,[8]=function()
-local aa,ab,ac=a(8)local ad return(function(...)local ae={}ae.__index=ae ae.
-__type='Console'local af=ab.Parent.Parent.utility local ag,ah,b,c,d,e,f,g,h,i,j=
-ac(af.moveable),ac(af.locale),120,48,24,17,12,12,1.25,200,Font.fromEnum(Enum.
-Font.Code)function ae.new(k,l)l=if typeof(l)=='table'then l else{}local m=
-setmetatable({tab=assert(k,'Missing argument #1 (Tab expected)'),window=k.window
-,name=l.name or l.Name,description=l.description or l.Description,height=math.
-max(tonumber(l.height or l.Height)or b,c),follow=l.follow or l.Follow or false,
-maxLines=math.max(tonumber(l.maxLines or l.MaxLines)or i,1),lines={},lineLabels=
-{},head=1,nextOrder=1,textDirty=true},ae)m:_build()m:_setLines(l.text or l.Text
-or'')if m.description then m.descriptor=ac(ab.Parent.descriptor).new(m.tab,{
-description=m.description})end return m end function ae.Get(k)if k.textDirty
-then k.text=table.concat(k.lines,'\n')k.textDirty=false end return k.text end
-function ae._setLines(k,l)l=if type(l)=='string'then l else tostring(l)table.
-clear(k.lines)if l~=''then for m in string.gmatch(l..'\n','([^\n]*)\n')do table.
-insert(k.lines,m)end end k:_trim()k:_flush()end function ae._trim(k)local l=#k.
-lines-k.maxLines if l<=0 then return end table.move(k.lines,l+1,#k.lines,1)for m
-=#k.lines,#k.lines-l+1,-1 do k.lines[m]=nil end end function ae._makeLabel(k)
-return k.window:Create('TextLabel',{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.
-AutomaticSize.Y,BackgroundTransparency=1,BorderSizePixel=0,FontFace=j,TextSize=g
-,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,
-TextWrapped=true,LineHeight=h,RichText=false,TextTransparency=k.
-_textTransparency or 1,Parent=k.scroll},{TextColor3='ContentColor'})end
-local function k(l)return if l==''then' 'else l end function ae._flush(l)l.
-textDirty=true for m,n in l.lines do local o=l.lineLabels[m]if not o then o=l:
-_makeLabel()l.lineLabels[m]=o end o.LayoutOrder=m o.Text=k(n)o.Visible=true end
-for m=#l.lines+1,#l.lineLabels do l.lineLabels[m].Visible=false end l.head=1 l.
-nextOrder=#l.lines+1 l:_follow()end function ae._pushLine(l,m)l.textDirty=true
-if#l.lines<l.maxLines then table.insert(l.lines,m)local n=#l.lines local o=l.
-lineLabels[n]if not o then o=l:_makeLabel()l.lineLabels[n]=o end o.LayoutOrder=l
-.nextOrder o.Text=k(m)o.Visible=true l.nextOrder+=1 return end table.move(l.
-lines,2,#l.lines,1)l.lines[#l.lines]=m local n=l.lineLabels[l.head]n.LayoutOrder
-=l.nextOrder n.Text=k(m)n.Visible=true l.nextOrder+=1 l.head=(l.head%#l.
-lineLabels)+1 end function ae._build(l)local m=if l.name then d else 0 l.main=l.
-window:Create('Frame',{Size=UDim2.new(1,-20,0,l.height+m+e*2),BorderSizePixel=0,
-Name=l.name or'Console',BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=1,Parent=l.tab.tabPage},{BackgroundTransparency=
+Set(H,I,J)H.value=G(I,H.value)H.window:_controlChanged(H)H.hue,H.sat,H.val=H.
+value:ToHSV()H:_render(if H._isOpen then'animate'else'instant')if not J then H:
+_fireCallback()H.window:_persist(H)end end function ae.SetAlpha(H,I,J)H.alpha=A(
+if type(I)=='number'then I else H.alpha)H:_render(if H._isOpen then'animate'else
+'instant')if not J then H:_fireCallback()H.window:_persist(H)end end function ae
+._serialize(H)return H.value:ToHex()..string.format('%02x',math.clamp(math.
+round((H.alpha or 1)*255),0,255))end function ae._deserialize(H,I)local J,K=(
+tostring(I))if#J>=8 then K=(tonumber(J:sub(7,8),16)or 255)/255 J=J:sub(1,6)end
+local L,M=pcall(Color3.fromHex,J)if not L then return end if K then H:SetAlpha(K
+,true)end H:Set(M)end function ae._setShown(H,I,J)local K=H.window if I then K:
+_revealCommon(H,J)K:_reveal(H.preview,{BackgroundTransparency=1-H.alpha},J)K:
+_reveal(H.previewShadow,{Transparency=1-0.4*H.alpha},J)else K:_hideCommon(H,J)K:
+_reveal(H.preview,{BackgroundTransparency=1},J)K:_reveal(H.previewShadow,{
+Transparency=1},J)if H._isOpen then H:_close()end end end b(ae)c(ae)return ae
+end)()end,[8]=function()local aa,ab,ac=a(8)local ad return(function(...)local ae
+={}ae.__index=ae ae.__type='Console'local af=ab.Parent.Parent.utility local ag,
+ah,b,c,d,e,f,g,h,i,j=ac(af.moveable),ac(af.locale),120,48,24,17,12,12,1.25,200,
+Font.fromEnum(Enum.Font.Code)function ae.new(k,l)l=if typeof(l)=='table'then l
+else{}local m=setmetatable({tab=assert(k,'Missing argument #1 (Tab expected)'),
+window=k.window,name=l.name or l.Name,description=l.description or l.Description
+,height=math.max(tonumber(l.height or l.Height)or b,c),follow=l.follow or l.
+Follow or false,maxLines=math.max(tonumber(l.maxLines or l.MaxLines)or i,1),
+lines={},lineLabels={},head=1,nextOrder=1,textDirty=true},ae)m:_build()m:
+_setLines(l.text or l.Text or'')if m.description then m.descriptor=ac(ab.Parent.
+descriptor).new(m.tab,{description=m.description})end return m end function ae.
+Get(k)if k.textDirty then k.text=table.concat(k.lines,'\n')k.textDirty=false end
+return k.text end function ae._setLines(k,l)l=if type(l)=='string'then l else
+tostring(l)table.clear(k.lines)if l~=''then for m in string.gmatch(l..'\n',
+'([^\n]*)\n')do table.insert(k.lines,m)end end k:_trim()k:_flush()end function
+ae._trim(k)local l=#k.lines-k.maxLines if l<=0 then return end table.move(k.
+lines,l+1,#k.lines,1)for m=#k.lines,#k.lines-l+1,-1 do k.lines[m]=nil end end
+function ae._makeLabel(k)return k.window:Create('TextLabel',{Size=UDim2.new(1,0,
+0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,BorderSizePixel
+=0,FontFace=j,TextSize=g,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=
+Enum.TextYAlignment.Top,TextWrapped=true,LineHeight=h,RichText=false,
+TextTransparency=k._textTransparency or 1,Parent=k.scroll},{TextColor3=
+'ContentColor'})end local function k(l)return if l==''then' 'else l end function
+ae._flush(l)l.textDirty=true for m,n in l.lines do local o=l.lineLabels[m]if not
+o then o=l:_makeLabel()l.lineLabels[m]=o end o.LayoutOrder=m o.Text=k(n)o.
+Visible=true end for m=#l.lines+1,#l.lineLabels do l.lineLabels[m].Visible=false
+end l.head=1 l.nextOrder=#l.lines+1 l:_follow()end function ae._pushLine(l,m)l.
+textDirty=true if#l.lines<l.maxLines then table.insert(l.lines,m)local n=#l.
+lines local o=l.lineLabels[n]if not o then o=l:_makeLabel()l.lineLabels[n]=o end
+o.LayoutOrder=l.nextOrder o.Text=k(m)o.Visible=true l.nextOrder+=1 return end
+table.move(l.lines,2,#l.lines,1)l.lines[#l.lines]=m local n=l.lineLabels[l.head]
+n.LayoutOrder=l.nextOrder n.Text=k(m)n.Visible=true l.nextOrder+=1 l.head=(l.
+head%#l.lineLabels)+1 end function ae._build(l)local m=if l.name then d else 0 l
+.main=l.window:Create('Frame',{Size=UDim2.new(1,-20,0,l.height+m+e*2),
+BorderSizePixel=0,Name=l.name or'Console',BackgroundColor3=Color3.fromRGB(255,
+255,255),BackgroundTransparency=1,Parent=l.tab.tabPage},{BackgroundTransparency=
 'ElementTransparency'})l.stroke=l.window:StyleElementBody(l.main)if l.name then
 l.container=l.window:Create('Frame',{Size=UDim2.new(1,-e*2,0,16),Position=UDim2.
 new(0,e,0,e),BackgroundTransparency=1,BorderSizePixel=0,Parent=l.main})l.title=l
@@ -1335,42 +1344,42 @@ remove(I._desiredValue,L)end end local L=table.find(I.value,J)if L then table.
 remove(I.value,L)I._updateSelectedLabel()I.window:_runGuarded(I,I.callback,I:
 _callbackValue())I.window:_persist(I)end I:_applyFilter(if I._searchOpen then I.
 searchInput.Text else'')end function ae.Set(I,J,K)local L=E(J,I.multiSelect)I.
-_desiredValue=L I.value=F(L,I.options)for M,N in I._optionFrames do I.
-_renderOptionState(N,true)end I._updateSelectedLabel()if not K then I.window:
-_runGuarded(I,I.callback,I:_callbackValue())I.window:_persist(I)end end function
-ae._setShown(I,J,K)local L=I.window L:_reveal(I.stroke,{Transparency=if J then L
-.theme.ElementStrokeTransparency else 1},K)L:_reveal(I.title,{TextTransparency=
-if J then 0 else 1},K)L:_reveal(I.top,{BackgroundTransparency=if J then(L.theme.
-ElementTransparency or 0)else 1},K)if I.iconLabel then L:_reveal(I.iconLabel,{
-ImageTransparency=if J then 0 else 1},K)end if I.descriptor then L:_reveal(I.
-descriptor.titleLabel,{TextTransparency=if J then 0.7 else 1},K)end L:_reveal(I.
-selectedLabel,{TextTransparency=if J then 0.5 else 1},K)L:_reveal(I.chevron,{
-ImageTransparency=if J then 0.5 else 1},K)if not J and I._isOpen then I:_close()
-end end function ae.MoveTo(I,J)I.tab:_moveElement(I,J)end function ae.MoveToTop(
-I)I.tab:_moveElement(I,1)end function ae.MoveToBottom(I)I.tab:_moveElement(I,#I.
-tab.elements)end function ae.MoveUp(I)local J=table.find(I.tab.elements,I)if J
-then I.tab:_moveElement(I,J-1)end end function ae.MoveDown(I)local J=table.find(
-I.tab.elements,I)if J then I.tab:_moveElement(I,J+1)end end g(ae)return ae end)(
-)end,[13]=function()local aa,ab,ac=a(13)local ad return(function(...)local ae={}
-ae.__index=ae ae.__type='Group'local af,ag,ah,ai,b,c=ac(ab.Parent.Parent.utility
-.moveable),ac(ab.Parent.Parent.utility.log),ac(ab.Parent.Parent.utility.ordering
-),ac(ab.Parent.Parent.utility.pageHeading),8,{button=true,toggle=true,stat=true,
-slider=true}function ae.new(d,e)e=if typeof(e)=='table'then e else{}local f=
-string.lower(e.direction or e.Direction or'row')local g=f=='column'or f==
-'vertical'local h=not g local i=if h then Enum.FillDirection.Horizontal else
-Enum.FillDirection.Vertical local j,k=setmetatable({tab=assert(d,
-'Missing argument #1 (Tab expected)'),window=d.window,direction=i,compact=h,
-forgetState=d.forgetState,elements={}},ae),d.direction==Enum.FillDirection.
-Horizontal j.main=j.window:Create('Frame',{Name='Group',BackgroundTransparency=1
-,BorderSizePixel=0,AutomaticSize=Enum.AutomaticSize.Y,Size=if h then UDim2.new(1
-,-20,0,0)else UDim2.new(1,0,0,0),Parent=j.tab.tabPage})if k then j.main.Size=
-UDim2.new(0,0,0,0)j.window:Create('UIFlexItem',{FlexMode=Enum.UIFlexMode.Fill,
-Parent=j.main})end j.tabPage=j.main j.layout=j.window:Create('UIListLayout',{
-FillDirection=i,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,b),
-VerticalAlignment=if h then Enum.VerticalAlignment.Center else Enum.
-VerticalAlignment.Top,HorizontalAlignment=if h then Enum.HorizontalAlignment.
-Left else Enum.HorizontalAlignment.Center,Parent=j.main})return j end function
-ae._add(d,e,f)if d.compact and not c[e]then ag.warn(`Rayfield: a row only holds compact elements (button/toggle/stat/slider), ignoring '{
+_desiredValue=L I.value=F(L,I.options)I.window:_controlChanged(I)for M,N in I.
+_optionFrames do I._renderOptionState(N,true)end I._updateSelectedLabel()if not
+K then I.window:_runGuarded(I,I.callback,I:_callbackValue())I.window:_persist(I)
+end end function ae._setShown(I,J,K)local L=I.window L:_reveal(I.stroke,{
+Transparency=if J then L.theme.ElementStrokeTransparency else 1},K)L:_reveal(I.
+title,{TextTransparency=if J then 0 else 1},K)L:_reveal(I.top,{
+BackgroundTransparency=if J then(L.theme.ElementTransparency or 0)else 1},K)if I
+.iconLabel then L:_reveal(I.iconLabel,{ImageTransparency=if J then 0 else 1},K)
+end if I.descriptor then L:_reveal(I.descriptor.titleLabel,{TextTransparency=if
+J then 0.7 else 1},K)end L:_reveal(I.selectedLabel,{TextTransparency=if J then
+0.5 else 1},K)L:_reveal(I.chevron,{ImageTransparency=if J then 0.5 else 1},K)if
+not J and I._isOpen then I:_close()end end function ae.MoveTo(I,J)I.tab:
+_moveElement(I,J)end function ae.MoveToTop(I)I.tab:_moveElement(I,1)end function
+ae.MoveToBottom(I)I.tab:_moveElement(I,#I.tab.elements)end function ae.MoveUp(I)
+local J=table.find(I.tab.elements,I)if J then I.tab:_moveElement(I,J-1)end end
+function ae.MoveDown(I)local J=table.find(I.tab.elements,I)if J then I.tab:
+_moveElement(I,J+1)end end g(ae)return ae end)()end,[13]=function()local aa,ab,
+ac=a(13)local ad return(function(...)local ae={}ae.__index=ae ae.__type='Group'
+local af,ag,ah,ai,b,c=ac(ab.Parent.Parent.utility.moveable),ac(ab.Parent.Parent.
+utility.log),ac(ab.Parent.Parent.utility.ordering),ac(ab.Parent.Parent.utility.
+pageHeading),8,{button=true,toggle=true,stat=true,slider=true}function ae.new(d,
+e)e=if typeof(e)=='table'then e else{}local f=string.lower(e.direction or e.
+Direction or'row')local g=f=='column'or f=='vertical'local h=not g local i=if h
+then Enum.FillDirection.Horizontal else Enum.FillDirection.Vertical local j,k=
+setmetatable({tab=assert(d,'Missing argument #1 (Tab expected)'),window=d.window
+,direction=i,compact=h,forgetState=d.forgetState,elements={}},ae),d.direction==
+Enum.FillDirection.Horizontal j.main=j.window:Create('Frame',{Name='Group',
+BackgroundTransparency=1,BorderSizePixel=0,AutomaticSize=Enum.AutomaticSize.Y,
+Size=if h then UDim2.new(1,-20,0,0)else UDim2.new(1,0,0,0),Parent=j.tab.tabPage}
+)if k then j.main.Size=UDim2.new(0,0,0,0)j.window:Create('UIFlexItem',{FlexMode=
+Enum.UIFlexMode.Fill,Parent=j.main})end j.tabPage=j.main j.layout=j.window:
+Create('UIListLayout',{FillDirection=i,SortOrder=Enum.SortOrder.LayoutOrder,
+Padding=UDim.new(0,b),VerticalAlignment=if h then Enum.VerticalAlignment.Center
+else Enum.VerticalAlignment.Top,HorizontalAlignment=if h then Enum.
+HorizontalAlignment.Left else Enum.HorizontalAlignment.Center,Parent=j.main})
+return j end function ae._add(d,e,f)if d.compact and not c[e]then ag.warn(`Rayfield: a row only holds compact elements (button/toggle/stat/slider), ignoring '{
 e}'. Use a column for it.`)return nil end local g,h=ac(ab.Parent[e]).new(d,f),d.
 window._apolloFeaturePanelFrame if h and d.main:IsDescendantOf(h)and not d.
 compact then if e=='toggle'then g.container.Size=UDim2.new(1,-100,0,16)g.title.
@@ -1412,34 +1421,35 @@ Enum.FillDirection.Horizontal then d.layout.VerticalAlignment=Enum.
 VerticalAlignment.Top if d.tab.direction~=Enum.FillDirection.Horizontal then d.
 main.Size=UDim2.new(1,0,0,0)end end local f=ae.new(d,e)table.insert(d.elements,f
 )f.main.LayoutOrder=#d.elements*10 d:_reflowRow()return f end function ae.
-CreateGroup(d,e)return d:_addGroup(e)end function ae._moveElement(d,e,f)local g=
-table.find(d.elements,e)if not g then return end table.remove(d.elements,g)f=
-math.clamp(f,1,#d.elements+1)table.insert(d.elements,f,e)for h,i in d.elements
-do ah(i,h*10)end end function ae._setShown(d,e,f)for g,h in d.elements do h:
-_setShown(e,f)end end function ae._refreshTheme(d)for e,f in d.elements do if f.
-_refreshTheme then f:_refreshTheme()end end end af(ae)return ae end)()end,[14]=
-function()local aa,ab,ac=a(14)local ad return(function(...)local ae={}ae.__index
-=ae ae.__type='Input'local af=ab.Parent.Parent.utility local ag,ah,ai,b,c,d,e=
-ac(af.variables),ac(af.functions),ac(af.moveable),ac(af.lockable),ac(af.locale),
-ac(af.constants),ac(af.HapticEngine)local f,g=d.pillResizeInfo,TweenInfo.new(
-0.15,Enum.EasingStyle.Quint,Enum.EasingDirection.Out)local function h(i)local j,
-k=i:match'^([%d%.%-]+)%^([%d%.%-]+)$'if j and k then local l,m=tonumber(j),
-tonumber(k)if l and m then return l^m end end return tonumber(i)end function ae.
-new(i,j)j=if typeof(j)=='table'then j else{}local k=setmetatable({tab=assert(i,
-'Missing argument #1 (Tab expected)'),window=i.window,name=j.name or j.Name or
-'Input',icon=j.icon or j.Icon,description=j.description or j.Description,
-forgetState=j.forgetState or j.ForgetState or i.forgetState,placeholder=j.
-placeholder or j.Placeholder or'',numeric=j.numeric or j.Numeric or false,
-clearOnFocus=j.clearOnFocus or j.ClearOnFocus or false,callback=j.callback or j.
-Callback or function()end},ae)k.value=tostring(j.value or j.Value or j.
-currentValue or j.CurrentValue or'')k.flag=j.flag or j.Flag or(not k.forgetState
-and ah.deriveFlagFromName(k.name)or nil)k.window:_registerControl(k)k.main=k.
-window:Create('Frame',{Size=UDim2.new(1,-20,0,41),BorderSizePixel=0,Name=k.name,
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,Parent=k.
-tab.tabPage},{BackgroundTransparency='ElementTransparency'})k.stroke=k.window:
-StyleElementBody(k.main)k.hoverOverlay=k.window:CreateHoverOverlay(k.main)k.
-container=k.window:Create('Frame',{Size=UDim2.new(0,170,0,16),Position=UDim2.
-new(0,20,0.5,0),AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,
+CreateGroup(d,e)return d:_addGroup(e)end function ae.CreateDependencyBox(d)
+return ac(ab.Parent.Parent.utility.dependencyBox).new(d)end function ae.
+_moveElement(d,e,f)local g=table.find(d.elements,e)if not g then return end
+table.remove(d.elements,g)f=math.clamp(f,1,#d.elements+1)table.insert(d.elements
+,f,e)for h,i in d.elements do ah(i,h*10)end end function ae._setShown(d,e,f)for
+g,h in d.elements do h:_setShown(e,f)end end function ae._refreshTheme(d)for e,f
+in d.elements do if f._refreshTheme then f:_refreshTheme()end end end af(ae)
+return ae end)()end,[14]=function()local aa,ab,ac=a(14)local ad return(function(
+...)local ae={}ae.__index=ae ae.__type='Input'local af=ab.Parent.Parent.utility
+local ag,ah,ai,b,c,d,e=ac(af.variables),ac(af.functions),ac(af.moveable),ac(af.
+lockable),ac(af.locale),ac(af.constants),ac(af.HapticEngine)local f,g=d.
+pillResizeInfo,TweenInfo.new(0.15,Enum.EasingStyle.Quint,Enum.EasingDirection.
+Out)local function h(i)local j,k=i:match'^([%d%.%-]+)%^([%d%.%-]+)$'if j and k
+then local l,m=tonumber(j),tonumber(k)if l and m then return l^m end end return
+tonumber(i)end function ae.new(i,j)j=if typeof(j)=='table'then j else{}local k=
+setmetatable({tab=assert(i,'Missing argument #1 (Tab expected)'),window=i.window
+,name=j.name or j.Name or'Input',icon=j.icon or j.Icon,description=j.description
+or j.Description,forgetState=j.forgetState or j.ForgetState or i.forgetState,
+placeholder=j.placeholder or j.Placeholder or'',numeric=j.numeric or j.Numeric
+or false,clearOnFocus=j.clearOnFocus or j.ClearOnFocus or false,callback=j.
+callback or j.Callback or function()end},ae)k.value=tostring(j.value or j.Value
+or j.currentValue or j.CurrentValue or'')k.flag=j.flag or j.Flag or(not k.
+forgetState and ah.deriveFlagFromName(k.name)or nil)k.window:_registerControl(k)
+k.main=k.window:Create('Frame',{Size=UDim2.new(1,-20,0,41),BorderSizePixel=0,
+Name=k.name,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=
+1,Parent=k.tab.tabPage},{BackgroundTransparency='ElementTransparency'})k.stroke=
+k.window:StyleElementBody(k.main)k.hoverOverlay=k.window:CreateHoverOverlay(k.
+main)k.container=k.window:Create('Frame',{Size=UDim2.new(0,170,0,16),Position=
+UDim2.new(0,20,0.5,0),AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,
 BorderSizePixel=0,ZIndex=5,Parent=k.main})k.window:Create('UIListLayout',{
 Padding=UDim.new(0,5),FillDirection=Enum.FillDirection.Horizontal,
 VerticalAlignment=Enum.VerticalAlignment.Center,Parent=k.container})if k.icon
@@ -1478,31 +1488,31 @@ tweenService:Create(i.box,f,{Size=UDim2.fromOffset(l,30)}):Play()else i.box.Size
 =UDim2.fromOffset(l,30)end end function ae._commit(i,j,k)j=tostring(j)if i.
 numeric then local l=h(j)if not l or l~=l or l==math.huge or l==-math.huge then
 if i.input.Text~=i.value then i.input.Text=i.value end return end j=tostring(l)
-end local l=j~=i.value i.value=j if i.input.Text~=j then i.input.Text=j end if
-not k then i.window:_runGuarded(i,i.callback,j)i.window:_persist(i)if l and not
-i.window._loading then e.click()i.window:_flashResult(i,true)end end end
-function ae.Set(i,j,k)i:_commit(j,k)end function ae._setShown(i,j,k)local l=i.
-window if j then l:_revealCommon(i,k)l:_reveal(i.box,{BackgroundTransparency=l.
-theme.FieldTransparency},k)l:_reveal(i.boxStroke,{Transparency=0.85},k)l:
-_reveal(i.input,{TextTransparency=0.6},k)else l:_hideCommon(i,k)l:_reveal(i.box,
-{BackgroundTransparency=1},k)l:_reveal(i.boxStroke,{Transparency=1},k)l:_reveal(
-i.input,{TextTransparency=1},k)end end function ae._refreshTheme(i)ag.
-tweenService:Create(i.box,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out),{BackgroundTransparency=i.window.theme.FieldTransparency}):
-Play()end ai(ae)b(ae)return ae end)()end,[15]=function()local aa,ab,ac=a(15)
-local ad return(function(...)local ae={}ae.__index=ae ae.__type='Keybind'local
-af=ab.Parent.Parent.utility local ag,ah,ai,b,c,d,e,f,g=ac(af.variables),ac(af.
-functions),ac(af.moveable),ac(af.lockable),ac(af.locale),ac(af.constants),ac(af.
-HapticEngine),ac(af.enums),ac(af.log)local h,i,j=d.pillResizeInfo,TweenInfo.new(
-0.25,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{[Enum.UserInputType.
-MouseButton1]='MB1',[Enum.UserInputType.MouseButton2]='MB2',[Enum.UserInputType.
-MouseButton3]='MB3'}local function k(l)if typeof(l)~='EnumItem'or l==Enum.
-KeyCode.Unknown then return'None'end return j[l]or l.Name end local function l(m
-)if typeof(m)=='EnumItem'then return m end if type(m)=='string'then local n,o=
-pcall(function()return Enum.KeyCode[m]end)if n and o then return o end local p,q
-=pcall(function()return Enum.UserInputType[m]end)if p and q and j[q]then return
-q end end return Enum.KeyCode.Unknown end function ae.new(m,n)n=if typeof(n)==
-'table'then n else{}local o=setmetatable({tab=assert(m,
+end local l=j~=i.value i.value=j if l then i.window:_controlChanged(i)end if i.
+input.Text~=j then i.input.Text=j end if not k then i.window:_runGuarded(i,i.
+callback,j)i.window:_persist(i)if l and not i.window._loading then e.click()i.
+window:_flashResult(i,true)end end end function ae.Set(i,j,k)i:_commit(j,k)end
+function ae._setShown(i,j,k)local l=i.window if j then l:_revealCommon(i,k)l:
+_reveal(i.box,{BackgroundTransparency=l.theme.FieldTransparency},k)l:_reveal(i.
+boxStroke,{Transparency=0.85},k)l:_reveal(i.input,{TextTransparency=0.6},k)else
+l:_hideCommon(i,k)l:_reveal(i.box,{BackgroundTransparency=1},k)l:_reveal(i.
+boxStroke,{Transparency=1},k)l:_reveal(i.input,{TextTransparency=1},k)end end
+function ae._refreshTheme(i)ag.tweenService:Create(i.box,TweenInfo.new(0.5,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out),{BackgroundTransparency=i.window.
+theme.FieldTransparency}):Play()end ai(ae)b(ae)return ae end)()end,[15]=function
+()local aa,ab,ac=a(15)local ad return(function(...)local ae={}ae.__index=ae ae.
+__type='Keybind'local af=ab.Parent.Parent.utility local ag,ah,ai,b,c,d,e,f,g=ac(
+af.variables),ac(af.functions),ac(af.moveable),ac(af.lockable),ac(af.locale),ac(
+af.constants),ac(af.HapticEngine),ac(af.enums),ac(af.log)local h,i,j=d.
+pillResizeInfo,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.EasingDirection.
+Out),{[Enum.UserInputType.MouseButton1]='MB1',[Enum.UserInputType.MouseButton2]=
+'MB2',[Enum.UserInputType.MouseButton3]='MB3'}local function k(l)if typeof(l)~=
+'EnumItem'or l==Enum.KeyCode.Unknown then return'None'end return j[l]or l.Name
+end local function l(m)if typeof(m)=='EnumItem'then return m end if type(m)==
+'string'then local n,o=pcall(function()return Enum.KeyCode[m]end)if n and o then
+return o end local p,q=pcall(function()return Enum.UserInputType[m]end)if p and
+q and j[q]then return q end end return Enum.KeyCode.Unknown end function ae.new(
+m,n)n=if typeof(n)=='table'then n else{}local o=setmetatable({tab=assert(m,
 'Missing argument #1 (Tab expected)'),window=m.window,name=n.name or n.Name or
 'Keybind',icon=n.icon or n.Icon,description=n.description or n.Description,
 forgetState=n.forgetState or n.ForgetState or m.forgetState,isMenuToggle=n.
@@ -1569,152 +1579,153 @@ c.resolve'%s is bound to %s. Kept %s.',k(o),p.name,k(m.value))}m:_stopRecording(
 toggleKeybind then m.window:Notify{title=c.resolve'Keybind unavailable',content=
 string.format(c.resolve'%s is the menu toggle key. Kept %s.',k(o),k(m.value))}m:
 _stopRecording()m.window:_flashResult(m,false)return end m:_bind(o)end function
-ae._bind(m,n)m.window:_siaUsed(m,'bind')m.value=n m:_stopRecording()m.window:
-_runGuarded(m,m.onChanged,n)m.window:_persist(m)m.window:_flashResult(m,true)end
-function ae._matches(m,n)local o=m.value if typeof(o)~='EnumItem'or o==Enum.
-KeyCode.Unknown then return false end if o.EnumType==Enum.KeyCode then return n.
-KeyCode==o elseif o.EnumType==Enum.UserInputType then return n.UserInputType==o
-end return false end function ae._beginHold(m,n)if m._holding or m._holdPress
-then return end local o={}m._holdPress=o local p,q=n.KeyCode,n.UserInputType
-task.delay(m.holdThreshold,function()if m._holdPress~=o then return end m.
-_holding=true m.window:_runGuarded(m,m.callback,true)end)local r r=m.window:
-ConnectFor(m,ag.userInputService.InputEnded,function(s)local t=if p~=Enum.
-KeyCode.Unknown then s.KeyCode==p else s.UserInputType==q if not t then return
-end if m.connections then local u=table.find(m.connections,r)if u then table.
-remove(m.connections,u)end end m.window:Disconnect(r)if m._holdPress==o then m.
-_holdPress=nil end if m._holding then m._holding=false m.window:_runGuarded(m,m.
-callback,false)end end)end function ae.Set(m,n,o)local p=l(n)if p~=Enum.KeyCode.
-Unknown then if m.isMenuToggle then local q=m.window:_keybindUsing(p,m)if q then
-g.warn('Rayfield: '..k(p).." is bound to '"..tostring(q.name).."'; kept "..k(m.
-value))return end elseif p==m.window.settings.toggleKeybind then g.warn(
-'Rayfield: '..k(p)..' is the menu toggle key; kept '..k(m.value))return end end
-m.value=p if m.recording then m:_stopRecording()else m.keyLabel.Text=k(m.value)m
-:_sizeBox(true)end if not o then m.window:_runGuarded(m,m.onChanged,m.value)m.
-window:_persist(m)end end function ae._serialize(m)return{tostring(m.value.
-EnumType),m.value.Value}end function ae._deserialize(m,n)local o=tostring(n[1]):
-gsub('^Enum%.','')local p,q=pcall(function()return Enum[o]end)if not p or not q
-then return end local r=f.itemFromValue(q,n[2])if r then m:Set(r)end end
-function ae._setShown(m,n,o)local p=m.window if n then p:_revealCommon(m,o)p:
-_reveal(m.box,{BackgroundTransparency=p.theme.FieldTransparency},o)p:_reveal(m.
-boxStroke,{Transparency=0.85},o)p:_reveal(m.keyLabel,{TextTransparency=0.6},o)p:
-_reveal(m.glow,{Transparency=0.9},o)else p:_hideCommon(m,o)p:_reveal(m.box,{
-BackgroundTransparency=1},o)p:_reveal(m.boxStroke,{Transparency=1},o)p:_reveal(m
-.keyLabel,{TextTransparency=1},o)p:_reveal(m.glow,{Transparency=1},o)end end
-function ae._refreshTheme(m)ag.tweenService:Create(m.box,TweenInfo.new(0.5,Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out),{BackgroundTransparency=m.window.
-theme.FieldTransparency}):Play()end ai(ae)b(ae)return ae end)()end,[16]=function
-()local aa,ab,ac=a(16)local ad return(function(...)local ae={}ae.__index=ae ae.
-__type='Notification'local af=ab.Parent.Parent.utility local ag,ah,ai,b,c,d,e,f,
-g,h,i,j,k=ac(af.variables),ac(af.functions),ac(af.constants),ac(af.HapticEngine)
-,TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
-TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
-TweenInfo.new(0.3,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
-TweenInfo.new(0.6,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
-TweenInfo.new(0.9,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),UDim2.
-new(0.5,360,0.5,0),UDim2.new(0.5,0,0.5,0),6,8 local function l(m)return math.
-clamp(#m*0.06+3,3,9)end function ae.new(m,n)n=if typeof(n)=='table'then n else{}
-local o=setmetatable({window=assert(m,'Missing argument #1 (Window expected)'),
-title=n.title or n.Title or'Notification',content=n.content or n.Content or'',
-icon=n.icon or n.Icon,_hovered=false,_dismissed=false},ae)o.duration=n.duration
-or n.Duration or l(o.content)local p=o.icon~=nil and o.icon~=0 and o.icon~=''o.
-main=o.window:Create('Frame',{Name='Notification',BackgroundTransparency=1,Size=
-UDim2.new(1,0,0,0),BorderSizePixel=0,ZIndex=ai.zIndex.notification,Parent=o.
-window.notifications})o.window:Create('UIPadding',{PaddingTop=UDim.new(0,k),
-Parent=o.main})o.body=o.window:Create('Frame',{BackgroundColor3=Color3.fromRGB(
-255,255,255),Size=UDim2.new(1,0,1,0),Position=h,AnchorPoint=Vector2.new(0.5,0.5)
-,Active=true,BorderSizePixel=0,ZIndex=ai.zIndex.notification,
-BackgroundTransparency=1,Parent=o.main})o.window:Create('UIGradient',{Rotation=
-270,Offset=Vector2.new(0,-0.1),Parent=o.body},{Color={'WindowColor',ah.
-toColorSequence}})o.window:Create('UICorner',{Parent=o.body},{CornerRadius=
-'CornerRoundness'})o.stroke=o.window:Create('UIStroke',{Transparency=1,Parent=o.
-body},{Color='SurfaceStroke'})o.shadow=o.window:CreateGlow(o.body,'ShadowColor',
-20,1)o.window:Create('UIPadding',{PaddingLeft=UDim.new(0,20),PaddingRight=UDim.
-new(0,20),Parent=o.body})o.window:Create('UIListLayout',{FillDirection=Enum.
-FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,
-HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=Enum.SortOrder.
-LayoutOrder,Padding=UDim.new(0,14),Parent=o.body})if p then o.iconLabel=o.window
-:Create('ImageLabel',{Image=o.icon,Size=UDim2.fromOffset(24,24),
-BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=1,ZIndex=ai.zIndex.
-notification,ImageTransparency=1,Parent=o.body},{ImageColor3='ContentColor'})end
-o.container=o.window:Create('Frame',{Size=UDim2.fromOffset(p and 222 or 260,0),
-AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,BorderSizePixel=0,
-LayoutOrder=2,ZIndex=ai.zIndex.notification,Parent=o.body})o.window:Create(
-'UIListLayout',{FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.
-SortOrder.LayoutOrder,Padding=UDim.new(0,4),Parent=o.container})o.titleLabel=o.
-window:Create('TextLabel',{Text=o.title,Size=UDim2.new(1,0,0,0),AutomaticSize=
-Enum.AutomaticSize.Y,BackgroundTransparency=1,TextSize=16,TextWrapped=true,
-TextXAlignment=Enum.TextXAlignment.Left,LayoutOrder=1,ZIndex=ai.zIndex.
-notification,TextTransparency=1,Parent=o.container},{TextColor3='ContentColor',
-FontFace='TitleFont'})if o.content~=''then o.descriptionLabel=o.window:Create(
-'TextLabel',{Text=o.content,Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.
-AutomaticSize.Y,BackgroundTransparency=1,TextSize=15,TextWrapped=true,
-TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,
-LayoutOrder=2,ZIndex=ai.zIndex.notification,TextTransparency=1,Parent=o.
-container},{TextColor3='ContentColor',FontFace='Font'})end o.window.
-_notificationCount=(o.window._notificationCount or 0)+1 o.main.LayoutOrder=o.
-window._notificationCount local q=o.window._liveNotifications if not q then q={}
-o.window._liveNotifications=q end table.insert(q,o)while#q>j do local r=table.
-remove(q,1)if r and r~=o then task.spawn(r._dismiss,r)end end o._connections={o.
-window:Connect(o.body.MouseEnter,function()o._hovered=true end),o.window:
-Connect(o.body.MouseLeave,function()o._hovered=false end),o.window:Connect(o.
-body.InputBegan,function(r)if r.UserInputType==Enum.UserInputType.MouseButton1
-or r.UserInputType==Enum.UserInputType.Touch then o:_dismiss()end end)}task.
-spawn(function()o:_show()end)return o end function ae._measure(m)local n=m.
-iconLabel and 222 or 260 local o=ah.textHeight(m.window.theme.TitleFont,16,m.
-title,n)if m.descriptionLabel then o=o+4+ah.textHeight(m.window.theme.Font,15,m.
-content,n)end return math.max(o,m.iconLabel and 24 or 0)+28 end function ae.
-_show(m)local n=m:_measure()+k if m._dismissed or not m.main.Parent then return
-end b.notify()ag.tweenService:Create(m.main,c,{Size=UDim2.new(1,0,0,n)}):Play()
-ag.tweenService:Create(m.body,f,{Position=i}):Play()ag.tweenService:Create(m.
-body,d,{BackgroundTransparency=0}):Play()ag.tweenService:Create(m.titleLabel,e,{
-TextTransparency=0}):Play()ag.tweenService:Create(m.stroke,d,{Transparency=0.95}
-):Play()ag.tweenService:Create(m.shadow,e,{Transparency=0.6}):Play()task.wait(
-0.05)if m._dismissed or not m.main.Parent then return end if m.iconLabel then ag
-.tweenService:Create(m.iconLabel,e,{ImageTransparency=0}):Play()end task.wait(
-0.05)if m._dismissed or not m.main.Parent then return end if m.descriptionLabel
-then ag.tweenService:Create(m.descriptionLabel,e,{TextTransparency=0.35}):Play()
-end local o=0 while o<m.duration and not m._dismissed and m.main.Parent do local
-p=task.wait()if not m._hovered then o+=p end end m:_dismiss()end function ae.
-_dismiss(m)if m._dismissed then return end m._dismissed=true local n=m.window.
-_liveNotifications local o=n and table.find(n,m)if n and o then table.remove(n,o
-)end if not m.main.Parent then return end ag.tweenService:Create(m.body,d,{
-BackgroundTransparency=1}):Play()ag.tweenService:Create(m.stroke,d,{Transparency
-=1}):Play()ag.tweenService:Create(m.shadow,e,{Transparency=1}):Play()ag.
-tweenService:Create(m.titleLabel,e,{TextTransparency=1}):Play()if m.
-descriptionLabel then ag.tweenService:Create(m.descriptionLabel,e,{
-TextTransparency=1}):Play()end if m.iconLabel then ag.tweenService:Create(m.
-iconLabel,e,{ImageTransparency=1}):Play()end ag.tweenService:Create(m.body,g,{
-Size=UDim2.new(1,-90,1,0)}):Play()local p=ag.tweenService:Create(m.main,g,{Size=
-UDim2.new(1,0,0,0)})p:Play()p.Completed:Wait()if not m.main.Parent then return
-end for q,r in m._connections do m.window:Disconnect(r)end m.window:
-DestroySubtree(m.main)end return ae end)()end,[17]=function()local aa,ab,ac=a(17
-)local ad return(function(...)local ae={}ae.__index=ae ae.__type='Popup'local af
-=ab.Parent.Parent.utility local ag,ah,ai,b,c,d,e,f,g,h,i,j,k,l,m=ac(af.variables
-),ac(af.functions),ac(af.constants),ac(af.locale),ac(af.log),ac(af.HapticEngine)
-,TweenInfo.new(0.5,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
-TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
-TweenInfo.new(0.3,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
-TweenInfo.new(0.35,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),400,22
-,24,22,16 local n,o,p,q,r,s,t,u=i-j*2,18,14,15,16,12,300,4 local v,w,x,y,z,A,B,C
-,D,E,F,G,H,I,J,K=n,16,13,20,10,15,14,8,10,40,8,UDim.new(1,0),16,0.5,{}
-local function L()for M=#J,1,-1 do local N=J[M]if N._closed or not N.screenGui.
-Parent then table.remove(J,M)end end end local function M(N)L()return J[#J]==N
-end function ae.new(N,O)O=if typeof(O)=='table'then O else{}local P=
-setmetatable({window=assert(N,'Missing argument #1 (Window expected)'),title=O.
-title or O.Title or'Popup',subtitle=O.subtitle or O.Subtitle,content=O.content
-or O.Content,icon=O.icon or O.Icon,boxes=O.boxes or O.Boxes,options=O.options or
-O.Options,dismissable=if O.dismissable~=nil then O.dismissable elseif O.
-Dismissable~=nil then O.Dismissable else true,_reveal={},_connections={},_closed
-=false},ae)if not P.options or#P.options==0 then P.options={{text='Okay'}}end P:
-_build()L()table.insert(J,P)task.spawn(function()P:_show()end)return P end
-function ae._fade(N,O,P,Q)table.insert(N._reveal,{instance=O,prop=P,to=Q})return
-O end function ae._build(N)local O,P=N.window,N.icon~=nil and N.icon~=0 and N.
-icon~=''N.screenGui=O:Create('ScreenGui',{Name=ag.httpService:GenerateGUID(false
-),IgnoreGuiInset=true,ResetOnSpawn=false,Enabled=true,DisplayOrder=ai.
-displayOrder.popup,ZIndexBehavior=Enum.ZIndexBehavior.Global,Parent=ag.
-guiContainer})N.backdrop=O:Create('Frame',{Name='Backdrop',BackgroundColor3=
-Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=true,
-BackgroundTransparency=1,Parent=N.screenGui})N:_fade(N.backdrop,
+ae._bind(m,n)m.window:_siaUsed(m,'bind')m.value=n m.window:_controlChanged(m)m:
+_stopRecording()m.window:_runGuarded(m,m.onChanged,n)m.window:_persist(m)m.
+window:_flashResult(m,true)end function ae._matches(m,n)local o=m.value if
+typeof(o)~='EnumItem'or o==Enum.KeyCode.Unknown then return false end if o.
+EnumType==Enum.KeyCode then return n.KeyCode==o elseif o.EnumType==Enum.
+UserInputType then return n.UserInputType==o end return false end function ae.
+_beginHold(m,n)if m._holding or m._holdPress then return end local o={}m.
+_holdPress=o local p,q=n.KeyCode,n.UserInputType task.delay(m.holdThreshold,
+function()if m._holdPress~=o then return end m._holding=true m.window:
+_runGuarded(m,m.callback,true)end)local r r=m.window:ConnectFor(m,ag.
+userInputService.InputEnded,function(s)local t=if p~=Enum.KeyCode.Unknown then s
+.KeyCode==p else s.UserInputType==q if not t then return end if m.connections
+then local u=table.find(m.connections,r)if u then table.remove(m.connections,u)
+end end m.window:Disconnect(r)if m._holdPress==o then m._holdPress=nil end if m.
+_holding then m._holding=false m.window:_runGuarded(m,m.callback,false)end end)
+end function ae.Set(m,n,o)local p=l(n)if p~=Enum.KeyCode.Unknown then if m.
+isMenuToggle then local q=m.window:_keybindUsing(p,m)if q then g.warn(
+'Rayfield: '..k(p).." is bound to '"..tostring(q.name).."'; kept "..k(m.value))
+return end elseif p==m.window.settings.toggleKeybind then g.warn('Rayfield: '..
+k(p)..' is the menu toggle key; kept '..k(m.value))return end end m.value=p m.
+window:_controlChanged(m)if m.recording then m:_stopRecording()else m.keyLabel.
+Text=k(m.value)m:_sizeBox(true)end if not o then m.window:_runGuarded(m,m.
+onChanged,m.value)m.window:_persist(m)end end function ae._serialize(m)return{
+tostring(m.value.EnumType),m.value.Value}end function ae._deserialize(m,n)local
+o=tostring(n[1]):gsub('^Enum%.','')local p,q=pcall(function()return Enum[o]end)
+if not p or not q then return end local r=f.itemFromValue(q,n[2])if r then m:
+Set(r)end end function ae._setShown(m,n,o)local p=m.window if n then p:
+_revealCommon(m,o)p:_reveal(m.box,{BackgroundTransparency=p.theme.
+FieldTransparency},o)p:_reveal(m.boxStroke,{Transparency=0.85},o)p:_reveal(m.
+keyLabel,{TextTransparency=0.6},o)p:_reveal(m.glow,{Transparency=0.9},o)else p:
+_hideCommon(m,o)p:_reveal(m.box,{BackgroundTransparency=1},o)p:_reveal(m.
+boxStroke,{Transparency=1},o)p:_reveal(m.keyLabel,{TextTransparency=1},o)p:
+_reveal(m.glow,{Transparency=1},o)end end function ae._refreshTheme(m)ag.
+tweenService:Create(m.box,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out),{BackgroundTransparency=m.window.theme.FieldTransparency}):
+Play()end ai(ae)b(ae)return ae end)()end,[16]=function()local aa,ab,ac=a(16)
+local ad return(function(...)local ae={}ae.__index=ae ae.__type='Notification'
+local af=ab.Parent.Parent.utility local ag,ah,ai,b,c,d,e,f,g,h,i,j,k=ac(af.
+variables),ac(af.functions),ac(af.constants),ac(af.HapticEngine),TweenInfo.new(
+0.6,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.4,
+Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.3,Enum.
+EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.6,Enum.
+EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.9,Enum.
+EasingStyle.Exponential,Enum.EasingDirection.Out),UDim2.new(0.5,360,0.5,0),UDim2
+.new(0.5,0,0.5,0),6,8 local function l(m)return math.clamp(#m*0.06+3,3,9)end
+function ae.new(m,n)n=if typeof(n)=='table'then n else{}local o=setmetatable({
+window=assert(m,'Missing argument #1 (Window expected)'),title=n.title or n.
+Title or'Notification',content=n.content or n.Content or'',icon=n.icon or n.Icon
+,_hovered=false,_dismissed=false},ae)o.duration=n.duration or n.Duration or l(o.
+content)local p=o.icon~=nil and o.icon~=0 and o.icon~=''o.main=o.window:Create(
+'Frame',{Name='Notification',BackgroundTransparency=1,Size=UDim2.new(1,0,0,0),
+BorderSizePixel=0,ZIndex=ai.zIndex.notification,Parent=o.window.notifications})o
+.window:Create('UIPadding',{PaddingTop=UDim.new(0,k),Parent=o.main})o.body=o.
+window:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,255),Size=UDim2.
+new(1,0,1,0),Position=h,AnchorPoint=Vector2.new(0.5,0.5),Active=true,
+BorderSizePixel=0,ZIndex=ai.zIndex.notification,BackgroundTransparency=1,Parent=
+o.main})o.window:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,-0.1),
+Parent=o.body},{Color={'WindowColor',ah.toColorSequence}})o.window:Create(
+'UICorner',{Parent=o.body},{CornerRadius='CornerRoundness'})o.stroke=o.window:
+Create('UIStroke',{Transparency=1,Parent=o.body},{Color='SurfaceStroke'})o.
+shadow=o.window:CreateGlow(o.body,'ShadowColor',20,1)o.window:Create('UIPadding'
+,{PaddingLeft=UDim.new(0,20),PaddingRight=UDim.new(0,20),Parent=o.body})o.window
+:Create('UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,
+VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=Enum.
+HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0
+,14),Parent=o.body})if p then o.iconLabel=o.window:Create('ImageLabel',{Image=o.
+icon,Size=UDim2.fromOffset(24,24),BackgroundTransparency=1,BorderSizePixel=0,
+LayoutOrder=1,ZIndex=ai.zIndex.notification,ImageTransparency=1,Parent=o.body},{
+ImageColor3='ContentColor'})end o.container=o.window:Create('Frame',{Size=UDim2.
+fromOffset(p and 222 or 260,0),AutomaticSize=Enum.AutomaticSize.Y,
+BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=2,ZIndex=ai.zIndex.
+notification,Parent=o.body})o.window:Create('UIListLayout',{FillDirection=Enum.
+FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,4
+),Parent=o.container})o.titleLabel=o.window:Create('TextLabel',{Text=o.title,
+Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,
+BackgroundTransparency=1,TextSize=16,TextWrapped=true,TextXAlignment=Enum.
+TextXAlignment.Left,LayoutOrder=1,ZIndex=ai.zIndex.notification,TextTransparency
+=1,Parent=o.container},{TextColor3='ContentColor',FontFace='TitleFont'})if o.
+content~=''then o.descriptionLabel=o.window:Create('TextLabel',{Text=o.content,
+Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,
+BackgroundTransparency=1,TextSize=15,TextWrapped=true,TextXAlignment=Enum.
+TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,LayoutOrder=2,ZIndex=
+ai.zIndex.notification,TextTransparency=1,Parent=o.container},{TextColor3=
+'ContentColor',FontFace='Font'})end o.window._notificationCount=(o.window.
+_notificationCount or 0)+1 o.main.LayoutOrder=o.window._notificationCount local
+q=o.window._liveNotifications if not q then q={}o.window._liveNotifications=q
+end table.insert(q,o)while#q>j do local r=table.remove(q,1)if r and r~=o then
+task.spawn(r._dismiss,r)end end o._connections={o.window:Connect(o.body.
+MouseEnter,function()o._hovered=true end),o.window:Connect(o.body.MouseLeave,
+function()o._hovered=false end),o.window:Connect(o.body.InputBegan,function(r)if
+r.UserInputType==Enum.UserInputType.MouseButton1 or r.UserInputType==Enum.
+UserInputType.Touch then o:_dismiss()end end)}task.spawn(function()o:_show()end)
+return o end function ae._measure(m)local n=m.iconLabel and 222 or 260 local o=
+ah.textHeight(m.window.theme.TitleFont,16,m.title,n)if m.descriptionLabel then o
+=o+4+ah.textHeight(m.window.theme.Font,15,m.content,n)end return math.max(o,m.
+iconLabel and 24 or 0)+28 end function ae._show(m)local n=m:_measure()+k if m.
+_dismissed or not m.main.Parent then return end b.notify()ag.tweenService:
+Create(m.main,c,{Size=UDim2.new(1,0,0,n)}):Play()ag.tweenService:Create(m.body,f
+,{Position=i}):Play()ag.tweenService:Create(m.body,d,{BackgroundTransparency=0})
+:Play()ag.tweenService:Create(m.titleLabel,e,{TextTransparency=0}):Play()ag.
+tweenService:Create(m.stroke,d,{Transparency=0.95}):Play()ag.tweenService:
+Create(m.shadow,e,{Transparency=0.6}):Play()task.wait(0.05)if m._dismissed or
+not m.main.Parent then return end if m.iconLabel then ag.tweenService:Create(m.
+iconLabel,e,{ImageTransparency=0}):Play()end task.wait(0.05)if m._dismissed or
+not m.main.Parent then return end if m.descriptionLabel then ag.tweenService:
+Create(m.descriptionLabel,e,{TextTransparency=0.35}):Play()end local o=0 while o
+<m.duration and not m._dismissed and m.main.Parent do local p=task.wait()if not
+m._hovered then o+=p end end m:_dismiss()end function ae._dismiss(m)if m.
+_dismissed then return end m._dismissed=true local n=m.window._liveNotifications
+local o=n and table.find(n,m)if n and o then table.remove(n,o)end if not m.main.
+Parent then return end ag.tweenService:Create(m.body,d,{BackgroundTransparency=1
+}):Play()ag.tweenService:Create(m.stroke,d,{Transparency=1}):Play()ag.
+tweenService:Create(m.shadow,e,{Transparency=1}):Play()ag.tweenService:Create(m.
+titleLabel,e,{TextTransparency=1}):Play()if m.descriptionLabel then ag.
+tweenService:Create(m.descriptionLabel,e,{TextTransparency=1}):Play()end if m.
+iconLabel then ag.tweenService:Create(m.iconLabel,e,{ImageTransparency=1}):Play(
+)end ag.tweenService:Create(m.body,g,{Size=UDim2.new(1,-90,1,0)}):Play()local p=
+ag.tweenService:Create(m.main,g,{Size=UDim2.new(1,0,0,0)})p:Play()p.Completed:
+Wait()if not m.main.Parent then return end for q,r in m._connections do m.window
+:Disconnect(r)end m.window:DestroySubtree(m.main)end return ae end)()end,[17]=
+function()local aa,ab,ac=a(17)local ad return(function(...)local ae={}ae.__index
+=ae ae.__type='Popup'local af=ab.Parent.Parent.utility local ag,ah,ai,b,c,d,e,f,
+g,h,i,j,k,l,m=ac(af.variables),ac(af.functions),ac(af.constants),ac(af.locale),
+ac(af.log),ac(af.HapticEngine),TweenInfo.new(0.5,Enum.EasingStyle.Exponential,
+Enum.EasingDirection.Out),TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.
+EasingDirection.Out),TweenInfo.new(0.3,Enum.EasingStyle.Exponential,Enum.
+EasingDirection.Out),TweenInfo.new(0.35,Enum.EasingStyle.Exponential,Enum.
+EasingDirection.Out),400,22,24,22,16 local n,o,p,q,r,s,t,u=i-j*2,18,14,15,16,12,
+300,4 local v,w,x,y,z,A,B,C,D,E,F,G,H,I,J,K=n,16,13,20,10,15,14,8,10,40,8,UDim.
+new(1,0),16,0.5,{}local function L()for M=#J,1,-1 do local N=J[M]if N._closed or
+not N.screenGui.Parent then table.remove(J,M)end end end local function M(N)L()
+return J[#J]==N end function ae.new(N,O)O=if typeof(O)=='table'then O else{}
+local P=setmetatable({window=assert(N,'Missing argument #1 (Window expected)'),
+title=O.title or O.Title or'Popup',subtitle=O.subtitle or O.Subtitle,content=O.
+content or O.Content,icon=O.icon or O.Icon,boxes=O.boxes or O.Boxes,options=O.
+options or O.Options,dismissable=if O.dismissable~=nil then O.dismissable elseif
+O.Dismissable~=nil then O.Dismissable else true,_reveal={},_connections={},
+_closed=false},ae)if not P.options or#P.options==0 then P.options={{text='Okay'}
+}end P:_build()L()table.insert(J,P)task.spawn(function()P:_show()end)return P
+end function ae._fade(N,O,P,Q)table.insert(N._reveal,{instance=O,prop=P,to=Q})
+return O end function ae._build(N)local O,P=N.window,N.icon~=nil and N.icon~=0
+and N.icon~=''N.screenGui=O:Create('ScreenGui',{Name=ag.httpService:
+GenerateGUID(false),IgnoreGuiInset=true,ResetOnSpawn=false,Enabled=true,
+DisplayOrder=ai.displayOrder.popup,ZIndexBehavior=Enum.ZIndexBehavior.Global,
+Parent=ag.guiContainer})N.backdrop=O:Create('Frame',{Name='Backdrop',
+BackgroundColor3=Color3.fromRGB(0,0,0),BorderSizePixel=0,Size=UDim2.fromScale(1,
+1),Active=true,BackgroundTransparency=1,Parent=N.screenGui})N:_fade(N.backdrop,
 'BackgroundTransparency',I)N.card=O:Create('Frame',{Name='Card',BackgroundColor3
 =Color3.fromRGB(255,255,255),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
 new(0.5,0,0.5,14),Size=UDim2.fromOffset(i,0),AutomaticSize=Enum.AutomaticSize.Y,
@@ -2357,167 +2368,159 @@ ae.__index=ae ae.__type='Slider'local af=ab.Parent.Parent.utility local ag,ah,ai
 ac(af.lockable),ac(af.locale),ac(af.HapticEngine)local function b(c)local d=0
 while d<6 do local e=c*10^d if math.abs(e-math.round(e))<1e-9 then break end d+=
 1 end return d end local function c(d,e,f)local g=d[1]+math.round((f-d[1])/e)*e
-return math.clamp(g,d[1],d[2])end local d,e,f,g,h,i=TweenInfo.new(0.45,Enum.
+return math.clamp(g,d[1],d[2])end local d,e,f,g,h=TweenInfo.new(0.45,Enum.
 EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.3,Enum.
 EasingStyle.Exponential,Enum.EasingDirection.Out),TweenInfo.new(0.3,Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out),420,Vector2.new(35,20),Vector2.new(
-41,22)local function j(k)return UDim2.new(k,0,1,0)end local function k()return
-UDim2.new(1,0,0.5,0)end local function l(m,n,o)return math.clamp((m-n)/o,0,1)end
-function ae.new(m,n)n=if typeof(n)=='table'then n else{}local o=setmetatable({
-tab=assert(m,'Missing argument #1 (Tab expected)'),window=m.window,name=n.name
-or n.Name or'Slider',icon=n.icon or n.Icon,description=n.description or n.
-Description,forgetState=n.forgetState or n.ForgetState or m.forgetState,range=n.
-range or n.Range or{0,100},increment=n.increment or n.Increment or 1,suffix=n.
-suffix or n.Suffix or'',callback=n.callback or n.Callback or function()end,
-dragging=false,minimal=n.minimal or n.Minimal or false,_handleWidth=h.X},ae)
-assert(typeof(o.range)=='table'and typeof(o.range[1])=='number'and typeof(o.
-range[2])=='number','A slider range needs two numbers, like { 0, 100 }.')if o.
-range[1]>o.range[2]then o.range={o.range[2],o.range[1]}end if o.increment<=0
-then o.increment=1 end o.value=if(n.value or n.Value)~=nil then(n.value or n.
-Value)elseif(n.currentValue or n.CurrentValue)~=nil then(n.currentValue or n.
-CurrentValue)else o.range[1]o.value=c(o.range,o.increment,o.value)o._decimals=b(
-o.increment)o.flag=n.flag or n.Flag or(not o.forgetState and ah.
-deriveFlagFromName(o.name)or nil)o.window:_registerControl(o)o.main=o.window:
-Create('Frame',{Size=UDim2.new(1,-20,0,65),BorderSizePixel=0,Name=o.name,
-BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,Parent=o.
-tab.tabPage},{BackgroundTransparency='ElementTransparency'})o.stroke=o.window:
-StyleElementBody(o.main)o._lastValue=o.value if not o.minimal then o:
-_buildLabel()end o.track=o.window:Create('Frame',{AnchorPoint=Vector2.new(1,0.5)
+EasingStyle.Quint,Enum.EasingDirection.Out),Vector2.new(35,20),Vector2.new(41,22
+)local function i(j)return UDim2.new(j,0,1,0)end local function j()return UDim2.
+new(1,0,0.5,0)end local function k(l,m,n)return math.clamp((l-m)/n,0,1)end
+function ae.new(l,m)m=if typeof(m)=='table'then m else{}local n=setmetatable({
+tab=assert(l,'Missing argument #1 (Tab expected)'),window=l.window,name=m.name
+or m.Name or'Slider',icon=m.icon or m.Icon,description=m.description or m.
+Description,forgetState=m.forgetState or m.ForgetState or l.forgetState,range=m.
+range or m.Range or{0,100},increment=m.increment or m.Increment or 1,suffix=m.
+suffix or m.Suffix or'',callback=m.callback or m.Callback or function()end,
+dragging=false,minimal=m.minimal or m.Minimal or false,_handleWidth=g.X},ae)
+assert(typeof(n.range)=='table'and typeof(n.range[1])=='number'and typeof(n.
+range[2])=='number','A slider range needs two numbers, like { 0, 100 }.')if n.
+range[1]>n.range[2]then n.range={n.range[2],n.range[1]}end if n.increment<=0
+then n.increment=1 end n.value=if(m.value or m.Value)~=nil then(m.value or m.
+Value)elseif(m.currentValue or m.CurrentValue)~=nil then(m.currentValue or m.
+CurrentValue)else n.range[1]n.value=c(n.range,n.increment,n.value)n._decimals=b(
+n.increment)n.flag=m.flag or m.Flag or(not n.forgetState and ah.
+deriveFlagFromName(n.name)or nil)n.window:_registerControl(n)n.main=n.window:
+Create('Frame',{Size=UDim2.new(1,-20,0,65),BorderSizePixel=0,Name=n.name,
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,Parent=n.
+tab.tabPage},{BackgroundTransparency='ElementTransparency'})n.stroke=n.window:
+StyleElementBody(n.main)n._lastValue=n.value if not n.minimal then n:
+_buildLabel()end n.track=n.window:Create('Frame',{AnchorPoint=Vector2.new(1,0.5)
 ,Position=UDim2.new(1,-15,0.5,0),Size=UDim2.fromOffset(222,14),BorderSizePixel=0
-,BackgroundTransparency=1,Parent=o.main},{BackgroundColor3='SliderBackground'})o
-.window:Create('UICorner',{CornerRadius=UDim.new(0,13),Parent=o.track})o.
-progress=o.window:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.
+,BackgroundTransparency=1,Parent=n.main},{BackgroundColor3='SliderBackground'})n
+.window:Create('UICorner',{CornerRadius=UDim.new(0,13),Parent=n.track})n.
+progress=n.window:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.
 fromScale(0,0.5),Size=UDim2.fromScale(0,1),BackgroundColor3=Color3.fromRGB(255,
-255,255),BorderSizePixel=0,ZIndex=2,BackgroundTransparency=1,Parent=o.track})o.
-window:Create('UICorner',{CornerRadius=UDim.new(0,13),Parent=o.progress})o.
+255,255),BorderSizePixel=0,ZIndex=2,BackgroundTransparency=1,Parent=n.track})n.
+window:Create('UICorner',{CornerRadius=UDim.new(0,13),Parent=n.progress})n.
 window:Create('UIGradient',{Offset=Vector2.new(0,0.5),Rotation=2,Transparency=
 NumberSequence.new{NumberSequenceKeypoint.new(0,0.85),NumberSequenceKeypoint.
-new(1,0)},Parent=o.progress},{Color={'SliderProgress',ah.toColorSequence}})o.
-progressGlow=o.window:CreateGlow(o.progress,'AccentColor',20,1)o.handle=o.window
-:Create('Frame',{AnchorPoint=Vector2.new(0.5,0.5),Position=k(),Size=UDim2.
-fromOffset(h.X,h.Y),BorderSizePixel=0,ZIndex=50,BackgroundTransparency=1,Parent=
-o.progress},{BackgroundColor3='SliderHandle'})o.window:Create('UICorner',{
-CornerRadius=UDim.new(1,0),Parent=o.handle})o.handleGlow=o.window:CreateGlow(o.
-handle,Color3.fromRGB(255,255,255),10,1)o.handleStroke=o.window:Create(
-'UIStroke',{Transparency=1,Parent=o.handle},{Color='SliderStroke'})o.interact=o.
+new(1,0)},Parent=n.progress},{Color={'SliderProgress',ah.toColorSequence}})n.
+progressGlow=n.window:CreateGlow(n.progress,'AccentColor',20,1)n.handle=n.window
+:Create('Frame',{AnchorPoint=Vector2.new(0.5,0.5),Position=j(),Size=UDim2.
+fromOffset(g.X,g.Y),BorderSizePixel=0,ZIndex=50,BackgroundTransparency=1,Parent=
+n.progress},{BackgroundColor3='SliderHandle'})n.window:Create('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=n.handle})n.handleGlow=n.window:CreateGlow(n.
+handle,Color3.fromRGB(255,255,255),10,1)n.handleStroke=n.window:Create(
+'UIStroke',{Transparency=1,Parent=n.handle},{Color='SliderStroke'})n.interact=n.
 window:Create('TextButton',{BackgroundTransparency=1,Size=UDim2.fromScale(1,1),
-Text='',TextTransparency=1,ZIndex=10,Parent=o.track})o.window:ConnectFor(o,o.
-main.MouseEnter,function()if not o.window:_interactive()then return end ag.
-tweenService:Create(o.track,d,{BackgroundColor3=o.window.theme.
-SliderBackgroundHover}):Play()end)o.window:ConnectFor(o,o.main.MouseLeave,
-function()ag.tweenService:Create(o.track,d,{BackgroundColor3=o.window.theme.
-SliderBackground}):Play()end)o.window:ConnectFor(o,o.interact.InputBegan,
-function(p)if p.UserInputType==Enum.UserInputType.MouseButton1 or p.
-UserInputType==Enum.UserInputType.Touch then am.click()o.dragging=true o:
-_setHeld(true)o:_updateFromMouse()if o._dragConnection then o._dragConnection:
-Disconnect()o._dragConnection=nil end o._dragConnection=ag.runService.
-RenderStepped:Connect(function()if o.window.unloaded or not o.dragging then if o
-._dragConnection then o._dragConnection:Disconnect()o._dragConnection=nil end
-return end o:_updateFromMouse()end)end end)o.window:ConnectFor(o,ag.
-userInputService.InputEnded,function(p)if p.UserInputType==Enum.UserInputType.
-MouseButton1 or p.UserInputType==Enum.UserInputType.Touch then o:_endDrag()end
-end)o.window:ConnectFor(o,ag.userInputService.WindowFocusReleased,function()o:
-_endDrag()end)if o.description and not o.minimal then o.descriptor=ac(ab.Parent.
-descriptor).new(o.tab,{description=o.description})end o.window:ConnectFor(o,o.
-main:GetPropertyChangedSignal'AbsoluteSize',function()if o.window.animating or(o
-.window.hidden and o.window.hasShownOnce)then return end o:_applyLayout()end)o:
-_applyLayout()if o.minimal then o.main.Size=UDim2.new(1,-20,0,41)o.track.
-AnchorPoint=Vector2.new(0.5,0.5)o.track.Position=UDim2.new(0.5,0,0.5,0)o.track.
-Size=UDim2.new(1,-30,0,14)end o:_renderProgress()return o end function ae.
-_buildLabel(m)m.container=m.window:Create('Frame',{AnchorPoint=Vector2.new(0,0.5
-),Position=UDim2.new(0,20,0.5,0),Size=UDim2.fromOffset(170,33),
-BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5,Parent=m.main})m.
-containerLayout=m.window:Create('UIListLayout',{Padding=UDim.new(0,2),
-VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=m.container})m.titleContainer=m.window:Create('Frame',{Size=
-UDim2.new(1,0,0,16),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5,Parent=m
-.container})m.window:Create('UIListLayout',{Padding=UDim.new(0,5),FillDirection=
-Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,
-SortOrder=Enum.SortOrder.LayoutOrder,Parent=m.titleContainer})m.titleFlex=m.
-window:Create('UIFlexItem',{FlexMode=Enum.UIFlexMode.None,Parent=m.
-titleContainer})if m.icon then m.iconLabel=m.window:Create('ImageLabel',{Image=m
-.icon,Size=UDim2.fromOffset(16,16),BorderSizePixel=0,BackgroundTransparency=1,
-ZIndex=5,ImageTransparency=1,Parent=m.titleContainer},{ImageColor3=
-'ContentColor'})end m.title=m.window:Create('TextLabel',{Text=al.t(m.name),Size=
-UDim2.new(1,0,0,16),BorderSizePixel=0,BackgroundTransparency=1,TextSize=16,
-TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
-RichText=true,LayoutOrder=1,ZIndex=5,TextTransparency=1,Parent=m.titleContainer}
-,{TextColor3='ContentColor',FontFace='Font'})m.window:Create('UIFlexItem',{
-FlexMode=Enum.UIFlexMode.Shrink,Parent=m.title})m.valueHost=m.window:Create(
+Text='',TextTransparency=1,ZIndex=10,Parent=n.track})n.window:ConnectFor(n,n.
+main.MouseEnter,function()if not n.window:_interactive()then return end ag.
+tweenService:Create(n.track,d,{BackgroundColor3=n.window.theme.
+SliderBackgroundHover}):Play()end)n.window:ConnectFor(n,n.main.MouseLeave,
+function()ag.tweenService:Create(n.track,d,{BackgroundColor3=n.window.theme.
+SliderBackground}):Play()end)n.window:ConnectFor(n,n.interact.InputBegan,
+function(o)if o.UserInputType==Enum.UserInputType.MouseButton1 or o.
+UserInputType==Enum.UserInputType.Touch then am.click()n.dragging=true n:
+_setHeld(true)n:_updateFromMouse()if n._dragConnection then n._dragConnection:
+Disconnect()n._dragConnection=nil end n._dragConnection=ag.runService.
+RenderStepped:Connect(function()if n.window.unloaded or not n.dragging then if n
+._dragConnection then n._dragConnection:Disconnect()n._dragConnection=nil end
+return end n:_updateFromMouse()end)end end)n.window:ConnectFor(n,ag.
+userInputService.InputEnded,function(o)if o.UserInputType==Enum.UserInputType.
+MouseButton1 or o.UserInputType==Enum.UserInputType.Touch then n:_endDrag()end
+end)n.window:ConnectFor(n,ag.userInputService.WindowFocusReleased,function()n:
+_endDrag()end)if n.description and not n.minimal then n.descriptor=ac(ab.Parent.
+descriptor).new(n.tab,{description=n.description})end n:_applyLayout()if n.
+minimal then n.main.Size=UDim2.new(1,-20,0,41)n.track.AnchorPoint=Vector2.new(
+0.5,0.5)n.track.Position=UDim2.new(0.5,0,0.5,0)n.track.Size=UDim2.new(1,-30,0,14
+)end n:_renderProgress()return n end function ae._buildLabel(l)l.container=l.
+window:Create('Frame',{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,20,
+0.5,0),Size=UDim2.fromOffset(170,33),BackgroundTransparency=1,BorderSizePixel=0,
+ZIndex=5,Parent=l.main})l.containerLayout=l.window:Create('UIListLayout',{
+Padding=UDim.new(0,2),VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=
+Enum.SortOrder.LayoutOrder,Parent=l.container})l.titleContainer=l.window:Create(
 'Frame',{Size=UDim2.new(1,0,0,16),BackgroundTransparency=1,BorderSizePixel=0,
-ZIndex=6,LayoutOrder=1,Parent=m.container})m.valueOdo=ai.new(m.window,m.
-valueHost,{textSize=15,alignment=Enum.HorizontalAlignment.Left,transparency=1,
-duration=0.28})m.valueOdo:snap(m:_format(m.value))end function ae._setMainHeight
-(m,n)if m._widthManaged then m.main.Size=UDim2.new(m.main.Size.X.Scale,m.main.
-Size.X.Offset,0,n)else m.main.Size=UDim2.new(1,-20,0,n)end end function ae.
-_applyLayout(m)if m.minimal then return end local n=m.main.AbsoluteSize.X local
-o,p=if n>0 and n<g then'narrow'else'wide',if n>0 then math.clamp(n-219,0,222)
-else 222 if m._layoutMode==o then if o=='wide'then m.track.Size=UDim2.
-fromOffset(p,14)end return end m._layoutMode=o if o=='narrow'then m:
-_setMainHeight(70)m.container.AnchorPoint=Vector2.new(0,0)m.container.Position=
-UDim2.new(0,20,0,14)m.container.Size=UDim2.new(1,-40,0,16)m.containerLayout.
-FillDirection=Enum.FillDirection.Horizontal m.titleFlex.FlexMode=Enum.UIFlexMode
-.Fill m.valueHost.AutomaticSize=Enum.AutomaticSize.X m.valueHost.Size=UDim2.new(
-0,0,0,16)m.track.AnchorPoint=Vector2.new(0.5,1)m.track.Position=UDim2.new(0.5,0,
-1,-14)m.track.Size=UDim2.new(1,-30,0,14)else m:_setMainHeight(65)m.container.
-AnchorPoint=Vector2.new(0,0.5)m.container.Position=UDim2.new(0,20,0.5,0)m.
-container.Size=UDim2.new(0,170,0,33)m.containerLayout.FillDirection=Enum.
-FillDirection.Vertical m.titleFlex.FlexMode=Enum.UIFlexMode.None m.valueHost.
-AutomaticSize=Enum.AutomaticSize.None m.valueHost.Size=UDim2.new(1,0,0,16)m.
-track.AnchorPoint=Vector2.new(1,0.5)m.track.Position=UDim2.new(1,-15,0.5,0)m.
-track.Size=UDim2.fromOffset(p,14)end end function ae._format(m,n)local o=string.
-format('%.'..m._decimals..'f',n)if m.suffix~=''then return o..' '..m.suffix end
-return o end function ae._pillTravel(m)return math.max(m.track.AbsoluteSize.X,0)
-end function ae._renderProgress(m,n)local o=m.range[2]-m.range[1]local p=if o~=0
-then math.clamp((m.value-m.range[1])/o,0,1)else 0 local q=j(p)if n then ag.
-tweenService:Create(m.progress,n,{Size=q}):Play()else m.progress.Size=q end end
-function ae._updateFromMouse(m)local n=m:_pillTravel()if n<=0 then return end
-local o=l(ag.userInputService:GetMouseLocation().X,m.track.AbsolutePosition.X,n)
-local p=c(m.range,m.increment,m.range[1]+o*(m.range[2]-m.range[1]))if p~=m.value
-then m.value=p if m.valueOdo then m.valueOdo:snap(m:_format(p))end m._lastValue=
-p m:_renderProgress(f)m:_fireCallback(p)end end function ae._endDrag(m)if not m.
-dragging then return end m.dragging=false m:_setHeld(false)if m._dragConnection
-then m._dragConnection:Disconnect()m._dragConnection=nil end local n=m.range[2]-
-m.range[1]m.window:_siaUsed(m,'set',if n>0 then(m.value-m.range[1])/n else 0)m.
-window:_persist(m)end function ae._setHeld(m,n)if not n then m:_fireCallback(m.
-value)end local o=if n then i else h m._handleWidth=o.X ag.tweenService:Create(m
-.handle,e,{Size=UDim2.fromOffset(o.X,o.Y),BackgroundTransparency=if n then 0.7
-else 0}):Play()ag.tweenService:Create(m.handleStroke,e,{Transparency=if n then
-0.6 else 1}):Play()m:_renderProgress(e)end function ae._fireCallback(m,n)m.
-window:_runGuarded(m,m.callback,n,m.dragging==true)end function ae.Set(m,n,o)n=
-c(m.range,m.increment,n)m.value=n if m.valueOdo then m.valueOdo:to(m:_format(n),
-n>=(m._lastValue or n))end m._lastValue=n m:_renderProgress(d)if not o then m:
-_fireCallback(n)m.window:_persist(m)end end local m=TweenInfo.new(0.4,Enum.
-EasingStyle.Exponential,Enum.EasingDirection.Out,0,false,0.35)function ae.
-_setShown(n,o,p)local q=n.window if o then q:_revealCommon(n,p)q:_reveal(n.track
-,{BackgroundTransparency=0},p)q:_reveal(n.progress,{BackgroundTransparency=0},p)
-q:_reveal(n.handle,{BackgroundTransparency=0},p)if n.valueOdo then n.valueOdo:
-reveal(0.3,p)end q:_reveal(n.progressGlow,{Transparency=math.max(0.55,q.theme.
-AccentGlow)},p,m)q:_reveal(n.handleGlow,{Transparency=0.8},p,m)else q:
-_hideCommon(n,p)q:_reveal(n.track,{BackgroundTransparency=1},p)q:_reveal(n.
-progress,{BackgroundTransparency=1},p)q:_reveal(n.handle,{BackgroundTransparency
-=1},p)if n.valueOdo then n.valueOdo:reveal(1,p)end q:_reveal(n.progressGlow,{
-Transparency=1},p,m)q:_reveal(n.handleGlow,{Transparency=1},p,m)end end function
-ae._refreshTheme(n)ag.tweenService:Create(n.progressGlow,TweenInfo.new(0.5,Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out),{Transparency=math.max(0.55,n.window
-.theme.AccentGlow)}):Play()end function ae._minWidth(n)if n.minimal then return
-100 end local o=40 if n.icon then o+=22 end o+=ah.textWidth(n.window.theme.Font,
-16,al.resolve(n.name))o+=12 o+=ah.textWidth(n.window.theme.Font,15,n:_format(n.
-value))return math.max(o,160)end aj(ae)ak(ae)return ae end)()end,[24]=function()
-local aa,ab,ac=a(24)local ad return(function(...)local ae={}ae.__index=ae ae.
-__type='Statistic'local af=ab.Parent.Parent.utility local ag,ah,ai,aj,ak,al,am=
-ac(af.variables),ac(af.functions),ac(af.odometer),ac(af.moveable),ac(af.
-constants),ac(af.locale),ac(af.log)local b,c,d,e=ak.statAccents,NumberSequence.
-new{NumberSequenceKeypoint.new(0,0.85),NumberSequenceKeypoint.new(1,0)},41,
-TweenInfo.new(0.6,Enum.EasingStyle.Exponential)local function f(g)return g.fill.
-Keypoints[1].Value end local function g(h)if h>0 then return string.format(
-'+%.1f%%',h)elseif h<0 then return string.format('%.1f%%',h)else return'0%'end
-end local function h(i)if typeof(i)~='number'then return tostring(i)end local j=
-math.round(math.abs(i))local k=string.format('%.0f',j)local l=k:reverse():gsub(
-'%d%d%d','%0,'):reverse()if l:sub(1,1)==','then l=l:sub(2)end return if i<0 and
-j~=0 then'-'..l else l end local function i(j)local k=math.round(j)if k>0 then
-return'+'..h(k)elseif k<0 then return h(k)else return'0'end end function ae.new(
-j,k)k=if typeof(k)=='table'then k else{}local l=setmetatable({tab=assert(j,
+ZIndex=5,Parent=l.container})l.window:Create('UIListLayout',{Padding=UDim.new(0,
+5),FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.
+VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=l.
+titleContainer})l.titleFlex=l.window:Create('UIFlexItem',{FlexMode=Enum.
+UIFlexMode.None,Parent=l.titleContainer})if l.icon then l.iconLabel=l.window:
+Create('ImageLabel',{Image=l.icon,Size=UDim2.fromOffset(16,16),BorderSizePixel=0
+,BackgroundTransparency=1,ZIndex=5,ImageTransparency=1,Parent=l.titleContainer},
+{ImageColor3='ContentColor'})end l.title=l.window:Create('TextLabel',{Text=al.t(
+l.name),Size=UDim2.new(1,0,0,16),BorderSizePixel=0,BackgroundTransparency=1,
+TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.
+TextTruncate.AtEnd,RichText=true,LayoutOrder=1,ZIndex=5,TextTransparency=1,
+Parent=l.titleContainer},{TextColor3='ContentColor',FontFace='Font'})l.window:
+Create('UIFlexItem',{FlexMode=Enum.UIFlexMode.Shrink,Parent=l.title})l.valueHost
+=l.window:Create('Frame',{Size=UDim2.new(1,0,0,16),BackgroundTransparency=1,
+BorderSizePixel=0,ZIndex=6,LayoutOrder=1,Parent=l.container})l.valueOdo=ai.new(l
+.window,l.valueHost,{textSize=15,alignment=Enum.HorizontalAlignment.Left,
+transparency=1,duration=0.28})l.valueOdo:snap(l:_format(l.value))end function ae
+._setMainHeight(l,m)if l._widthManaged then l.main.Size=UDim2.new(l.main.Size.X.
+Scale,l.main.Size.X.Offset,0,m)else l.main.Size=UDim2.new(1,-20,0,m)end end
+function ae._applyLayout(l)if l.minimal then return end l:_setMainHeight(74)l.
+container.AnchorPoint=Vector2.new(0,0)l.container.Position=UDim2.new(0,20,0,12)l
+.container.Size=UDim2.new(1,-40,0,18)l.containerLayout.FillDirection=Enum.
+FillDirection.Horizontal l.titleFlex.FlexMode=Enum.UIFlexMode.Fill l.valueHost.
+AutomaticSize=Enum.AutomaticSize.None l.valueHost.Size=UDim2.new(0.38,0,0,18)
+local m,n=l.window:Create('UISizeConstraint',{MinSize=Vector2.new(42,18),MaxSize
+=Vector2.new(110,18),Parent=l.valueHost}),l.valueHost:FindFirstChildOfClass
+'UIListLayout'if n then n.HorizontalAlignment=Enum.HorizontalAlignment.Right end
+l.track.AnchorPoint=Vector2.new(0.5,1)l.track.Position=UDim2.new(0.5,0,1,-14)l.
+track.Size=UDim2.new(1,-40,0,14)end function ae._format(l,m)local n=string.
+format('%.'..l._decimals..'f',m)if l.suffix~=''then return n..' '..l.suffix end
+return n end function ae._pillTravel(l)return math.max(l.track.AbsoluteSize.X,0)
+end function ae._renderProgress(l,m)local n=l.range[2]-l.range[1]local o=if n~=0
+then math.clamp((l.value-l.range[1])/n,0,1)else 0 local p=i(o)if m then ag.
+tweenService:Create(l.progress,m,{Size=p}):Play()else l.progress.Size=p end end
+function ae._updateFromMouse(l)local m=l:_pillTravel()if m<=0 then return end
+local n=k(ag.userInputService:GetMouseLocation().X,l.track.AbsolutePosition.X,m)
+local o=c(l.range,l.increment,l.range[1]+n*(l.range[2]-l.range[1]))if o~=l.value
+then l.value=o if l.valueOdo then l.valueOdo:snap(l:_format(o))end l._lastValue=
+o l:_renderProgress(f)l:_fireCallback(o)end end function ae._endDrag(l)if not l.
+dragging then return end l.dragging=false l:_setHeld(false)if l._dragConnection
+then l._dragConnection:Disconnect()l._dragConnection=nil end local m=l.range[2]-
+l.range[1]l.window:_siaUsed(l,'set',if m>0 then(l.value-l.range[1])/m else 0)l.
+window:_persist(l)end function ae._setHeld(l,m)if not m then l:_fireCallback(l.
+value)end local n=if m then h else g l._handleWidth=n.X ag.tweenService:Create(l
+.handle,e,{Size=UDim2.fromOffset(n.X,n.Y),BackgroundTransparency=if m then 0.7
+else 0}):Play()ag.tweenService:Create(l.handleStroke,e,{Transparency=if m then
+0.6 else 1}):Play()l:_renderProgress(e)end function ae._fireCallback(l,m)l.
+window:_runGuarded(l,l.callback,m,l.dragging==true)end function ae.Set(l,m,n)m=
+c(l.range,l.increment,m)l.value=m l.window:_controlChanged(l)if l.valueOdo then
+l.valueOdo:to(l:_format(m),m>=(l._lastValue or m))end l._lastValue=m l:
+_renderProgress(d)if not n then l:_fireCallback(m)l.window:_persist(l)end end
+local l=TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out,
+0,false,0.35)function ae._setShown(m,n,o)local p=m.window if n then p:
+_revealCommon(m,o)p:_reveal(m.track,{BackgroundTransparency=0},o)p:_reveal(m.
+progress,{BackgroundTransparency=0},o)p:_reveal(m.handle,{BackgroundTransparency
+=0},o)if m.valueOdo then m.valueOdo:reveal(0.3,o)end p:_reveal(m.progressGlow,{
+Transparency=math.max(0.55,p.theme.AccentGlow)},o,l)p:_reveal(m.handleGlow,{
+Transparency=0.8},o,l)else p:_hideCommon(m,o)p:_reveal(m.track,{
+BackgroundTransparency=1},o)p:_reveal(m.progress,{BackgroundTransparency=1},o)p:
+_reveal(m.handle,{BackgroundTransparency=1},o)if m.valueOdo then m.valueOdo:
+reveal(1,o)end p:_reveal(m.progressGlow,{Transparency=1},o,l)p:_reveal(m.
+handleGlow,{Transparency=1},o,l)end end function ae._refreshTheme(m)ag.
+tweenService:Create(m.progressGlow,TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum
+.EasingDirection.Out),{Transparency=math.max(0.55,m.window.theme.AccentGlow)}):
+Play()end function ae._minWidth(m)if m.minimal then return 100 end local n=40 if
+m.icon then n+=22 end n+=ah.textWidth(m.window.theme.Font,16,al.resolve(m.name))
+n+=12 n+=ah.textWidth(m.window.theme.Font,15,m:_format(m.value))return math.max(
+n,160)end aj(ae)ak(ae)return ae end)()end,[24]=function()local aa,ab,ac=a(24)
+local ad return(function(...)local ae={}ae.__index=ae ae.__type='Statistic'local
+af=ab.Parent.Parent.utility local ag,ah,ai,aj,ak,al,am=ac(af.variables),ac(af.
+functions),ac(af.odometer),ac(af.moveable),ac(af.constants),ac(af.locale),ac(af.
+log)local b,c,d,e=ak.statAccents,NumberSequence.new{NumberSequenceKeypoint.new(0
+,0.85),NumberSequenceKeypoint.new(1,0)},41,TweenInfo.new(0.6,Enum.EasingStyle.
+Exponential)local function f(g)return g.fill.Keypoints[1].Value end
+local function g(h)if h>0 then return string.format('+%.1f%%',h)elseif h<0 then
+return string.format('%.1f%%',h)else return'0%'end end local function h(i)if
+typeof(i)~='number'then return tostring(i)end local j=math.round(math.abs(i))
+local k=string.format('%.0f',j)local l=k:reverse():gsub('%d%d%d','%0,'):reverse(
+)if l:sub(1,1)==','then l=l:sub(2)end return if i<0 and j~=0 then'-'..l else l
+end local function i(j)local k=math.round(j)if k>0 then return'+'..h(k)elseif k<
+0 then return h(k)else return'0'end end function ae.new(j,k)k=if typeof(k)==
+'table'then k else{}local l=setmetatable({tab=assert(j,
 'Missing argument #1 (Tab expected)'),window=j.window,name=k.name or k.Name or
 'Statistic',icon=k.icon or k.Icon,description=k.description or k.Description,
 value=if(k.value or k.Value)~=nil then(k.value or k.Value)else 0,_hasValue=(k.
@@ -2662,7 +2665,8 @@ local aa,ab,ac=a(25)local ad return(function(...)local ae={}ae.__index=ae ae.
 __type='Tab'local af=ab.Parent.Parent.utility local ag,ah,ai,aj,ak,al,am,b=ac(af
 .variables),ac(af.ordering),ac(af.HapticEngine),ac(af.locale),ac(af.pageHeading)
 ,ac(ab.Parent.search),ac(ab.Parent.tabSelector),ac(af.tabMotion)local function c
-(d,e)for f,g in e do if g.__type=='Group'then c(d,g.elements)else if g.
+(d,e)for f,g in e do if g.__type=='Group'then if g._apolloDependencyDispose then
+g._apolloDependencyDispose()end c(d,g.elements)else if g.
 _apolloFeaturePanelGroup then c(d,{g._apolloFeaturePanelGroup})g.
 _apolloFeaturePanelGroup=nil end if g._apolloFeaturePanelDispose then g.
 _apolloFeaturePanelDispose()g._apolloFeaturePanelDispose=nil end d:
@@ -2748,14 +2752,15 @@ _register(ac(ab.Parent.input).new(f,g),'input')end function ae.CreateKeybind(f,g
 )return f:_register(ac(ab.Parent.keybind).new(f,g),'keybind')end function ae.
 CreateColorPicker(f,g)return f:_register(ac(ab.Parent.colorpicker).new(f,g),
 'colorpicker')end function ae.CreateGroup(f,g)return f:_register(ac(ab.Parent.
-group).new(f,g))end function ae._moveElement(f,g,h)local i=table.find(f.elements
-,g)if not i then return end table.remove(f.elements,i)h=math.clamp(h,1,#f.
-elements+1)table.insert(f.elements,h,g)for j,k in f.elements do ah(k,j*10)end
-end function ae.Remove(f)local g=f.window if g._searching then al.close(g,{
-showTabs=true,jumpTo=g.selectedTab and g.selectedTab.tabPage})end local h=table.
-find(g.tabs,f)if h then table.remove(g.tabs,h)end if g.selectedTab==f then g.
-selectedTab=nil for i,j in ipairs(g.tabs)do if not j.neglectSelector then j:
-Select()break end end end c(g,f.elements)for i,j in f.connections do g:
+group).new(f,g))end function ae.CreateDependencyBox(f)return ac(ab.Parent.Parent
+.utility.dependencyBox).new(f)end function ae._moveElement(f,g,h)local i=table.
+find(f.elements,g)if not i then return end table.remove(f.elements,i)h=math.
+clamp(h,1,#f.elements+1)table.insert(f.elements,h,g)for j,k in f.elements do ah(
+k,j*10)end end function ae.Remove(f)local g=f.window if g._searching then al.
+close(g,{showTabs=true,jumpTo=g.selectedTab and g.selectedTab.tabPage})end local
+h=table.find(g.tabs,f)if h then table.remove(g.tabs,h)end if g.selectedTab==f
+then g.selectedTab=nil for i,j in ipairs(g.tabs)do if not j.neglectSelector then
+j:Select()break end end end c(g,f.elements)for i,j in f.connections do g:
 Disconnect(j)end f.connections={}if f.topbarItem then g:DestroySubtree(f.
 topbarItem)end if f.pageTitle then g:DestroySubtree(f.pageTitle)f.pageTitle=nil
 end if f.tabPage then g:DestroySubtree(f.tabPage)end f.topbarItem=nil f.tabPage=
@@ -3216,20 +3221,20 @@ Play()end if c._apolloFeaturePanelGroup then c._apolloFeaturePanelGroup:
 _refreshTheme()end end function ae._minWidth(c)local d=90 if c.
 _apolloFeaturePanelGroup then d+=34 end if c.icon then d+=21 end d+=ah.
 textWidth(c.window.theme.Font,16,ak.resolve(c.name))return d end ai(ae)aj(ae)
-function ae.Set(c,d,e)local f=c.value~=d c.value=d if f then c:
-_animateIndicator()end if not e then c.window:_runGuarded(c,c.callback,c.value)c
-.window:_persist(c)end end return ae end)()end,[32]=function()local aa,ab,ac=a(
-32)local ad return(function(...)local ae=ab.Parent.Parent.utility local af,ag,ah
-,ai,aj,ak,al,am,b,c,d,e,f,g,h=ac(ae.image),ac(ae.functions),ac(ae.persistence),
-ac(ae.constants),ac(ae.locale),ac(ae.log),ac(ae.HapticEngine),ac(ae.windowSizing
-),ac(ae.layouts),ac(ab.Parent.chrome),ac(ab.Parent.search),ac(ab.Parent.sidebar)
-,ac(ae.variables),ab.Parent.Parent.themes,{}h.__index=h local i,j,k,l,m=
-TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),UDim2.
-fromOffset(185,50),UDim2.fromOffset(50,50),UDim2.new(0.5,0,0,20),UDim2.new(0.5,0
-,0,12)local n,o,p,q,r,s,t,u,v=UDim2.new(0.5,0,0,l.Y.Offset+j.Y.Offset+12),
-TweenInfo.new(0.2,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),320,41,0.55,
-0.55,0.04,8,2 local function w(x,y)local z=f.workspace.CurrentCamera return am.
-fit(z and z.ViewportSize,x,y)end local x,y={'TopLeftRadius','TopRightRadius',
+function ae.Set(c,d,e)local f=c.value~=d c.value=d c.window:_controlChanged(c)if
+f then c:_animateIndicator()end if not e then c.window:_runGuarded(c,c.callback,
+c.value)c.window:_persist(c)end end return ae end)()end,[32]=function()local aa,
+ab,ac=a(32)local ad return(function(...)local ae=ab.Parent.Parent.utility local
+af,ag,ah,ai,aj,ak,al,am,b,c,d,e,f,g,h=ac(ae.image),ac(ae.functions),ac(ae.
+persistence),ac(ae.constants),ac(ae.locale),ac(ae.log),ac(ae.HapticEngine),ac(ae
+.windowSizing),ac(ae.layouts),ac(ab.Parent.chrome),ac(ab.Parent.search),ac(ab.
+Parent.sidebar),ac(ae.variables),ab.Parent.Parent.themes,{}h.__index=h local i,j
+,k,l,m=TweenInfo.new(0.4,Enum.EasingStyle.Exponential,Enum.EasingDirection.Out),
+UDim2.fromOffset(185,50),UDim2.fromOffset(50,50),UDim2.new(0.5,0,0,20),UDim2.
+new(0.5,0,0,12)local n,o,p,q,r,s,t,u,v=UDim2.new(0.5,0,0,l.Y.Offset+j.Y.Offset+
+12),TweenInfo.new(0.2,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),320,41,
+0.55,0.55,0.04,8,2 local function w(x,y)local z=f.workspace.CurrentCamera return
+am.fit(z and z.ViewportSize,x,y)end local x,y={'TopLeftRadius','TopRightRadius',
 'BottomLeftRadius','BottomRightRadius'},(function()return(pcall(function()local
 x=Instance.new'UICorner'x.TopLeftRadius=UDim.new(0,1)x:Destroy()end))end)()
 local function z(A)return if A then b.sidebar else b.top end local A={
@@ -3275,65 +3280,66 @@ connections={},icon=I.icon or I.Icon,showName=I.showName or I.ShowName or
 .showIconOnly or I.ShowIconOnly or false,sidebarActions=I.sidebarActions or I.
 SidebarActions or false,profileText=I.profile or I.Profile,themeProperties={},
 localeProperties={},tabs={},tabSections={},tags={},selectedTab=nil,theme=H(I.
-theme or I.Theme),controls={},configuration=(function()local M=I.configuration
-or I.Configuration if not M then return{}end return{autoSave=M.autoSave or M.
-AutoSave,autoLoad=M.autoLoad or M.AutoLoad,fileName=M.fileName or M.FileName,
-customFolder=M.customFolder or M.CustomFolder}end)(),_settingsThemes=I.
-settingsThemes or I.SettingsThemes or{},_settingsInitialTheme=I.
-settingsInitialTheme or I.theme or I.Theme or'Default'},h)M.Flags=setmetatable({
-},{__index=function(N,O)local P=M.controls[O]return P and P.value end,__newindex
-=function(N,O,P)local Q=M.controls[O]if not Q then ak.warn("Rayfield: no flag '"
-..tostring(O).."' to set")return end Q:Set(P)end,__iter=function()local N return
-function()local O N,O=next(M.controls,N)if N then return N,O.value end return
-nil end end})M.settings={toggleKeybind=Enum.KeyCode.K,mouseOverride=true,
-keepOnScreen=true,welcomeToast=true,haptics=true,showProfile=false,
-usageAnalytics=true}M.screenGui=M:Create('ScreenGui',{Name=f.httpService:
-GenerateGUID(false),IgnoreGuiInset=true,ResetOnSpawn=false,Enabled=true,
-DisplayOrder=ai.displayOrder.window,ZIndexBehavior=Enum.ZIndexBehavior.Global,
-Parent=f.guiContainer})M.main=M:Create('Frame',{Name=M.name,ZIndex=1,AnchorPoint
-=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.fromOffset((M.
-size.X.Offset-50),0),BackgroundTransparency=1,Visible=false,Parent=M.screenGui},
-{BackgroundColor3={'WindowColor',C}})M.drag=ac(ab.Parent.drag).new(M)M.
-windowCorner=M:Create('UICorner',{Parent=M.main},{CornerRadius='CornerRoundness'
-})M.windowGradientOverlay=M:Create('Frame',{Name='WindowGradientOverlay',
-Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.
-fromRGB(255,255,255),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=1,Parent=
-M.main})M.windowGradientOverlayCorner=M:Create('UICorner',{Parent=M.
-windowGradientOverlay},{CornerRadius='CornerRoundness'})M.windowStroke=M:Create(
-'UIStroke',{Transparency=1,Parent=M.main},{Color='SurfaceStroke'})M.
-windowGradient=M:Create('UIGradient',{Rotation=135,Offset=Vector2.new(0,0),
-Parent=M.windowGradientOverlay},{Color={'AccentColor',function(N)return ag.
-toColorSequence(M.theme.WindowGradientColor or N)end},Transparency={
-'WindowColor',function()return M.theme.WindowGradientTransparency or
-NumberSequence.new(0)end}})M.bottomFade=M:Create('Frame',{BackgroundColor3=
-Color3.fromRGB(255,255,255),BorderSizePixel=0,AnchorPoint=Vector2.new(1,1),
-Position=UDim2.fromScale(1,1),Size=M.layout.fadeSize,ZIndex=ai.zIndex.bottomFade
-,BackgroundTransparency=1,Parent=M.main})M.bottomFadeCorner=M:_roundCorners(M.
-bottomFade,M.layout.fadeCorners)M.bottomFadeGradient=M:Create('UIGradient',{
-Rotation=270,Offset=Vector2.new(0,0.2),Transparency=M.layout.fadeTransparency,
-Parent=M.bottomFade},{Color={'WindowColor',function(N)return ColorSequence.new(
-ag.toColorSequence(N).Keypoints[1].Value)end}})M.topbar=M:Create('Frame',{
-BackgroundTransparency=1,Size=UDim2.new(1,0,0,M.layout.topbarHeight),Active=true
-,Parent=M.main})M.topContainer=M:Create('Frame',{Size=UDim2.new(0,300,0,24),
-Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.Y,AnchorPoint=
-Vector2.new(0,0.5),BackgroundTransparency=1,Parent=M.topbar})M.
-topContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,8),FillDirection=
-Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,
-HorizontalAlignment=Enum.HorizontalAlignment.Left,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=M.topContainer})M.titleContainer=M:Create('Frame',{Size=UDim2
-.fromOffset(50,24),Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.
-AutomaticSize.XY,AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,
-LayoutOrder=1,Parent=M.topContainer})M.titleContainerLayout=M:Create(
-'UIListLayout',{Padding=UDim.new(0,3),FillDirection=Enum.FillDirection.Vertical,
-VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=M.titleContainer})if M.name then M.title=M:Create('TextLabel'
-,{Text=aj.t(M.name),FontFace=f.brandFont(Enum.FontWeight.Medium),Size=UDim2.
-fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,
-TextSize=20,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,
-TextTransparency=1,Parent=M.titleContainer},{FontFace='Font',TextColor3=
-'TitlingColor'})end if M.icon then M.topbarIcon=M:Create('ImageLabel',{Image=M.
-icon,BackgroundTransparency=1,Size=UDim2.fromOffset(32,32),ImageTransparency=1,
-Parent=M.topContainer},{ImageColor3='TitlingColor'})end if M.subheading then M.
+theme or I.Theme),controls={},Toggles={},Options={},configuration=(function()
+local M=I.configuration or I.Configuration if not M then return{}end return{
+autoSave=M.autoSave or M.AutoSave,autoLoad=M.autoLoad or M.AutoLoad,fileName=M.
+fileName or M.FileName,customFolder=M.customFolder or M.CustomFolder}end)(),
+_settingsThemes=I.settingsThemes or I.SettingsThemes or{},_settingsInitialTheme=
+I.settingsInitialTheme or I.theme or I.Theme or'Default'},h)M.Flags=
+setmetatable({},{__index=function(N,O)local P=M.controls[O]return P and P.value
+end,__newindex=function(N,O,P)local Q=M.controls[O]if not Q then ak.warn(
+"Rayfield: no flag '"..tostring(O).."' to set")return end Q:Set(P)end,__iter=
+function()local N return function()local O N,O=next(M.controls,N)if N then
+return N,O.value end return nil end end})M.settings={toggleKeybind=Enum.KeyCode.
+K,mouseOverride=true,keepOnScreen=true,welcomeToast=true,haptics=true,
+showProfile=false,usageAnalytics=true}M.screenGui=M:Create('ScreenGui',{Name=f.
+httpService:GenerateGUID(false),IgnoreGuiInset=true,ResetOnSpawn=false,Enabled=
+true,DisplayOrder=ai.displayOrder.window,ZIndexBehavior=Enum.ZIndexBehavior.
+Global,Parent=f.guiContainer})M.main=M:Create('Frame',{Name=M.name,ZIndex=1,
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.
+fromOffset((M.size.X.Offset-50),0),BackgroundTransparency=1,Visible=false,Parent
+=M.screenGui},{BackgroundColor3={'WindowColor',C}})M.drag=ac(ab.Parent.drag).
+new(M)M.windowCorner=M:Create('UICorner',{Parent=M.main},{CornerRadius=
+'CornerRoundness'})M.windowGradientOverlay=M:Create('Frame',{Name=
+'WindowGradientOverlay',Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),
+BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=1,
+BorderSizePixel=0,ZIndex=1,Parent=M.main})M.windowGradientOverlayCorner=M:
+Create('UICorner',{Parent=M.windowGradientOverlay},{CornerRadius=
+'CornerRoundness'})M.windowStroke=M:Create('UIStroke',{Transparency=1,Parent=M.
+main},{Color='SurfaceStroke'})M.windowGradient=M:Create('UIGradient',{Rotation=
+135,Offset=Vector2.new(0,0),Parent=M.windowGradientOverlay},{Color={
+'AccentColor',function(N)return ag.toColorSequence(M.theme.WindowGradientColor
+or N)end},Transparency={'WindowColor',function()return M.theme.
+WindowGradientTransparency or NumberSequence.new(0)end}})M.bottomFade=M:Create(
+'Frame',{BackgroundColor3=Color3.fromRGB(255,255,255),BorderSizePixel=0,
+AnchorPoint=Vector2.new(1,1),Position=UDim2.fromScale(1,1),Size=M.layout.
+fadeSize,ZIndex=ai.zIndex.bottomFade,BackgroundTransparency=1,Parent=M.main})M.
+bottomFadeCorner=M:_roundCorners(M.bottomFade,M.layout.fadeCorners)M.
+bottomFadeGradient=M:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,0.2)
+,Transparency=M.layout.fadeTransparency,Parent=M.bottomFade},{Color={
+'WindowColor',function(N)return ColorSequence.new(ag.toColorSequence(N).
+Keypoints[1].Value)end}})M.topbar=M:Create('Frame',{BackgroundTransparency=1,
+Size=UDim2.new(1,0,0,M.layout.topbarHeight),Active=true,Parent=M.main})M.
+topContainer=M:Create('Frame',{Size=UDim2.new(0,300,0,24),Position=UDim2.new(0,
+25,0.5,0),AutomaticSize=Enum.AutomaticSize.Y,AnchorPoint=Vector2.new(0,0.5),
+BackgroundTransparency=1,Parent=M.topbar})M.topContainerLayout=M:Create(
+'UIListLayout',{Padding=UDim.new(0,8),FillDirection=Enum.FillDirection.
+Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,HorizontalAlignment=
+Enum.HorizontalAlignment.Left,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.
+topContainer})M.titleContainer=M:Create('Frame',{Size=UDim2.fromOffset(50,24),
+Position=UDim2.new(0,25,0.5,0),AutomaticSize=Enum.AutomaticSize.XY,AnchorPoint=
+Vector2.new(0,0.5),BackgroundTransparency=1,LayoutOrder=1,Parent=M.topContainer}
+)M.titleContainerLayout=M:Create('UIListLayout',{Padding=UDim.new(0,3),
+FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.
+VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=M.
+titleContainer})if M.name then M.title=M:Create('TextLabel',{Text=aj.t(M.name),
+FontFace=f.brandFont(Enum.FontWeight.Medium),Size=UDim2.fromOffset(50,20),
+AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=20,
+TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,
+Parent=M.titleContainer},{FontFace='Font',TextColor3='TitlingColor'})end if M.
+icon then M.topbarIcon=M:Create('ImageLabel',{Image=M.icon,
+BackgroundTransparency=1,Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent
+=M.topContainer},{ImageColor3='TitlingColor'})end if M.subheading then M.
 subtitle=M:Create('TextLabel',{Text=aj.t(M.subheading),Size=UDim2.fromOffset(50,
 12),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=12,
 TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,
@@ -3440,40 +3446,46 @@ _siaElement(J,K,L)if not J._sia then return end K._sia=J._sia:element(L,K.name,J
 description)end J:_siaState(K)end function h._siaUsed(J,K,L,M)if not J._sia or
 not K._sia then return end if type(M)=='boolean'then M=I[M]end J._sia:used(K.
 _sia,L,M)end function h._registerControl(J,K)if not K.flag or K.flag==''or K.
-forgetState then return end local L=K.flag if J.controls[L]then local M=2 while
-J.controls[L..M]do M+=1 end L=L..M ak.warn("Rayfield: duplicate config flag '"..
-K.flag.."', saving this one as '"..L..
+forgetState then J:_indexDependencyControl(K)return end local L=K.flag if J.
+controls[L]then local M=2 while J.controls[L..M]do M+=1 end L=L..M ak.warn(
+"Rayfield: duplicate config flag '"..K.flag.."', saving this one as '"..L..
 "'. Set a unique flag to keep it stable across sessions.")end K.flag=L J.
-controls[L]=K return L end function h._restoreLate(J,K)if not J._loadedConfig or
-not K.flag or K.forgetState then return end local L=J._loading J._loading=true
-ah.applyTo(K,J._loadedConfig[K.flag])J._loading=L end function h._siaState(J,K)
-if not J._sia or not K._sia then return end local L,M=(K._siaKind)if L=='toggle'
-then M=if K.value then 1 else 0 elseif L=='slider'and K.range then local N=K.
-range[2]-K.range[1]M=if N>0 then(K.value-K.range[1])/N else 0 end if M then J.
-_sia:state(K._sia,M)end end function h._persist(J,K)J:_siaState(K)if K.flag and
-not K.forgetState and J.configuration.autoSave and not J._loading then task.
-spawn(J.Save,J)end end function h._unregisterControl(J,K)if K.flag and J.
-controls[K.flag]==K then J.controls[K.flag]=nil end end function h._keybindUsing
-(J,K,L)if typeof(K)~='EnumItem'or K==Enum.KeyCode.Unknown then return nil end
-local function M(N)for O,P in N do if P.__type=='Group'then local Q=M(P.elements
-)if Q then return Q end else if P~=L and P.__type=='Keybind'and P.value==K then
-return P end if P._apolloFeaturePanelGroup then local Q=M(P.
-_apolloFeaturePanelGroup.elements)if Q then return Q end end end end return nil
-end for N,O in J.tabs do local P=M(O.elements)if P then return P end end return
-nil end function h.Notify(J,K)if J.unloaded then return end if not J.
-notifications then J.notifications=J:Create('Frame',{Name='Notifications',Size=
-UDim2.new(0,300,0,800),Position=UDim2.new(1,-20,1,-20),AnchorPoint=Vector2.new(1
-,1),BackgroundTransparency=1,Parent=J.screenGui})J:Create('UIListLayout',{
-FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=Enum.
-VerticalAlignment.Bottom,HorizontalAlignment=Enum.HorizontalAlignment.Center,
-SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,0),Parent=J.
-notifications})end return ac(ab.Parent.notification).new(J,K)end function h.
-Toast(J,K)if J.unloaded then return end K=if typeof(K)=='table'then K else{}
-local L=K.position or K.Position or'Top'local M=typeof(L)~='string'or L:lower()
-~='bottom'K.position=if M then'Top'else'Bottom'local N=if M then'_toastsTop'else
-'_toastsBottom'local O=J[N]if not O then O=J:Create('Frame',{Name='Toasts',Size=
-UDim2.new(0,p,1,-24),Position=if M then m else UDim2.new(0.5,0,1,-12),
-AnchorPoint=if M then Vector2.new(0.5,0)else Vector2.new(0.5,1),
+controls[L]=K J:_indexDependencyControl(K)return L end function h.
+_indexDependencyControl(J,K)local L=K.flag or K.name if not L then return end
+local M=if K.__type=='Toggle'then J.Toggles else J.Options M[L]=K K.
+_dependencyRegistry=M K._dependencyKey=L end function h._controlChanged(J,K)
+local L=J._apolloDependencyWatchers local M=L and L[K]if M then for N in pairs(M
+)do N:_evaluateDependencies()end end end function h._restoreLate(J,K)if not J.
+_loadedConfig or not K.flag or K.forgetState then return end local L=J._loading
+J._loading=true ah.applyTo(K,J._loadedConfig[K.flag])J._loading=L end function h
+._siaState(J,K)if not J._sia or not K._sia then return end local L,M=(K._siaKind
+)if L=='toggle'then M=if K.value then 1 else 0 elseif L=='slider'and K.range
+then local N=K.range[2]-K.range[1]M=if N>0 then(K.value-K.range[1])/N else 0 end
+if M then J._sia:state(K._sia,M)end end function h._persist(J,K)J:_siaState(K)if
+K.flag and not K.forgetState and J.configuration.autoSave and not J._loading
+then task.spawn(J.Save,J)end end function h._unregisterControl(J,K)if K.
+_dependencyRegistry and K._dependencyRegistry[K._dependencyKey]==K then K.
+_dependencyRegistry[K._dependencyKey]=nil end if K.flag and J.controls[K.flag]==
+K then J.controls[K.flag]=nil end end function h._keybindUsing(J,K,L)if typeof(K
+)~='EnumItem'or K==Enum.KeyCode.Unknown then return nil end local function M(N)
+for O,P in N do if P.__type=='Group'then local Q=M(P.elements)if Q then return Q
+end else if P~=L and P.__type=='Keybind'and P.value==K then return P end if P.
+_apolloFeaturePanelGroup then local Q=M(P._apolloFeaturePanelGroup.elements)if Q
+then return Q end end end end return nil end for N,O in J.tabs do local P=M(O.
+elements)if P then return P end end return nil end function h.Notify(J,K)if J.
+unloaded then return end if not J.notifications then J.notifications=J:Create(
+'Frame',{Name='Notifications',Size=UDim2.new(0,300,0,800),Position=UDim2.new(1,-
+20,1,-20),AnchorPoint=Vector2.new(1,1),BackgroundTransparency=1,Parent=J.
+screenGui})J:Create('UIListLayout',{FillDirection=Enum.FillDirection.Vertical,
+VerticalAlignment=Enum.VerticalAlignment.Bottom,HorizontalAlignment=Enum.
+HorizontalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.
+new(0,0),Parent=J.notifications})end return ac(ab.Parent.notification).new(J,K)
+end function h.Toast(J,K)if J.unloaded then return end K=if typeof(K)=='table'
+then K else{}local L=K.position or K.Position or'Top'local M=typeof(L)~='string'
+or L:lower()~='bottom'K.position=if M then'Top'else'Bottom'local N=if M then
+'_toastsTop'else'_toastsBottom'local O=J[N]if not O then O=J:Create('Frame',{
+Name='Toasts',Size=UDim2.new(0,p,1,-24),Position=if M then m else UDim2.new(0.5,
+0,1,-12),AnchorPoint=if M then Vector2.new(0.5,0)else Vector2.new(0.5,1),
 BackgroundTransparency=1,ZIndex=ai.zIndex.toast,Parent=J.screenGui})J:Create(
 'UIListLayout',{FillDirection=Enum.FillDirection.Vertical,VerticalAlignment=if M
 then Enum.VerticalAlignment.Top else Enum.VerticalAlignment.Bottom,
@@ -3776,13 +3788,13 @@ stroke,L,{Transparency=M.ElementStrokeTransparency,Color=M.ElementStroke}):Play(
 )f.tweenService:Create(K.title,L,{TextColor3=M.ContentColor}):Play()if K.
 hoverOverlay then f.tweenService:Create(K.hoverOverlay,L,{BackgroundTransparency
 =1}):Play()end end)end function h._runGuarded(J,K,L,...)if K.locked then J:
-_siaUsed(K,'dead')return end local M=table.pack(...)task.spawn(function()local N
-,O=pcall(function()return L(table.unpack(M,1,M.n))end)if not N and J._sia then J
-._sia:error(K._sia)end if N or K._errored then return end K._errored=true local
-P,Q=K.flashTarget or K.main,TweenInfo.new(0.25,Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out)f.tweenService:Create(P,Q,{BackgroundColor3=J.theme.
-ErrorColor}):Play()f.tweenService:Create(K.stroke,Q,{Color=J.theme.
-ErrorStrokeColor}):Play()if K.title then K.title.Text=aj.resolve
+_siaUsed(K,'dead')return end J:_controlChanged(K)local M=table.pack(...)task.
+spawn(function()local N,O=pcall(function()return L(table.unpack(M,1,M.n))end)if
+not N and J._sia then J._sia:error(K._sia)end if N or K._errored then return end
+K._errored=true local P,Q=K.flashTarget or K.main,TweenInfo.new(0.25,Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out)f.tweenService:Create(P,Q,{
+BackgroundColor3=J.theme.ErrorColor}):Play()f.tweenService:Create(K.stroke,Q,{
+Color=J.theme.ErrorStrokeColor}):Play()if K.title then K.title.Text=aj.resolve
 'Error, log recorded in console.'end ak.warn(`Rayfield encountered an error, with the callback for a {
 K.__type} component named '{K.name}':`)ak.print(O)task.wait(1)if K.title then K.
 title.Text=aj.resolve(K.name)end f.tweenService:Create(P,TweenInfo.new(0.4,Enum.
@@ -3843,30 +3855,31 @@ N in K do L[N]=true for O,P in N:GetDescendants()do L[P]=true end end local M=0
 for N=1,#J.instances do local O=J.instances[N]if L[O]then J.themeProperties[O]=
 nil J.localeProperties[O]=nil else M+=1 J.instances[M]=O end end for N=#J.
 instances,M+1,-1 do J.instances[N]=nil end for N,O in K do O:Destroy()end end
-function h.Unload(J)J.unloaded=true if J._settingsBlur then J._settingsBlur:
-Destroy()J._settingsBlur=nil end if J._sia then J._sia:window'close'end al.
-teardown()al.releaseContainer(J.screenGui)if J._liveTween then J._liveTween:
-Cancel()J._liveTween=nil end for K=#J.connections,1,-1 do J.connections[K]:
-Disconnect()end for K=#J.instances,1,-1 do J.instances[K]:Destroy()end table.
-clear(J.connections)table.clear(J.instances)table.clear(J.themeProperties)table.
-clear(J.localeProperties)table.clear(J.controls)table.clear(J.tabs)end return h
-end)()end,[34]=function()local aa,ab,ac=a(34)local ad return(function(...)return
-{WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),ShadowColor=Color3.
-fromRGB(12,6,22),ElementStroke=Color3.fromRGB(54,42,74),ElementGradient=
-ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(32,24,48)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(36,28,54))},ElementStrokeGradient=
-ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(72,58,104)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(88,72,124))},ElementStrokeHover=
-Color3.fromRGB(84,68,118),TabBackground=ColorSequence.new(Color3.fromRGB(54,42,
-80),Color3.fromRGB(34,26,52)),TabStroke=ColorSequence.new(Color3.fromRGB(88,70,
-128),Color3.fromRGB(54,42,80)),SliderBackground=Color3.fromRGB(46,36,68),
-SliderBackgroundHover=Color3.fromRGB(60,48,90),SliderProgress=ColorSequence.new(
-Color3.fromRGB(170,112,248),Color3.fromRGB(138,80,224)),AccentColor=Color3.
-fromRGB(168,110,246),AccentStroke=Color3.fromRGB(200,154,255),ToggleKnobOff=
-Color3.fromRGB(224,214,236),StatBackground=Color3.fromRGB(24,18,38),
-DropdownHighlight=Color3.fromRGB(168,110,246),NeutralButton=Color3.fromRGB(46,36
-,68),NeutralButtonHover=Color3.fromRGB(60,48,90),NeutralButtonStroke=Color3.
-fromRGB(140,116,190)}end)()end,[35]=function()local aa,ab,ac=a(35)local ad
+function h.Unload(J)J.unloaded=true for K,L in{J.Toggles,J.Options}do for M,N in
+pairs(L)do if N.window==J then L[M]=nil end end end if J._settingsBlur then J.
+_settingsBlur:Destroy()J._settingsBlur=nil end if J._sia then J._sia:window
+'close'end al.teardown()al.releaseContainer(J.screenGui)if J._liveTween then J.
+_liveTween:Cancel()J._liveTween=nil end for K=#J.connections,1,-1 do J.
+connections[K]:Disconnect()end for K=#J.instances,1,-1 do J.instances[K]:
+Destroy()end table.clear(J.connections)table.clear(J.instances)table.clear(J.
+themeProperties)table.clear(J.localeProperties)table.clear(J.controls)table.
+clear(J.tabs)end return h end)()end,[34]=function()local aa,ab,ac=a(34)local ad
+return(function(...)return{WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),
+ShadowColor=Color3.fromRGB(12,6,22),ElementStroke=Color3.fromRGB(54,42,74),
+ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(32,
+24,48)),ColorSequenceKeypoint.new(1,Color3.fromRGB(36,28,54))},
+ElementStrokeGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.
+fromRGB(72,58,104)),ColorSequenceKeypoint.new(1,Color3.fromRGB(88,72,124))},
+ElementStrokeHover=Color3.fromRGB(84,68,118),TabBackground=ColorSequence.new(
+Color3.fromRGB(54,42,80),Color3.fromRGB(34,26,52)),TabStroke=ColorSequence.new(
+Color3.fromRGB(88,70,128),Color3.fromRGB(54,42,80)),SliderBackground=Color3.
+fromRGB(46,36,68),SliderBackgroundHover=Color3.fromRGB(60,48,90),SliderProgress=
+ColorSequence.new(Color3.fromRGB(170,112,248),Color3.fromRGB(138,80,224)),
+AccentColor=Color3.fromRGB(168,110,246),AccentStroke=Color3.fromRGB(200,154,255)
+,ToggleKnobOff=Color3.fromRGB(224,214,236),StatBackground=Color3.fromRGB(24,18,
+38),DropdownHighlight=Color3.fromRGB(168,110,246),NeutralButton=Color3.fromRGB(
+46,36,68),NeutralButtonHover=Color3.fromRGB(60,48,90),NeutralButtonStroke=Color3
+.fromRGB(140,116,190)}end)()end,[35]=function()local aa,ab,ac=a(35)local ad
 return(function(...)return{WindowColor=ColorSequence.new(Color3.fromRGB(0,0,0)),
 ShadowColor=Color3.fromRGB(6,8,20),ElementStroke=Color3.fromRGB(44,52,82),
 ElementGradient=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(26,
@@ -4050,41 +4063,62 @@ stroke=ColorSequence.new(Color3.fromRGB(248,250,252),Color3.fromRGB(205,210,216)
 1500,drag=1000,toast=2000,toastContent=2001,restoreContent=100001,
 restoreInteract=100002}ae.displayOrder={window=99999,banner=100000,popup=100001}
 return ae end)()end,[46]=function()local aa,ab,ac=a(46)local ad return(function(
-...)local ae={}function ae.apply(af,ag,ah)ag.BackgroundColor3=Color3.new(1,1,1)
-af:Create('UICorner',{Parent=ag},{CornerRadius='GroupboxCornerRadius'})af:
-Create('UIGradient',{Rotation=270,Parent=ag},{Color='ElementGradient'})local ai=
-af:Create('UIStroke',{Color=Color3.new(1,1,1),Thickness=1,Transparency=ah or 0,
-Parent=ag})af:Create('UIGradient',{Rotation=270,Parent=ai},{Color=
-'ElementStrokeGradient'})return ai end return ae end)()end,[47]=function()local
-aa,ab,ac=a(47)local ad return(function(...)local ae={}function ae.itemFromValue(
-af,ag)local ah,ai=pcall(function()return af:FromValue(ag)end)if ah and ai then
-return ai end local aj,ak=pcall(function()return af:GetEnumItems()end)if not aj
-then return nil end for al,am in ak do if am.Value==ag then return am end end
-return nil end return ae end)()end,[48]=function()local aa,ab,ac=a(48)local ad
-return(function(...)local ae,af,ag,ah,ai,aj,ak,al=ac(ab.Parent.elementSurface),
-ac(ab.Parent.variables),ac(ab.Parent.image),ac(ab.Parent.constants),ac(ab.Parent
-.Parent.components.group),ac(ab.Parent.Parent.components.action),{},200
-local function am(b,c,d)return b:Create('ImageLabel',{Name='Gear',Image='cog',
-BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
-fromScale(0.5,0.5),Size=UDim2.fromOffset(19,19),BorderSizePixel=0,ZIndex=d,
-Parent=c},{ImageColor3='ContentColor'})end local function b(c)while c and c.tab
-do c=c.tab end return c end local function c(d)if d._apolloFeaturePanels then
-return d._apolloFeaturePanels end local e={buttons=setmetatable({},{__mode='k'})
-}d._apolloFeaturePanels=e local f=d:Create('Frame',{Name='FeaturePanel',
-AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-10,0,10),Size=UDim2.new(0.49,
-0,1,-20),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Visible=false,
-Active=true,ZIndex=al,Parent=d.main})d._apolloFeaturePanelFrame=f ae.apply(d,f)d
-:Create('UISizeConstraint',{MaxSize=Vector2.new(420,10000),Parent=f})local g,h,i
-,j=d:Create('ImageLabel',{Name='FeatureIcon',Image='cog',BackgroundTransparency=
-1,Position=UDim2.fromOffset(16,20),Size=UDim2.fromOffset(24,24),Parent=f},{
-ImageColor3='TitlingColor'}),d:Create('TextLabel',{Name='Title',Text='',TextSize
-=17,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd
-,BackgroundTransparency=1,Position=UDim2.fromOffset(50,10),Size=UDim2.new(1,-94,
-0,25),Parent=f},{TextColor3='TitlingColor',FontFace='Font'}),d:Create(
-'TextLabel',{Name='Subtitle',Text='',TextSize=13,TextXAlignment=Enum.
-TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,BackgroundTransparency=
-1,Position=UDim2.fromOffset(50,34),Size=UDim2.new(1,-94,0,20),Parent=f},{
-TextColor3='PlaceholderColor',FontFace='Font'}),aj.new(d,{name=
+...)local ae={}local function af(ag)if ag.__type=='Dropdown'then return ag:
+_callbackValue()end return ag.value end local function ag(ah,ai)if type(ai)==
+'function'then local aj,ak=pcall(ai,ah)return aj and ak==true end if type(ah)==
+'table'then if type(ai)~='table'then return table.find(ah,ai)~=nil end if#ah~=#
+ai then return false end for aj,ak in ipairs(ai)do if not table.find(ah,ak)then
+return false end end return true end return ah==ai end function ae.new(ah)local
+ai,aj=ah.window,ah:CreateGroup{direction='column'}local ak=ai.
+_apolloDependencyWatchers if not ak then ak=setmetatable({},{__mode='k'})ai.
+_apolloDependencyWatchers=ak end local al={}local function am()for b,c in
+ipairs(al)do local d=ak[c[1] ]if d then d[aj]=nil end end end function aj.
+_evaluateDependencies(b)local c=b._apolloSubtabVisible~=false for d,e in ipairs(
+al)do if not ag(af(e[1]),e[2])then c=false break end end b.main.Visible=c end
+function aj.SetupDependencies(b,c)assert(type(c)=='table',
+'SetupDependencies expects a list of {control, value} pairs')local d={}for e,f
+in ipairs(c)do local g=type(f)=='table'and f[1]assert(type(g)=='table'and g.
+window==ai,'Dependency controls must belong to this window')table.insert(d,{g,f[
+2]})end am()al=d for e,f in ipairs(al)do local g=f[1]local h=ak[g]if not h then
+h=setmetatable({},{__mode='k'})ak[g]=h end h[b]=true end b:
+_evaluateDependencies()return b end aj._apolloDependencyDispose=am aj.
+_apolloDependencyBox=true aj.main.Name='DependencyBox'aj.main.Visible=false
+return aj end return ae end)()end,[47]=function()local aa,ab,ac=a(47)local ad
+return(function(...)local ae={}function ae.apply(af,ag,ah)ag.BackgroundColor3=
+Color3.new(1,1,1)af:Create('UICorner',{Parent=ag},{CornerRadius=
+'GroupboxCornerRadius'})af:Create('UIGradient',{Rotation=270,Parent=ag},{Color=
+'ElementGradient'})local ai=af:Create('UIStroke',{Color=Color3.new(1,1,1),
+Thickness=1,Transparency=ah or 0,Parent=ag})af:Create('UIGradient',{Rotation=270
+,Parent=ai},{Color='ElementStrokeGradient'})return ai end return ae end)()end,[
+48]=function()local aa,ab,ac=a(48)local ad return(function(...)local ae={}
+function ae.itemFromValue(af,ag)local ah,ai=pcall(function()return af:FromValue(
+ag)end)if ah and ai then return ai end local aj,ak=pcall(function()return af:
+GetEnumItems()end)if not aj then return nil end for al,am in ak do if am.Value==
+ag then return am end end return nil end return ae end)()end,[49]=function()
+local aa,ab,ac=a(49)local ad return(function(...)local ae,af,ag,ah,ai,aj,ak,al=
+ac(ab.Parent.elementSurface),ac(ab.Parent.variables),ac(ab.Parent.image),ac(ab.
+Parent.constants),ac(ab.Parent.Parent.components.group),ac(ab.Parent.Parent.
+components.action),{},200 local function am(b,c,d)return b:Create('ImageLabel',{
+Name='Gear',Image='cog',BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5
+),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromOffset(19,19),BorderSizePixel
+=0,ZIndex=d,Parent=c},{ImageColor3='ContentColor'})end local function b(c)while
+c and c.tab do c=c.tab end return c end local function c(d)if d.
+_apolloFeaturePanels then return d._apolloFeaturePanels end local e={buttons=
+setmetatable({},{__mode='k'})}d._apolloFeaturePanels=e local f=d:Create('Frame',
+{Name='FeaturePanel',AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-10,0,10)
+,Size=UDim2.new(0.49,0,1,-20),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel
+=0,Visible=false,Active=true,ZIndex=al,Parent=d.main})d._apolloFeaturePanelFrame
+=f ae.apply(d,f)d:Create('UISizeConstraint',{MaxSize=Vector2.new(420,10000),
+Parent=f})local g,h,i,j=d:Create('ImageLabel',{Name='FeatureIcon',Image='cog',
+BackgroundTransparency=1,Position=UDim2.fromOffset(16,20),Size=UDim2.fromOffset(
+24,24),Parent=f},{ImageColor3='TitlingColor'}),d:Create('TextLabel',{Name=
+'Title',Text='',TextSize=17,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate
+=Enum.TextTruncate.AtEnd,BackgroundTransparency=1,Position=UDim2.fromOffset(50,
+10),Size=UDim2.new(1,-94,0,25),Parent=f},{TextColor3='TitlingColor',FontFace=
+'Font'}),d:Create('TextLabel',{Name='Subtitle',Text='',TextSize=13,
+TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,
+BackgroundTransparency=1,Position=UDim2.fromOffset(50,34),Size=UDim2.new(1,-94,0
+,20),Parent=f},{TextColor3='PlaceholderColor',FontFace='Font'}),aj.new(d,{name=
 'Close feature panel',icon=ah.icons.close,callback=function()e:Close()end})j.
 action.Parent=f j.action.AnchorPoint=Vector2.new(1,0)j.action.Position=UDim2.
 new(1,-15,0,17)j.action.ZIndex=al+11 j.iconLabel.ZIndex=al+12 j.iconLabel.
@@ -4206,7 +4240,7 @@ ipairs(h)do local l,m=i:AddPanelTab(k.Name or k.name or'Options',k.Icon or k.
 icon,k.Description or k.description),k.Build or k.build if type(m)=='function'
 then m(l)end end end return d end function ak.forFeature(d)local e=if type(d)==
 'table'then table.clone(d)else{}e.Panel=e.Panel or e.panel or true return e end
-return ak end)()end,[49]=function()local aa,ab,ac=a(49)local ad return(function(
+return ak end)()end,[50]=function()local aa,ab,ac=a(50)local ad return(function(
 ...)local ae,af=ac(ab.Parent.services),{}local ag=ae.getService'RunService':
 IsStudio()local ah=not ag and typeof(writefile)=='function'and typeof(readfile)
 =='function'and typeof(isfile)=='function'and typeof(isfolder)=='function'and
@@ -4251,22 +4285,22 @@ appendfile(ai,aj)local ak=if af.isfile(ai)then af.readfile(ai)else nil af.
 writefile(ai,if ak then ak..aj else aj)end end function af.ensureFolder(ai)if
 not af.isfolder(ai)then af.makefolder(ai)end end function af.ensureDir(ai)local
 aj=''for ak in string.gmatch(ai,'[^/]+')do aj=if aj==''then ak else aj..'/'..ak
-if not af.isfolder(aj)then af.makefolder(aj)end end end return af end)()end,[50]
-=function()local aa,ab,ac=a(50)local ad return(function(...)local ae,af,ag,ah=
+if not af.isfolder(aj)then af.makefolder(aj)end end end return af end)()end,[51]
+=function()local aa,ab,ac=a(51)local ad return(function(...)local ae,af,ag,ah=
 ac(ab.Parent.filesystem),ac(ab.Parent.path),'Rayfield',{}ah.__index=ah function
 ah.new(ai)local aj=ai or ag local ak=(setmetatable({root=aj,assets=aj..'/Assets'
 },ah))pcall(ae.ensureFolder,ak.root)pcall(ae.ensureFolder,ak.assets)return ak
 end function ah.getPath(ai,aj)return af.join(ai.root,aj)end function ah.
 getAssetsFolder(ai,aj)if aj then local ak=af.join(ai.assets,aj)pcall(ae.
 ensureFolder,ak)return ak end return ai.assets end function ah.getRootFolder(ai)
-return ai.root end return ah end)()end,[51]=function()local aa,ab,ac=a(51)local
+return ai.root end return ah end)()end,[52]=function()local aa,ab,ac=a(52)local
 ad return(function(...)local ae,af,ag={},2166136261,16777619 local function ah(
 ai)local aj=af for ak=1,#ai do aj=bit32.bxor(aj,string.byte(ai,ak))local al=aj%
 65536 local am=(aj-al)/65536 aj=(((am*ag)%65536)*65536+al*ag)%4294967296 end
 return aj end function ae.deriveFlagFromName(ai)local aj=ai:gsub('(%S+)',
 function(aj)return aj:sub(1,1):upper()..aj:sub(2,-1)end):gsub('[^%w]','')if aj==
 ''and ai~=''then return string.format('Flag%08x',ah(ai))end return aj end return
-ae end)()end,[52]=function()local aa,ab,ac=a(52)local ad return(function(...)
+ae end)()end,[53]=function()local aa,ab,ac=a(53)local ad return(function(...)
 local ae=ac(ab.Parent.services)local af,ag,ah,ai,aj,ak=ae.getService
 'HttpService',ae.getService'RunService',ac(ab.Parent.filesystem),ac(ab.Parent.
 assetResolver),ac(ab.Parent.log),ac(ab.Parent.path)local function al(am)local b,
@@ -4350,12 +4384,12 @@ resume(C,A)end end return A end function b.resolve(j,k)local l=h(k)if not l then
 return nil end local m=j.fontCache if m then local n=m[l]if n then if j._debug
 then aj.print('Resolved font for id: '..tostring(l))end for o,p in pairs(n.
 variants or{})do return p end end end return nil end function b.getFontFromId(j,
-k)return j:resolve(k)end return b end)()end,[53]=function()local aa,ab,ac=a(53)
+k)return j:resolve(k)end return b end)()end,[54]=function()local aa,ab,ac=a(54)
 local ad return(function(...)local ae,af,ag,ah={},ac(ab.Parent.textMetrics),ac(
 ab.Parent.colors),ac(ab.Parent.flagNames)ae.textWidth=af.textWidth ae.textHeight
 =af.textHeight ae.deriveFlagFromName=ah.deriveFlagFromName ae.contrastColor=ag.
 contrastColor ae.toColorSequence=ag.toColorSequence ae.contrastText=ag.
-contrastText return ae end)()end,[54]=function()local aa,ab,ac=a(54)local ad
+contrastText return ae end)()end,[55]=function()local aa,ab,ac=a(55)local ad
 return(function(...)local ae,af,ag,ah=ac(ab.Parent.network),ac(ab.Parent.log),
 ac(ab.Parent.runtime),{}ah.period=300 ah.giveUpAfter=3 local ai={}ah.base=
 'https://www.sentivel.com/api/heartbeat/'local aj={['sentivel.com']=true,[
@@ -4399,7 +4433,7 @@ i]==j and b()do local l,m=pcall(h,i)k=if l and m==404 then k+1 else 0 if k>=ah.
 giveUpAfter then af.warn
 [[Rayfield: Sentivel doesn't recognise this heartbeat, so pings have stopped. Check the ping URL.]]
 break end f.wait(ah.period)end if ai[i]==j then ai[i]=nil end end)return true
-end return ah end)()end,[55]=function()local aa,ab,ac=a(55)local ad return(
+end return ah end)()end,[56]=function()local aa,ab,ac=a(56)local ad return(
 function(...)local ae,af,ag=ac(ab.Parent.imageCache),ac(ab.Parent.lucide),ac(ab.
 Parent.variables)local ah,ai,aj={},{home='house',['globe-2']='globe',smile=
 'face-slightly-smiling',history='rotate-ccw'},{}for ak,al in ipairs(af.Icons)do
@@ -4434,8 +4468,8 @@ end end local e if type(d)=='number'then e=d elseif type(d)=='string'then e=
 tonumber(string.match(d,'^rbxassetid://(%d+)$'))end local f=if e then ah.
 rewrites[e]else nil if f then return f end if ag.secureMode then return c(d)end
 if type(d)=='number'then return'rbxassetid://'..d end if type(d)=='string'then
-return d end return c(d)end return ah end)()end,[56]=function()local aa,ab,ac=a(
-56)local ad return(function(...)local ae,af,ag,ah=ac(ab.Parent.filesystem),ac(ab
+return d end return c(d)end return ah end)()end,[57]=function()local aa,ab,ac=a(
+57)local ad return(function(...)local ae,af,ag,ah=ac(ab.Parent.filesystem),ac(ab
 .Parent.path),ac(ab.Parent.variables),ac(ab.Parent.constants)local ai,aj,ak,al,
 am,b,c,d={},ag.fileSystemManager:getRootFolder(),ag.fileSystemManager:
 getAssetsFolder(),ag.assetResolver,
@@ -4474,7 +4508,7 @@ if p and type(q)=='string'then return q end end if l[m]then return''end local p=
 k[m]if p then if n then table.insert(p,n)end return''end if n then k[m]={n}task.
 spawn(function()local q,r=j(m),k[m]k[m]=nil if not q then l[m]=true return end
 if r then for s,t in r do pcall(t,q)end end end)end return''end return ai end)()
-end,[57]=function()local aa,ab,ac=a(57)local ad return(function(...)local ae,af=
+end,[58]=function()local aa,ab,ac=a(58)local ad return(function(...)local ae,af=
 {},64 local ag,ah,ai=af-1,38,3 ae.top={mode='top',topbarHeight=af,chromeHeight=
 ag+ah+ai,tabStripTop=ag,tabStripHeight=ah,tabPageLeftInset=10,tabPageRightInset=
 10,elementSectionInset=40,pageDirection=Enum.FillDirection.Horizontal,fadeSize=
@@ -4495,8 +4529,8 @@ NumberSequence.new{NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(
 function ae.get(aj)if aj=='sidebar'then return ae.sidebar elseif aj=='top'then
 return ae.top end return nil end function ae.railWidthFor(aj,ak)if aj.mode~=
 'sidebar'then return 0 end local al=(aj.railWidth)if ak<((aj.railCollapseBelow))
-then return(aj.railCollapsedWidth)end return al end return ae end)()end,[58]=
-function()local aa,ab,ac=a(58)local ad return(function(...)local ae,af,ag=ac(ab.
+then return(aj.railCollapsedWidth)end return al end return ae end)()end,[59]=
+function()local aa,ab,ac=a(59)local ad return(function(...)local ae,af,ag=ac(ab.
 Parent.variables),ac(ab.Parent.log),{}ag.strings={}ag.current='en'ag.translator=
 nil local ah={}local function ai(aj)return string.match(aj,'^(%a+)')or aj end
 function ag.t(aj)if type(aj)~='string'or aj==''then return aj end return{[ah]=aj
@@ -4514,18 +4548,18 @@ ak}' translation, entries must be string to string.`)end end end end end
 function ag.setActive(aj)ag.current=if type(aj)=='string'and aj~=''then string.
 lower(aj)else'en'return ag.current end function ag.detect()local aj=ae.
 localizationService.RobloxLocaleId if type(aj)=='string'and aj~=''then return
-string.lower(aj)end return'en'end return ag end)()end,[59]=function()local aa,ab
-,ac=a(59)local ad return(function(...)local function ae(af)local ag=af function
+string.lower(aj)end return'en'end return ag end)()end,[60]=function()local aa,ab
+,ac=a(60)local ad return(function(...)local function ae(af)local ag=af function
 ag.Lock(ah,ai)ah.window:_setElementLocked(ah,true,ai)end function ag.Unlock(ah)
 ah.window:_setElementLocked(ah,false)end function ag.IsLocked(ah)return ah.
-locked==true end return af end return ae end)()end,[60]=function()local aa,ab,ac
-=a(60)local ad return(function(...)local ae,af=ac(ab.Parent.runtime),{}
+locked==true end return af end return ae end)()end,[61]=function()local aa,ab,ac
+=a(61)local ad return(function(...)local ae,af=ac(ab.Parent.runtime),{}
 local function ag()return ae.secureMode end local ah,ai=ag function af.
 setSecureModeSource(aj)ah=if type(aj)=='function'then aj else ag end function af
 .setSuppressPredicate(aj)ai=if type(aj)=='function'then aj else nil end
 local function aj()if ai and ai()then return true end return ah()end function af
 .warn(...)if aj()then return end warn(...)end function af.print(...)if aj()then
-return end print(...)end return af end)()end,[61]=function()local aa,ab,ac=a(61)
+return end print(...)end return af end)()end,[62]=function()local aa,ab,ac=a(62)
 local ad return(function(...)local ae={}local function af(...)for ag=1,select(
 '#',...)do if typeof((select(ag,...)))~='function'then return false end end
 return true end local function ag(ah,ai)for aj,ak in ai do if ah[aj]then
@@ -5971,19 +6005,19 @@ local l,m=math.huge,j for n,o in f do local p=math.abs(j-n)if p<l then l=p m=n
 end end local n,o=(f[m][k])if n then o=o or{}ag(o,{IconName=i,Url=e[n[1] ],
 ImageRectSize=Vector2.new(n[2][1],n[2][2]),ImageRectOffset=Vector2.new(n[3][1],n
 [3][2])})end local p=g[i]if p and h then o=o or{}ag(o,{FontFace=h,Text=i})end
-return o end if h then ae.GetFontAsset=ae.GetAsset end return ae end)()end,[62]=
-function()local aa,ab,ac=a(62)local ad return(function(...)local function ae(af)
+return o end if h then ae.GetFontAsset=ae.GetAsset end return ae end)()end,[63]=
+function()local aa,ab,ac=a(63)local ad return(function(...)local function ae(af)
 local ag=af function ag.MoveTo(ah,ai)ah.tab:_moveElement(ah,ai)end function ag.
 MoveToTop(ah)ah.tab:_moveElement(ah,1)end function ag.MoveToBottom(ah)ah.tab:
 _moveElement(ah,#ah.tab.elements)end function ag.MoveUp(ah)local ai=table.find(
 ah.tab.elements,ah)if ai then ah.tab:_moveElement(ah,ai-1)end end function ag.
 MoveDown(ah)local ai=table.find(ah.tab.elements,ah)if ai then ah.tab:
-_moveElement(ah,ai+1)end end return af end return ae end)()end,[63]=function()
-local aa,ab,ac=a(63)local ad return(function(...)local ae={}ae.__index=ae
+_moveElement(ah,ai+1)end end return af end return ae end)()end,[64]=function()
+local aa,ab,ac=a(64)local ad return(function(...)local ae={}ae.__index=ae
 function ae.getRequestFn(af)af=af or getfenv()return af.request or af.
 http_request or(af.http and af.http.request)or(af.syn and af.syn.request)or(af.
-fluxus and af.fluxus.request)end return ae end)()end,[64]=function()local aa,ab,
-ac=a(64)local ad return(function(...)local ae=ac(ab.Parent.variables)local af,ag
+fluxus and af.fluxus.request)end return ae end)()end,[65]=function()local aa,ab,
+ac=a(65)local ad return(function(...)local ae=ac(ab.Parent.variables)local af,ag
 =ae.textService,{}ag.__index=ag local ah=20 local function ai(aj,ak,al)local am=
 Instance.new'GetTextBoundsParams'am.Text=al am.Font=aj am.Size=ak am.Width=math.
 huge local b,c=pcall(af.GetTextBoundsAsync,af,am)return if b then c else Vector2
@@ -6049,10 +6083,10 @@ function ag.reveal(am,b,c,d)am.transparency=b for e,f in am.slots do if f.static
 and f.static.Visible then am.window:_reveal(f.static,{TextTransparency=b},c,d)
 end if f.reel then for g,h in f.reel.strip:GetChildren()do if h:IsA'TextLabel'
 then am.window:_reveal(h,{TextTransparency=b},c,d)end end end end end return ag
-end)()end,[65]=function()local aa,ab,ac=a(65)local ad return(function(...)
+end)()end,[66]=function()local aa,ab,ac=a(66)local ad return(function(...)
 local function ae(af,ag)af.main.LayoutOrder=ag if af.descriptor then af.
-descriptor.main.LayoutOrder=ag+1 end end return ae end)()end,[66]=function()
-local aa,ab,ac=a(66)local ad return(function(...)local ae={}local function af(ag
+descriptor.main.LayoutOrder=ag+1 end end return ae end)()end,[67]=function()
+local aa,ab,ac=a(67)local ad return(function(...)local ae={}local function af(ag
 )while ag and ag.__type=='Group'do ag=ag.tab end return ag end local function ag
 (ah)return string.lower((tostring(ah or''):match'^%s*(.-)%s*$'))end function ae.
 matches(ah,ai)local aj=af(ah)if not aj or not aj.window or aj.window.layout.mode
@@ -6065,7 +6099,7 @@ return false end function ae.collapse(ah,ai)if not ae.matches(ah,ai)then return
 false end ai._isTabHeading=true if ai.main then ai.main.Visible=false local aj=
 ai.main.Size ai.main.Size=UDim2.new(aj.X.Scale,aj.X.Offset,0,0)ai.main.
 AutomaticSize=Enum.AutomaticSize.None end return true end return ae end)()end,[
-67]=function()local aa,ab,ac=a(67)local ad return(function(...)local ae={}
+68]=function()local aa,ab,ac=a(68)local ad return(function(...)local ae={}
 function ae.join(af,ag)if not ag or ag==''then return af end return af..'/'..ag
 end local function af(ag)local ah repeat ah=ag ag=ag:gsub('%.%.','')until ag==ah
 return ag end function ae.sanitizeFolder(ag)local ah=tostring(ag):gsub('\\','/')
@@ -6075,12 +6109,12 @@ function ae.sanitizeFile(ag)local ah=tostring(ag):gsub('[/\\]',''):gsub(
 match'[^/\\]+$'or tostring(ag)end function ae.stripExtension(ag,ah)if ah and ah
 ~=''then local ai=tostring(ag)if ai:sub(-#ah)==ah then return ai:sub(1,-#ah-1)
 end return ai end local ai=tostring(ag):match'^(.+)%.%w+$'return ai or tostring(
-ag)end return ae end)()end,[68]=function()local aa,ab,ac=a(68)local ad return(
+ag)end return ae end)()end,[69]=function()local aa,ab,ac=a(69)local ad return(
 function(...)local ae,af,ag={},ac(ab.Parent.persistenceConfig),ac(ab.Parent.
 persistenceSettings)ae.getPath=af.getPath ae.save=af.save ae.load=af.load ae.
 applyTo=af.applyTo ae.list=af.list ae.delete=af.delete ae.getSettingsPath=ag.
 getSettingsPath ae.saveSettings=ag.saveSettings ae.loadSettings=ag.loadSettings
-return ae end)()end,[69]=function()local aa,ab,ac=a(69)local ad return(function(
+return ae end)()end,[70]=function()local aa,ab,ac=a(70)local ad return(function(
 ...)local ae,af,ag,ah,ai,aj,ak=ac(ab.Parent.variables),ac(ab.Parent.filesystem),
 ac(ab.Parent.log),ac(ab.Parent.path),ac(ab.Parent.persistencePaths),ac(ab.Parent
 .persistenceWrite),{}function ak.getPath(al,am)return ai.getConfigPath(al,am)end
@@ -6126,8 +6160,8 @@ stripExtension(i,'.rfld')if j and j~=''and not j:find
 return d end function ak.delete(b,c)if type(c)~='string'or c==''then return
 false end local d,e=ak.getPath(b,c)if not e then return false end if typeof(af.
 isfile)~='function'or not af.isfile(e)then return false end pcall(af.delfile,aj.
-tempPathFor(e))return(pcall(af.delfile,e))end return ak end)()end,[70]=function(
-)local aa,ab,ac=a(70)local ad return(function(...)local ae,af,ag=ac(ab.Parent.
+tempPathFor(e))return(pcall(af.delfile,e))end return ak end)()end,[71]=function(
+)local aa,ab,ac=a(71)local ad return(function(...)local ae,af,ag=ac(ab.Parent.
 variables),ac(ab.Parent.path),{}function ag.getConfigPath(ah,ai)local aj=ae.
 fileSystemManager:getPath'Configurations'if ah.configuration.customFolder then
 aj=af.join(aj,af.sanitizeFolder(ah.configuration.customFolder))end if ai~=nil
@@ -6136,8 +6170,8 @@ join(aj,ak..'.rfld')end local ak=af.sanitizeFile(ah.configuration.fileName or ah
 .name)if ak==''then ak=af.sanitizeFile(ah.name)end if ak==''then ak=
 'Configuration'end return aj,af.join(aj,ak..'.rfld')end function ag.
 getSettingsPath()local ah=ae.fileSystemManager:getPath'Settings'return ah,af.
-join(ah,'rayfield.rfld')end return ag end)()end,[71]=function()local aa,ab,ac=a(
-71)local ad return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent.variables),
+join(ah,'rayfield.rfld')end return ag end)()end,[72]=function()local aa,ab,ac=a(
+72)local ad return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent.variables),
 ac(ab.Parent.filesystem),ac(ab.Parent.persistencePaths),ac(ab.Parent.
 persistenceWrite),ac(ab.Parent.enums),{}function aj.getSettingsPath()return ag.
 getSettingsPath()end function aj.saveSettings(ak)local al,am=aj.getSettingsPath(
@@ -6167,12 +6201,12 @@ then al.settings.keepOnScreen=c.keepOnScreen end if type(c.welcomeToast)==
 'sidebar'and c.sidebarStyle~='apollo-reference-v1'then al.settings.showProfile=
 false end if type(c.usageAnalytics)=='boolean'then al.settings.usageAnalytics=c.
 usageAnalytics end if type(c.appearance)=='table'then al.settings.appearance=c.
-appearance end return true end return aj end)()end,[72]=function()local aa,ab,ac
-=a(72)local ad return(function(...)local ae,af,ag=ac(ab.Parent.filesystem),{},
+appearance end return true end return aj end)()end,[73]=function()local aa,ab,ac
+=a(73)local ad return(function(...)local ae,af,ag=ac(ab.Parent.filesystem),{},
 '.saving'function af.tempPathFor(ah)return ah..ag end function af.write(ah,ai,aj
 )local ak=af.tempPathFor(ai)ae.ensureDir(ah)ae.writefile(ak,aj)if ae.readfile(ak
 )~=aj then error'parked copy did not write cleanly'end ae.writefile(ai,aj)pcall(
-ae.delfile,ak)end return af end)()end,[73]=function()local aa,ab,ac=a(73)local
+ae.delfile,ak)end return af end)()end,[74]=function()local aa,ab,ac=a(74)local
 ad return(function(...)local ae=ac(ab.Parent.services)local af={}af.secureMode=(
 function()if typeof(getgenv)~='function'then return false end local ag,ah=pcall(
 function()return getgenv().RAYFIELD_SECURE end)return ag and ah==true end)()af.
@@ -6186,10 +6220,10 @@ localizationService=(ae.getService'LocalizationService')af.guiContainer=(
 function()if af.runService:IsStudio()then local ag=af.localPlayer if ag then
 return ag.PlayerGui end return af.coreGui end if typeof(gethui)=='function'then
 local ag,ah=pcall(gethui)if ag and ah then return ah end end return af.coreGui
-end)()return af end)()end,[74]=function()local aa,ab,ac=a(74)local ad return(
+end)()return af end)()end,[75]=function()local aa,ab,ac=a(75)local ad return(
 function(...)local ae={}function ae.getService(af)local ag=game:GetService(af)
-return if cloneref then cloneref(ag)else ag end return ae end)()end,[75]=
-function()local aa,ab,ac=a(75)local ad return(function(...)local ae,af,ag=
+return if cloneref then cloneref(ag)else ag end return ae end)()end,[76]=
+function()local aa,ab,ac=a(76)local ad return(function(...)local ae,af,ag=
 'https://sia.sirius.menu',1,50 local function ah(ai)local aj=game:GetService(ai)
 return if cloneref then cloneref(aj)else aj end local ai,aj,ak,al,am,b=ah
 'Players',ah'UserInputService',ah'GuiService',ah'HttpService',ah'RunService',ah
@@ -6352,8 +6386,8 @@ if#B>0 then B else nil}r._seq+=1 r._ordered={}r._errors=0 r._kick=nil local I=al
 :JSONEncode(H)task.spawn(function()pcall(function()local J=r._request{Url=ae..
 '/v1/batch',Method='POST',Headers={['Content-Type']='application/json'},Body=I}
 if J and J.StatusCode==403 then r._disabled=true end end)end)end)end p.
-_kickTemplate=o p._categoryOf=k return p end)()end,[76]=function()local aa,ab,ac
-=a(76)local ad return(function(...)local ae,af,ag,ah,ai=ac(ab.Parent.variables),
+_kickTemplate=o p._categoryOf=k return p end)()end,[77]=function()local aa,ab,ac
+=a(77)local ad return(function(...)local ae,af,ag,ah,ai=ac(ab.Parent.variables),
 {},setmetatable({},{__mode='k'}),setmetatable({},{__mode='k'}),TweenInfo.new(
 0.42,Enum.EasingStyle.Back,Enum.EasingDirection.Out)function af.play(aj,ak,al)if
 not aj or not ak or aj==ak or not aj.Parent or not ak.Parent then return end
@@ -6365,8 +6399,8 @@ AbsoluteSize/2 local g=if al then f.Y-e.Y else f.X-e.X if al then g=math.clamp(g
 ,-55,55)end aj.Position=if al then UDim2.new(am.X.Scale,am.X.Offset,am.Y.Scale,
 am.Y.Offset+g)else UDim2.new(am.X.Scale,am.X.Offset+g,am.Y.Scale,am.Y.Offset)aj.
 Rotation=-math.sign(g)*(if al then 12 else 8)local h=ae.tweenService:Create(aj,
-ai,{Position=am,Rotation=0})ah[aj]=h h:Play()end return af end)()end,[77]=
-function()local aa,ab,ac=a(77)local ad return(function(...)local ae=ac(ab.Parent
+ai,{Position=am,Rotation=0})ah[aj]=h h:Play()end return af end)()end,[78]=
+function()local aa,ab,ac=a(78)local ad return(function(...)local ae=ac(ab.Parent
 .variables)local af,ag,ah,ai,aj=ae.textService,{},{},0,1024 local function ak(al
 )local am,b=pcall(function()return af:GetTextBoundsAsync(al)end)return if am
 then b else nil end local function al(am,b)if typeof(am)=='Vector2'then return
@@ -6379,7 +6413,7 @@ al(ak(f),'X')if not g then local h=utf8.len(c)or#c return math.ceil(b*0.55*h)end
 local h=math.ceil(g)if ai>=aj then ah={}ai=0 end ah[d]=h ai+=1 return h end
 function ag.textHeight(am,b,c,d)local e=Instance.new'GetTextBoundsParams'e.Text=
 tostring(c)e.Font=am e.Size=b e.Width=d local f=al(ak(e),'Y')return if f then
-math.ceil(f)else b end return ag end)()end,[78]=function()local aa,ab,ac=a(78)
+math.ceil(f)else b end return ag end)()end,[79]=function()local aa,ab,ac=a(79)
 local ad return(function(...)local ae,af,ag,ah,ai,aj=ac(ab.Parent.runtime),ac(ab
 .Parent.constants),ac(ab.Parent.log),ac(ab.Parent.filesystemManager),ac(ab.
 Parent.assetResolver),ac(ab.Parent.fontManager)local ak=(table.clone(ae))ag.
@@ -6392,7 +6426,7 @@ RoProxyDownloadUrl,{saveToDisk=true,skipCache=false,fallbackFont=ak.fallbackFont
 fromEnum(al)end if typeof(al)=='Font'then ak.fallbackFont=al ak.fontManager.
 defaultOptions.fallbackFont=al end end function ak.brandFont(al)if ak.secureMode
 then return Font.new(ak.fallbackFont.Family,al)end return Font.new(af.fontAsset,
-al)end return ak end)()end,[79]=function()local aa,ab,ac=a(79)local ad return(
+al)end return ak end)()end,[80]=function()local aa,ab,ac=a(80)local ad return(
 function(...)local ae,af=ac(ab.Parent.layouts),{}local ag,ah=200,{top={
 defaultSize=Vector2.new(475,500),minSize=Vector2.new(300,285),maxOccupancyX=0.86
 ,topbarClearance=36,marginFloorX=24,marginFloorY=28,maxAspectRatio=2.3,
@@ -6420,51 +6454,52 @@ minAspectRatio then d.minAspectRatio=math.min(d.minAspectRatio,c.X/c.Y)end end
 if not am or am.X<ag or am.Y<ag then return UDim2.fromOffset(d.defaultSize.X,d.
 defaultSize.Y)end local e,f=math.min(am.X*d.maxOccupancyX,am.X-d.marginFloorX),
 ai(d,am.Y)if d.minAspectRatio then return al(d,e,f)end return ak(d,e,f)end
-return af end)()end},{{1,2,{'Rayfield'},{{40,2,{'types'}},{41,1,{'utility'},{{72
-,2,{'persistenceWrite'}},{61,2,{'lucide'}},{58,2,{'locale'}},{75,2,{'sia'}},{55,
-2,{'image'}},{59,2,{'lockable'}},{67,2,{'path'}},{71,2,{'persistenceSettings'}},
-{56,2,{'imageCache'}},{46,2,{'elementSurface'}},{79,2,{'windowSizing'}},{48,2,{
-'featurePanel'}},{43,2,{'assetResolver'}},{52,2,{'fontManager'}},{57,2,{
-'layouts'}},{77,2,{'textMetrics'}},{65,2,{'ordering'}},{49,2,{'filesystem'}},{50
-,2,{'filesystemManager'}},{53,2,{'functions'}},{42,2,{'HapticEngine'}},{78,2,{
-'variables'}},{76,2,{'tabMotion'}},{68,2,{'persistence'}},{74,2,{'services'}},{
-63,2,{'network'}},{70,2,{'persistencePaths'}},{73,2,{'runtime'}},{62,2,{
-'moveable'}},{45,2,{'constants'}},{47,2,{'enums'}},{44,2,{'colors'}},{54,2,{
-'heartbeat'}},{64,2,{'odometer'}},{69,2,{'persistenceConfig'}},{66,2,{
-'pageHeading'}},{51,2,{'flagNames'}},{60,2,{'log'}}}},{2,2,{'apollo'}},{33,1,{
-'themes'},{{35,2,{'cobalt'}},{39,2,{'rose'}},{34,2,{'amethyst'}},{38,2,{'frost'}
-},{37,2,{'ember'}},{36,2,{'default'}}}},{3,1,{'components'},{{25,2,{'tab'}},{19,
-2,{'search'}},{28,2,{'tag'}},{14,2,{'input'}},{7,2,{'colorpicker'}},{5,2,{
-'button'}},{20,2,{'section'}},{16,2,{'notification'}},{32,2,{'window'}},{9,2,{
-'descriptor'}},{11,2,{'drag'}},{15,2,{'keybind'}},{31,2,{'toggle'}},{17,2,{
-'popup'}},{13,2,{'group'}},{30,2,{'toast'}},{8,2,{'console'}},{29,2,{'text'}},{
-27,2,{'tabSelector'}},{18,2,{'progress'}},{26,2,{'tabSection'}},{23,2,{'slider'}
-},{22,2,{'sidebar'}},{24,2,{'stat'}},{21,2,{'settingsUI'}},{4,2,{'action'}},{6,2
-,{'chrome'}},{12,2,{'dropdown'}},{10,2,{'divider'}}}}}}},'0.4.2','Rayfield',
-string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,
-pcall,tostring,tonumber,_VERSION local i,j,k,l,m,n,o=aj.insert,aj.remove,aj.
-freeze or function(i)return i end,al.wrap,ae.sub,ae.match,ae.gmatch if g and m(g
-,1,4)=='Lune'then local p,q=d(c,'@lune/task')if p and q then af=q end end local
-p=af and af.defer local q,r,s,t,u,v,w,x,y=p or function(q,...)l(q)(...)end,{[1]=
-'Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{}
-,{},{},{},{},{},{}local z,A={GetFullName={{},function(z)local A,B=z.Name,z.
-Parent while B do A=B.Name..'.'..A B=B.Parent end return A end},GetChildren={{},
-function(z)local A={}for B in ai,y[z]do i(A,B)end return A end},GetDescendants={
-{},function(z)local A={}for B in ai,y[z]do i(A,B)for C,D in ai,B:GetDescendants(
-)do i(A,D)end end return A end},FindFirstChild={{'string','boolean?'},function(z
-,A,B)local C=y[z]for D in ai,C do if D.Name==A then return D end end if B then
-for D in ai,C do return D:FindFirstChild(A,true)end end end},FindFirstAncestor={
-{'string'},function(z,A)local B=z.Parent while B do if B.Name==A then return B
-end B=B.Parent end end},WaitForChild={{'string','number?'},function(z,A)return z
-:FindFirstChild(A)end}},{}for B,C in ai,z do local D,E,F=C[1],C[2],{}for G,H in
-ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={I,J}end A[B]=function(G,...)if not
-y[G]then ah("Expected ':' not '.' calling member function "..B,2)end local H={
-...}for I,J in ai,F do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N
-then ah('Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L==
-'nil'and N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)
-end end return E(G,...)end end local function B(C,D,E)local F,G=(ag({},{__mode=
-'k'}))local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..
-D..'"',3)end local function I(J)ah('Unable to assign (virtual) property '..J..
+return af end)()end},{{1,2,{'Rayfield'},{{40,2,{'types'}},{33,1,{'themes'},{{35,
+2,{'cobalt'}},{34,2,{'amethyst'}},{37,2,{'ember'}},{36,2,{'default'}},{38,2,{
+'frost'}},{39,2,{'rose'}}}},{2,2,{'apollo'}},{41,1,{'utility'},{{79,2,{
+'variables'}},{49,2,{'featurePanel'}},{53,2,{'fontManager'}},{54,2,{'functions'}
+},{73,2,{'persistenceWrite'}},{43,2,{'assetResolver'}},{48,2,{'enums'}},{78,2,{
+'textMetrics'}},{77,2,{'tabMotion'}},{76,2,{'sia'}},{68,2,{'path'}},{67,2,{
+'pageHeading'}},{71,2,{'persistencePaths'}},{60,2,{'lockable'}},{63,2,{
+'moveable'}},{72,2,{'persistenceSettings'}},{62,2,{'lucide'}},{45,2,{'constants'
+}},{55,2,{'heartbeat'}},{69,2,{'persistence'}},{50,2,{'filesystem'}},{64,2,{
+'network'}},{66,2,{'ordering'}},{80,2,{'windowSizing'}},{57,2,{'imageCache'}},{
+75,2,{'services'}},{74,2,{'runtime'}},{46,2,{'dependencyBox'}},{42,2,{
+'HapticEngine'}},{47,2,{'elementSurface'}},{70,2,{'persistenceConfig'}},{58,2,{
+'layouts'}},{52,2,{'flagNames'}},{61,2,{'log'}},{65,2,{'odometer'}},{56,2,{
+'image'}},{59,2,{'locale'}},{44,2,{'colors'}},{51,2,{'filesystemManager'}}}},{3,
+1,{'components'},{{14,2,{'input'}},{8,2,{'console'}},{27,2,{'tabSelector'}},{22,
+2,{'sidebar'}},{28,2,{'tag'}},{12,2,{'dropdown'}},{10,2,{'divider'}},{11,2,{
+'drag'}},{7,2,{'colorpicker'}},{6,2,{'chrome'}},{30,2,{'toast'}},{24,2,{'stat'}}
+,{29,2,{'text'}},{26,2,{'tabSection'}},{4,2,{'action'}},{25,2,{'tab'}},{23,2,{
+'slider'}},{20,2,{'section'}},{21,2,{'settingsUI'}},{31,2,{'toggle'}},{18,2,{
+'progress'}},{32,2,{'window'}},{9,2,{'descriptor'}},{15,2,{'keybind'}},{16,2,{
+'notification'}},{17,2,{'popup'}},{19,2,{'search'}},{13,2,{'group'}},{5,2,{
+'button'}}}}}}},'0.4.2','Rayfield',string,task,setmetatable,error,next,table,
+unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local i,j,
+k,l,m,n,o=aj.insert,aj.remove,aj.freeze or function(i)return i end,al.wrap,ae.
+sub,ae.match,ae.gmatch if g and m(g,1,4)=='Lune'then local p,q=d(c,'@lune/task')
+if p and q then af=q end end local p=af and af.defer local q,r,s,t,u,v,w,x,y=p
+or function(q,...)l(q)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]
+='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local z,A={GetFullName={{}
+,function(z)local A,B=z.Name,z.Parent while B do A=B.Name..'.'..A B=B.Parent end
+return A end},GetChildren={{},function(z)local A={}for B in ai,y[z]do i(A,B)end
+return A end},GetDescendants={{},function(z)local A={}for B in ai,y[z]do i(A,B)
+for C,D in ai,B:GetDescendants()do i(A,D)end end return A end},FindFirstChild={{
+'string','boolean?'},function(z,A,B)local C=y[z]for D in ai,C do if D.Name==A
+then return D end end if B then for D in ai,C do return D:FindFirstChild(A,true)
+end end end},FindFirstAncestor={{'string'},function(z,A)local B=z.Parent while B
+do if B.Name==A then return B end B=B.Parent end end},WaitForChild={{'string',
+'number?'},function(z,A)return z:FindFirstChild(A)end}},{}for B,C in ai,z do
+local D,E,F=C[1],C[2],{}for G,H in ai,D do local I,J=n(H,'^([^%?]+)(%??)')F[G]={
+I,J}end A[B]=function(G,...)if not y[G]then ah(
+"Expected ':' not '.' calling member function "..B,2)end local H={...}for I,J in
+ai,F do local K=H[I]local L,M,N=b(K),J[1],J[2]if K==nil and not N then ah(
+'Argument '..K..' missing or nil',3)end if M~='any'and L~=M and not(L=='nil'and
+N)then ah('Argument '..I..' expects type "'..M..'", got "'..L..'"',2)end end
+return E(G,...)end end local function B(C,D,E)local F,G=(ag({},{__mode='k'}))
+local function H(I)ah(I..' is not a valid (virtual) member of '..C..' "'..D..'"'
+,3)end local function I(J)ah('Unable to assign (virtual) property '..J..
 '. Property is read only',3)end local J,K={},{}K.__metatable=false K.__index=
 function(L,M)if M=='ClassName'then return C elseif M=='Name'then return D elseif
 M=='Parent'then return E elseif C=='StringValue'and M=='Value'then return G else
